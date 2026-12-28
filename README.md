@@ -25,6 +25,7 @@ Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switc
 
 ## Versiones
 
+- V3.2 (28/12/2026): en la sala se ve si alguien anda por el menú, el garaje o Mánager; avisos de mensajes en cualquier pantalla; mientras se está en una sala no se puede empezar otra carrera sin abandonarla; arreglado el cambio de modo al crear una segunda sala.
 - V3.1 (28/12/2026): arreglada la conexión en línea. Si dos redes no permiten la conexión directa, los datos pasan por una conexión de reserva; si la directa se corta en plena carrera, la reserva toma el relevo; y los avisos dicen qué ocurre de verdad, con un botón para actualizar el juego.
 - V3 (28/12/2026): MotoGP, con los 22 pilotos de 2026, caídas y temporada completa con carrera corta y larga; 13 circuitos nuevos, 58 en total, con calles, edificios, bosques y agua sacados de mapas reales; mucho menos trabajo de dibujo por fotograma; flechas de proximidad a izquierda, derecha y atrás; dirección girando el mando; escuela de pilotaje con doce lecciones; dificultad que se adapta; retos con tu fantasma en Contrarreloj.
 - V2.3 (28/12/2026): seis modos en el multijugador, en pantalla partida y en línea (carrera, campeonato, eliminación, contrarreloj, derrape y libre); los 45 circuitos revisados para que nada del decorado pise la pista.

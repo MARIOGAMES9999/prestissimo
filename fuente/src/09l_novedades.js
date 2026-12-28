@@ -3,6 +3,12 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '3.2', fecha: '2026-12-28', img: 'nov_3_2', titulo: 'La sala, contigo', lema: 'Pasea por el menú sin perderte nada de lo que pasa en tu sala.', accion: ['Jugar en línea', () => { cierraNov(); entraModo('multi'); vistaMulti('red'); }], puntos: [
+    ['Sabes dónde anda cada uno', 'Si alguien se va al menú, al garaje o a Mánager, lo ves en su nombre, donde pone «Preparado» o «Aún no».'],
+    ['Mensajes estés donde estés', 'Te llega un aviso con lo que te han escrito. Púlsalo y vuelves a la sala.'],
+    ['Una sola carrera a la vez', 'Mientras estés en una sala no puedes empezar otra carrera por tu cuenta: el juego te pregunta si quieres volver o abandonarla.'],
+    ['Cambiar de modo, arreglado', 'Al crear una segunda sala, los botones de «Qué corréis» no hacían nada. Ya funcionan siempre.'],
+  ] },
   { v: '3.1', fecha: '2026-12-28', img: 'nov_3_1', titulo: 'En línea, sin excusas', lema: 'Arreglada la conexión con las salas de otras personas.', accion: ['Jugar en línea', () => { cierraNov(); entraModo('multi'); vistaMulti('red'); }], puntos: [
     ['Entrar desde cualquier red', 'Si vuestras redes no permiten la conexión directa, el juego pasa solo a una conexión de reserva y podéis correr igual.'],
     ['Si algo se corta, sigue', 'Cuando la conexión directa se cae a mitad de carrera, la reserva toma el relevo.'],

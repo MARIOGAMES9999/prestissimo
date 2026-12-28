@@ -64,7 +64,7 @@ async function pruebaUna(q, i, n) {
   await adelantaHasta(() => J.yo.gas > .9 && J.yo.u > 35 && J.yo.freno < .05, 30); if (PRU.para) return null; J.corte = true; const V = await toma(2600, t + ', tramo rápido'); if (PRU.para) return null;
   const T = [...S, ...F, ...V], m = mediaDe(T), p = peorDe(T); return { m, f: mediaDe(F), p, v: veredicto(m, p, PRU.hz) };
 }
-async function correPrueba(L) {
+async function correPrueba(L) { if (enOtraSala(() => correPrueba(L))) return;
   if (J.prueba || J.estado !== 'menu') return; if (RED.sala) { $('gVer').textContent = 'Sal primero de la sala en línea para hacer la prueba.'; return; }
   const todas = L.length > 1, v = LS.lee('prueba', null), copia = structuredClone(CFG), res = { ...(v?.r || {}) }; J.prueba = 1; PRU.para = 0; PRU.msg = ''; $('graficos').hidden = true; $('prueba').hidden = false; $('pruT').textContent = 'Midiendo tu pantalla'; const son = SON.on; SON.on = false; if (SON.master) SON.master.gain.value = 0;
   try {

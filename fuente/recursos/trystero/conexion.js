@@ -9837,10 +9837,10 @@ ${candidateLine}`;
     const cfg = { appId: ID, identity: "none", relayConfig: { urls: repes() } };
     if (clave) cfg.password = clave;
     const vest = !clave;
-    const r = joinRoom(cfg, nombre), act = r.makeAction("p"), P2 = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Set(), C = /* @__PURE__ */ new Set(), D = /* @__PURE__ */ new Set(), V = /* @__PURE__ */ new Map();
+    const r = joinRoom(cfg, nombre), act = r.makeAction("p"), P2 = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Set(), C = /* @__PURE__ */ new Set(), D = /* @__PURE__ */ new Set(), V = /* @__PURE__ */ new Map(), Dl = /* @__PURE__ */ new Map(), sordo = (k) => !vest && D.has(k) && performance.now() - (Dl.get(k) || 0) > 2500;
     const yo = (await r.getSelf()).peerId;
     let mio = {}, env = {}, foto = [], pend = 0, rep = 0, ok = false, vivo = true, sec = 0, ult = -1e9, enPon = 0, tPon = 0;
-    const ficha = (peer, presence) => Object.freeze({ peer, by: null, isMe: peer === yo, sameTab: peer === yo, kind: "viewer", guest: false, via: peer === yo || D.has(peer) ? "directa" : "reserva", presence, updatedAt: Date.now() });
+    const ficha = (peer, presence) => Object.freeze({ peer, by: null, isMe: peer === yo, sameTab: peer === yo, kind: "viewer", guest: false, via: peer === yo || D.has(peer) && !sordo(peer) ? "directa" : "reserva", presence, updatedAt: Date.now() });
     const avisa = () => {
       if (rep) return;
       const hace = () => {
@@ -9870,6 +9870,7 @@ ${candidateLine}`;
     };
     act.onMessage((m, { peerId }) => {
       if (!m || typeof m !== "object" || !vivo) return;
+      Dl.set(peerId, performance.now());
       const a = P2.get(peerId)?.presence || {}, d = m.d;
       if (!d || typeof d !== "object") return;
       P2.set(peerId, ficha(peerId, limpia(d, m.todo ? {} : { ...a })));
@@ -9877,7 +9878,9 @@ ${candidateLine}`;
     });
     r.onPeerJoin(({ peerId }) => {
       D.add(peerId);
+      Dl.set(peerId, performance.now());
       estado();
+      saluda(500);
       P2.set(peerId, ficha(peerId, P2.get(peerId)?.presence || {}));
       act.send({ todo: 1, d: mio }, { target: peerId }).catch(() => {
       });
@@ -9907,6 +9910,7 @@ ${candidateLine}`;
       const nueva = !v.t;
       v.s = m.s;
       v.t = performance.now();
+      v.pide = Array.isArray(m.nd) && m.nd.includes(yo) ? v.t : 0;
       if (m.fin) {
         v.adios = 1;
         if (!D.has(m.de)) {
@@ -9917,12 +9921,17 @@ ${candidateLine}`;
       }
       v.adios = 0;
       if ((nueva || m.q) && (!vest || mio.sala || P2.size < 12)) document.hidden ? porReserva(true) : saluda(vest ? 100 + Math.random() * 900 : 20 + Math.random() * 120);
-      if (D.has(m.de) || !m.d || typeof m.d !== "object") return;
+      if (D.has(m.de) && !sordo(m.de) || !m.d || typeof m.d !== "object") return;
       P2.set(m.de, ficha(m.de, limpia(m.d, {})));
       avisa();
     });
-    const solos = () => {
-      for (const [k, v] of V) if (!D.has(k) && !v.adios && P2.has(k)) return true;
+    const mudas = () => {
+      const L2 = [];
+      for (const [k, v] of V) if (!v.adios && (!D.has(k) || sordo(k))) L2.push(k);
+      return L2.slice(0, 12);
+    }, solos = () => {
+      const t = performance.now();
+      for (const [k, v] of V) if (!v.adios && P2.has(k) && (!D.has(k) || sordo(k) || v.pide && t - v.pide < 9e3)) return true;
       return false;
     };
     const porReserva = async (todos, extra) => {
@@ -9930,7 +9939,7 @@ ${candidateLine}`;
       enPon = 1;
       ult = performance.now();
       try {
-        await tema.pon({ de: yo, s: Date.now() * 8 + (sec++ & 7), d: mio, ...extra }, todos);
+        await tema.pon({ de: yo, s: Date.now() * 8 + (sec++ & 7), d: mio, ...vest ? null : { nd: mudas() }, ...extra }, todos);
       } catch {
       }
       enPon = 0;

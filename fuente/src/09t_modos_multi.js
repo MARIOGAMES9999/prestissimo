@@ -63,7 +63,7 @@ const FICHAM = {
 };
 function creaCamposM(el, atr) { for (const k in FICHAM) { const [n, a, b] = FICHAM[k], l = UI('label', { 'data-campo': k }); let i; if (typeof a === 'function') { i = UI('select'); for (const [v, t] of a()) i.append(new Option(t, v)); l.append(n, i); } else if (a === undefined) { i = UI('input', { type: 'checkbox' }); l.className = 'casilla'; l.append(i, ' ' + n); } else { i = UI('input', { type: 'number', min: String(a), max: String(b), inputmode: 'numeric' }); l.append(n, i); } i.setAttribute(atr, k); el.append(l); } }
 const muestraCamposM = (el, m) => { for (const l of el.children) l.hidden = !MODM[m][2].includes(l.dataset.campo); };
-function fichasModo(el, m, puede, f) { const k = m + puede; if (el._k === k) return; el._k = k; const t = el.contains(document.activeElement); el.textContent = ''; for (const q in MODM) { const b = UI('button', { type: 'button', 'aria-pressed': String(q === m), onclick: () => f(q) }, svgI(ICO[q]), UI('span', MODM[q][0])); b.disabled = !puede && q !== m; el.append(b); if (t && q === m) b.focus(); } }
+function fichasModo(el, m, puede, f) { el._f = f; /* los botones se reutilizan: al pulsar vale siempre la sala actual */ const k = m + puede; if (el._k === k) return; el._k = k; const t = el.contains(document.activeElement); el.textContent = ''; for (const q in MODM) { const b = UI('button', { type: 'button', 'aria-pressed': String(q === m), onclick: () => el._f(q) }, svgI(ICO[q]), UI('span', MODM[q][0])); b.disabled = !puede && q !== m; el.append(b); if (t && q === m) b.focus(); } }
 // ── Pantalla partida ──
 const cfgLoc = () => CFG.loc.cfg = sanea({ circuito: CFG.circuito, vueltas: CFG.vueltas, rivales: Math.min(6, CFG.rivales), nivel: CFG.nivel, ambiente: CFG.ambiente, desgaste: CFG.desgaste, dano: CFG.dano, limites: CFG.limites, contacto: 1, modo: 'carrera', min: 5, copa: 'azar3', fis: CFG.fis, ...(CFG.loc.cfg || {}) });
 function pintaLocM() {
@@ -71,5 +71,6 @@ function pintaLocM() {
   const v = c.modo === 'campeonato' && K && !K.fin && K.r && K.copa === c.copa; $('locCp').hidden = !v; if (v) { $('locCp').textContent = ''; $('locCp').append(`Campeonato a medias: carrera ${K.r + 1} de ${K.cal.length}, en ${cat.find(q => q.id === K.cal[K.r])?.name}. `, botonS('Empezar de cero', () => { CFG.loc.cp = null; guarda(); pintaLocM(); }, 'enl')); }
 }
 function correLocal() {
+  if (enOtraSala(correLocal)) return;
   const C = CFG.loc, c = cfgLoc(); if (c.modo === 'campeonato') { if (!C.cp || C.cp.fin || C.cp.copa !== c.copa || C.cp.n !== C.n) C.cp = { copa: c.copa, n: C.n, r: 0, pts: [], cal: calM(c.copa, Math.floor(Math.random() * 1e9)) }; c.circuito = C.cp.cal[C.cp.r]; } aplicaCfgM(c, C.n); CFG.retro = 0; J.humanos = C.j.slice(0, C.n).map((j, i) => ({ n: j.n, co: j.co, d: j.d, cf: { ...pintDe(j.co), color: j.k, numero: i + 1, dorsal: 1 }, yo: 1 })); guarda(); return aPista();
 }
