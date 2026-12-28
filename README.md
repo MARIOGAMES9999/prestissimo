@@ -17,6 +17,7 @@ Los navegadores se conectan directamente entre sí (WebRTC). Eso significa dos c
 
 ## Versiones
 
+- V1.3 (28/12/2026): dos modos de conducción, Estándar y Simulación, con velocidades y reglas ajustadas a la realidad; ayudas que se quitan una a una, también en carrera; dirección y cámara más estables.
 - V1.2 (28/12/2026): controles táctiles a medida, DRS y ERS en el móvil, portada diaria con retos y niveles, carrera que se guarda sola, copia del progreso e instalación como aplicación.
 - V1.1 (28/12/2026): carreras más fluidas, prueba de rendimiento, gráficos personalizados, calidad Mínima y apartado de novedades.
 - V1 (27/12/2026): el juego completo.
