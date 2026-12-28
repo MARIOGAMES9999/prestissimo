@@ -3,6 +3,11 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '3.1', fecha: '2026-12-28', img: 'nov_3_1', titulo: 'En línea, sin excusas', lema: 'Arreglada la conexión con las salas de otras personas.', accion: ['Jugar en línea', () => { cierraNov(); entraModo('multi'); vistaMulti('red'); }], puntos: [
+    ['Entrar desde cualquier red', 'Si vuestras redes no permiten la conexión directa, el juego pasa solo a una conexión de reserva y podéis correr igual.'],
+    ['Si algo se corta, sigue', 'Cuando la conexión directa se cae a mitad de carrera, la reserva toma el relevo.'],
+    ['Avisos que dicen la verdad', 'Ahora sabes si el código no existe, si tu red bloquea las salas o si alguien tiene otra versión, con un botón para actualizar.'],
+  ] },
   { v: '3', fecha: '2026-12-28', img: 'nov_3', titulo: 'Llega MotoGP', lema: 'Y los circuitos se levantan como son: con sus calles, sus bosques y sus edificios.', accion: ['Correr en MotoGP', () => { cierraNov(); CFG.coche = 'motogp'; guarda(); ponModelo(); entraModo('carrera'); }], puntos: [
     ['MotoGP al completo', 'Los 22 pilotos de 2026 con sus dorsales, motos que se tumban de verdad, caídas, caballitos y la temporada entera, con carrera corta y larga. Y trece circuitos nuevos.'],
     ['Los circuitos, como en la vida real', 'Edificios, bosques, lagos, puertos y calles sacados de mapas reales en los 58 trazados. Con la esfera de Las Vegas, Marina Bay, la noria de Suzuka o el óvalo viejo de Monza.'],

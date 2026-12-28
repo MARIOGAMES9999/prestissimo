@@ -19,15 +19,15 @@
       throw mkErr(`failed to parse JSON (${s.length} bytes)`);
     }
   };
-  var encodeBytes = (txt) => encoder.encode(txt);
-  var encodeBytesInto = (txt, dest) => encoder.encodeInto(txt, dest);
-  var utf8ByteLength = (txt) => {
+  var encodeBytes = (txt2) => encoder.encode(txt2);
+  var encodeBytesInto = (txt2, dest) => encoder.encodeInto(txt2, dest);
+  var utf8ByteLength = (txt2) => {
     let bytes = 0;
-    for (let i = 0; i < txt.length; i++) {
-      const code = txt.charCodeAt(i);
+    for (let i = 0; i < txt2.length; i++) {
+      const code = txt2.charCodeAt(i);
       if (code < 128) bytes += 1;
       else if (code < 2048) bytes += 2;
-      else if (code >= 55296 && code <= 56319 && i + 1 < txt.length && (txt.charCodeAt(i + 1) & 64512) === 56320) {
+      else if (code >= 55296 && code <= 56319 && i + 1 < txt2.length && (txt2.charCodeAt(i + 1) & 64512) === 56320) {
         bytes += 4;
         i++;
       } else bytes += 3;
@@ -8754,7 +8754,6 @@ ${candidateLine}`;
   });
 
   // node_modules/@noble/secp256k1/index.js
-  /*! noble-secp256k1 - MIT License (c) 2019 Paul Miller (paulmillr.com) */
   var freeze = Object.freeze;
   var P = 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2fn;
   var N = 0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n;
@@ -8795,26 +8794,26 @@ ${candidateLine}`;
   var hexes = /* @__PURE__ */ Array.from({ length: 256 }, (_, i) => padh(i, 2));
   var bytesToHex = (bytes) => {
     const batch = [];
-    let hex = "";
+    let hex2 = "";
     for (const byte of abytes(bytes)) {
       batch.push(hexes[byte]);
       if (batch.length === 4096) {
-        hex += batch.join("");
+        hex2 += batch.join("");
         batch.length = 0;
       }
     }
-    return hex + batch.join("");
+    return hex2 + batch.join("");
   };
-  var hexToBytes = (hex) => {
+  var hexToBytes = (hex2) => {
     const e = "hex invalid";
-    if (typeof hex !== "string")
+    if (typeof hex2 !== "string")
       throw new TypeError(e);
-    if (hex.length % 2 || !/^[\da-f]*$/i.test(hex))
+    if (hex2.length % 2 || !/^[\da-f]*$/i.test(hex2))
       throw new RangeError(e);
-    const array = new Uint8Array(hex.length / 2);
+    const array = new Uint8Array(hex2.length / 2);
     for (let ai = 0, hi = 0; ai < array.length; ai++, hi += 2) {
-      const n1 = hex.charCodeAt(hi);
-      const n2 = hex.charCodeAt(hi + 1);
+      const n1 = hex2.charCodeAt(hi);
+      const n2 = hex2.charCodeAt(hi + 1);
       array[ai] = ((n1 & 15) + (n1 >> 6) * 9) * 16 + (n2 & 15) + (n2 >> 6) * 9;
     }
     return array;
@@ -8914,10 +8913,10 @@ ${candidateLine}`;
     X;
     Y;
     Z;
-    constructor(X, Y, Z) {
+    constructor(X, Y, Z2) {
       this.X = FpIsValid(X);
       this.Y = FpIsValidNot0(Y);
-      this.Z = FpIsValid(Z);
+      this.Z = FpIsValid(Z2);
       freeze(this);
     }
     /** Returns the shared curve metadata object by reference.
@@ -8949,8 +8948,8 @@ ${candidateLine}`;
       }
       throw new Error(E_BADPOINT);
     }
-    static fromHex(hex) {
-      return _Point.fromBytes(hexToBytes(hex));
+    static fromHex(hex2) {
+      return _Point.fromBytes(hexToBytes(hex2));
     }
     get x() {
       return this.toAffine().x;
@@ -9688,14 +9687,160 @@ ${candidateLine}`;
 
   // entrada.mjs
   var ID = "carreras-vl-1";
+  var TIPO = 24817;
+  var REPES = ["relay.primal.net", "relay.snort.social", "relay.nostrhub.fr", "soloco.nl", "relay.mostro.network", "relay.fundstr.me", "bucket.coracle.social", "nostrelay.circum.space"].map((h) => "wss://" + h);
+  var repes = () => globalThis.CONEXION_REPETIDORES || REPES;
+  var hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  var txt = new TextEncoder();
+  var sha = async (s) => new Uint8Array(await crypto.subtle.digest("SHA-256", typeof s === "string" ? txt.encode(s) : s));
+  var a64 = (b) => {
+    let s = "";
+    for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
+    return btoa(s);
+  };
+  var de64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  var flujo = async (b, F) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(F)).arrayBuffer());
+  var puedeComp = (() => {
+    try {
+      new CompressionStream("deflate-raw");
+      return true;
+    } catch {
+      return false;
+    }
+  })();
+  var dif = 0;
+  var hora = () => Math.floor((Date.now() + dif) / 1e3);
+  var ajustaHora = async () => {
+    try {
+      const a = Date.now(), r = await fetch("manifest.webmanifest", { method: "HEAD", cache: "no-store" }), d = Date.parse(r.headers.get("date") || "");
+      if (d && Math.abs(d + 500 - (a + Date.now()) / 2) > 4e3) dif = d + 500 - (a + Date.now()) / 2;
+    } catch {
+    }
+  };
+  var Z = /* @__PURE__ */ new Map();
+  var TEMAS = /* @__PURE__ */ new Map();
+  var avisosZ = /* @__PURE__ */ new Set();
+  var llave = null;
+  var publica = "";
+  var nsub = 0;
+  var abiertos = () => [...Z.values()].filter((z) => z.ws?.readyState === 1);
+  function enchufa(url) {
+    const z = Z.get(url) || { url, lat: 400, esp: 1e3, pen: 0, env: /* @__PURE__ */ new Map() };
+    Z.set(url, z);
+    clearTimeout(z.tim);
+    if (z.ws && z.ws.readyState < 2) return;
+    let ws;
+    try {
+      ws = z.ws = new WebSocket(url);
+    } catch {
+      return;
+    }
+    const mudo = setTimeout(() => ws.readyState === 0 && ws.close(), 9e3);
+    ws.onopen = () => {
+      clearTimeout(mudo);
+      z.esp = 1e3;
+      for (const [t, T] of TEMAS) pideTema(z, t, T);
+      avisosZ.forEach((f) => f());
+    };
+    ws.onmessage = (e) => {
+      let m;
+      try {
+        m = JSON.parse(e.data);
+      } catch {
+        return;
+      }
+      if (m[0] === "EVENT") {
+        const v = m[2], t = v?.tags?.find?.((q) => q[0] === "x")?.[1], T = TEMAS.get(t);
+        if (T && v.kind === TIPO && v.pubkey !== publica && !T.vistos.has(v.id)) {
+          T.vistos.add(v.id);
+          if (T.vistos.size > 900) T.vistos = new Set([...T.vistos].slice(-300));
+          T.f(v.pubkey, v.content);
+        }
+      } else if (m[0] === "OK") {
+        const t = z.env.get(m[1]);
+        z.env.delete(m[1]);
+        if (m[2] === false) z.pen = performance.now() + 6e4;
+        else if (t) z.lat = z.lat * 0.8 + (performance.now() - t) * 0.2;
+      } else if (m[0] === "CLOSED") z.pen = performance.now() + 6e4;
+    };
+    ws.onclose = () => {
+      clearTimeout(mudo);
+      z.ws = null;
+      avisosZ.forEach((f) => f());
+      if (TEMAS.size) z.tim = setTimeout(() => enchufa(url), z.esp = Math.min(z.esp * 2, 6e4));
+    };
+  }
+  var pideTema = (z, t, T) => {
+    try {
+      z.ws.send(JSON.stringify(["REQ", T.id, { kinds: [TIPO], "#x": [t], since: hora() - 20 }]));
+    } catch {
+    }
+  };
+  async function abreTema(nombre, f) {
+    if (!llave) {
+      llave = crypto.getRandomValues(new Uint8Array(32));
+      publica = hex(schnorr.getPublicKey(llave));
+    }
+    const t = hex((await sha(`${ID}|tema|${nombre}`)).slice(0, 16)), k = await crypto.subtle.importKey("raw", await sha(`${ID}|clave|${nombre}`), "AES-GCM", false, ["encrypt", "decrypt"]);
+    const T = { id: "v" + ++nsub, vistos: /* @__PURE__ */ new Set(), f: async (de, s) => {
+      try {
+        const b = de64(s), c = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.subarray(1, 13) }, k, b.subarray(13)));
+        const m = JSON.parse(new TextDecoder().decode(b[0] ? await flujo(c, new DecompressionStream("deflate-raw")) : c));
+        if (m && typeof m === "object") f(de, m);
+      } catch {
+      }
+    } };
+    TEMAS.set(t, T);
+    for (const u of repes()) enchufa(u);
+    for (const z of abiertos()) pideTema(z, t, T);
+    return {
+      async pon(m, todos) {
+        let L2 = abiertos();
+        if (!L2.length) return false;
+        const t0 = performance.now(), sanos = L2.filter((z) => z.pen < t0);
+        if (sanos.length) L2 = sanos;
+        L2.sort((a, b2) => a.lat - b2.lat);
+        if (!todos) L2 = L2.slice(0, 2);
+        let b = txt.encode(JSON.stringify(m)), comp = 0;
+        if (puedeComp && b.length > 300) {
+          b = await flujo(b, new CompressionStream("deflate-raw"));
+          comp = 1;
+        }
+        const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, b)), s = new Uint8Array(13 + c.length);
+        s[0] = comp;
+        s.set(iv, 1);
+        s.set(c, 13);
+        const e = { pubkey: publica, created_at: hora(), kind: TIPO, tags: [["x", t]], content: a64(s) }, id = await sha(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content]));
+        e.id = hex(id);
+        e.sig = hex(await schnorr.signAsync(id, llave));
+        const q = JSON.stringify(["EVENT", e]);
+        for (const z of L2) if (z.ws?.readyState === 1 && z.ws.bufferedAmount < 6e4) {
+          z.env.set(e.id, performance.now());
+          if (z.env.size > 60) z.env.delete(z.env.keys().next().value);
+          try {
+            z.ws.send(q);
+          } catch {
+          }
+        }
+        return true;
+      },
+      cierra() {
+        TEMAS.delete(t);
+        for (const z of abiertos()) try {
+          z.ws.send(JSON.stringify(["CLOSE", T.id]));
+        } catch {
+        }
+      }
+    };
+  }
   async function canal(nombre, clave) {
-    const cfg = { appId: ID, identity: "none" };
+    const cfg = { appId: ID, identity: "none", relayConfig: { urls: repes() } };
     if (clave) cfg.password = clave;
-    if (globalThis.CONEXION_REPETIDORES) cfg.relayConfig = { urls: globalThis.CONEXION_REPETIDORES };
-    const r = joinRoom(cfg, nombre), act = r.makeAction("p"), P2 = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Set(), C = /* @__PURE__ */ new Set();
+    const vest = !clave;
+    const r = joinRoom(cfg, nombre), act = r.makeAction("p"), P2 = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Set(), C = /* @__PURE__ */ new Set(), D = /* @__PURE__ */ new Set(), V = /* @__PURE__ */ new Map();
     const yo = (await r.getSelf()).peerId;
-    let mio = {}, env = {}, foto = [], pend = 0, rep = 0, ok = false, vivo = true;
-    const ficha = (peer, presence) => Object.freeze({ peer, by: null, isMe: peer === yo, sameTab: peer === yo, kind: "viewer", guest: false, presence, updatedAt: Date.now() });
+    let mio = {}, env = {}, foto = [], pend = 0, rep = 0, ok = false, vivo = true, sec = 0, ult = -1e9, enPon = 0, tPon = 0;
+    const ficha = (peer, presence) => Object.freeze({ peer, by: null, isMe: peer === yo, sameTab: peer === yo, kind: "viewer", guest: false, via: peer === yo || D.has(peer) ? "directa" : "reserva", presence, updatedAt: Date.now() });
     const avisa = () => {
       if (rep) return;
       const hace = () => {
@@ -9707,39 +9852,120 @@ ${candidateLine}`;
       if (document.hidden) setTimeout(hace, 0);
       else queueMicrotask(hace);
     };
-    const lista = () => {
-      if (!ok) {
-        ok = true;
-        C.forEach((f) => f(true));
+    const estado = () => {
+      const n = D.size > 0 || abiertos().length > 0;
+      if (n !== ok) {
+        ok = n;
+        C.forEach((f) => f(ok));
       }
     };
+    avisosZ.add(estado);
     P2.set(yo, ficha(yo, {}));
     foto = Object.freeze([...P2.values()]);
-    act.onMessage((m, { peerId }) => {
-      if (!m || typeof m !== "object" || !vivo) return;
-      const a = P2.get(peerId)?.presence || {}, n = m.todo ? {} : { ...a };
-      const d = m.d;
-      if (!d || typeof d !== "object") return;
+    const limpia = (d, n) => {
       for (const k of Object.keys(d).slice(0, 40)) if (!/^[a-z]{1,8}$/.test(k)) continue;
       else if (d[k] === null) delete n[k];
       else n[k] = d[k];
-      P2.set(peerId, ficha(peerId, n));
+      return n;
+    };
+    act.onMessage((m, { peerId }) => {
+      if (!m || typeof m !== "object" || !vivo) return;
+      const a = P2.get(peerId)?.presence || {}, d = m.d;
+      if (!d || typeof d !== "object") return;
+      P2.set(peerId, ficha(peerId, limpia(d, m.todo ? {} : { ...a })));
       avisa();
     });
     r.onPeerJoin(({ peerId }) => {
-      lista();
-      if (!P2.has(peerId)) P2.set(peerId, ficha(peerId, {}));
+      D.add(peerId);
+      estado();
+      P2.set(peerId, ficha(peerId, P2.get(peerId)?.presence || {}));
       act.send({ todo: 1, d: mio }, { target: peerId }).catch(() => {
       });
       avisa();
     });
     r.onPeerLeave(({ peerId }) => {
-      P2.delete(peerId);
+      D.delete(peerId);
+      const v = V.get(peerId);
+      if (v && !v.adios && performance.now() - v.t < 14e3) {
+        P2.set(peerId, ficha(peerId, P2.get(peerId)?.presence || {}));
+        saluda(1);
+      } else {
+        P2.delete(peerId);
+        V.delete(peerId);
+      }
+      estado();
       avisa();
     });
-    Promise.resolve(r.ready).then(lista, () => {
+    const tema = await abreTema(nombre, (pk, m) => {
+      if (!vivo || typeof m.de !== "string" || m.de === yo || m.de.length > 80 || typeof m.s !== "number") return;
+      let v = V.get(m.de);
+      if (!v) {
+        if (V.size > 60) return;
+        V.set(m.de, v = { pk, s: -1, t: 0 });
+      }
+      if (v.pk !== pk || m.s <= v.s) return;
+      const nueva = !v.t;
+      v.s = m.s;
+      v.t = performance.now();
+      if (m.fin) {
+        v.adios = 1;
+        if (!D.has(m.de)) {
+          P2.delete(m.de);
+          avisa();
+        }
+        return;
+      }
+      v.adios = 0;
+      if ((nueva || m.q) && (!vest || mio.sala || P2.size < 12)) document.hidden ? porReserva(true) : saluda(vest ? 100 + Math.random() * 900 : 20 + Math.random() * 120);
+      if (D.has(m.de) || !m.d || typeof m.d !== "object") return;
+      P2.set(m.de, ficha(m.de, limpia(m.d, {})));
+      avisa();
     });
-    setTimeout(lista, 6e3);
+    const solos = () => {
+      for (const [k, v] of V) if (!D.has(k) && !v.adios && P2.has(k)) return true;
+      return false;
+    };
+    const porReserva = async (todos, extra) => {
+      if (enPon) return;
+      enPon = 1;
+      ult = performance.now();
+      try {
+        await tema.pon({ de: yo, s: Date.now() * 8 + (sec++ & 7), d: mio, ...extra }, todos);
+      } catch {
+      }
+      enPon = 0;
+    };
+    let tSal = 0;
+    const saluda = (ms, q) => {
+      if (tSal || !vivo) return;
+      tSal = setTimeout(() => {
+        tSal = 0;
+        if (vivo) porReserva(true, q ? { q: 1 } : null);
+      }, ms);
+    };
+    const cada = () => P2.size > 5 ? 250 : P2.size > 3 ? 190 : 145;
+    const ponReserva = () => {
+      if (vest || tPon || !solos()) return;
+      tPon = setTimeout(() => {
+        tPon = 0;
+        if (vivo && solos()) porReserva(false);
+      }, Math.max(0, cada() - (performance.now() - ult)));
+    };
+    const reloj = setInterval(() => {
+      if (!vivo) return;
+      const t = performance.now(), cad = vest ? 65e3 : 3e4;
+      for (const [k, v] of V) if (t - v.t > cad) {
+        V.delete(k);
+        if (!D.has(k) && P2.delete(k)) avisa();
+      }
+      if (t - ult > (vest ? mio.sala ? 12e3 : 25e3 : 7e3)) saluda(Math.random() * 400);
+    }, 1e3);
+    const primera = () => {
+      if (!vivo) return;
+      if (abiertos().length) saluda(1, 1);
+    };
+    avisosZ.add(primera);
+    primera();
     const manda = () => {
       pend = 0;
       if (!vivo) return;
@@ -9754,9 +9980,14 @@ ${candidateLine}`;
           n++;
         }
       }
-      if (n && P2.size > 1) act.send({ d }).catch(() => {
+      if (n && D.size) act.send({ d }).catch(() => {
       });
+      if (n) {
+        if (vest) saluda(150);
+        else ponReserva();
+      }
     };
+    estado();
     return { name: nombre, peers: () => foto, async presence(p) {
       const n = { ...mio };
       for (const k in p) if (p[k] === null) delete n[k];
@@ -9776,25 +10007,83 @@ ${candidateLine}`;
     }, connected: () => ok, async leave() {
       vivo = false;
       F.clear();
+      clearInterval(reloj);
+      clearTimeout(tSal);
+      clearTimeout(tPon);
+      avisosZ.delete(estado);
+      avisosZ.delete(primera);
+      tema.pon({ de: yo, s: Date.now() * 8 + 7, fin: 1 }, true).catch(() => {
+      }).finally(() => tema.cierra());
       await r.leave();
     } };
   }
   var base = null;
   var salas = /* @__PURE__ */ new Map();
-  globalThis.CONEXION = { async sala() {
-    if (!base) {
-      base = await canal("vestibulo");
-      base.join = async (nom) => {
-        if (salas.has(nom)) return salas.get(nom);
-        const s = await canal(nom, nom), l = s.leave;
-        s.leave = () => {
-          salas.delete(nom);
-          return l();
+  globalThis.CONEXION = {
+    async sala() {
+      if (!base) {
+        ajustaHora();
+        const b = await canal("vestibulo");
+        b.join = async (nom) => {
+          if (salas.has(nom)) return salas.get(nom);
+          const s = await canal(nom, nom), l = s.leave;
+          s.leave = () => {
+            salas.delete(nom);
+            return l();
+          };
+          salas.set(nom, s);
+          return s;
         };
-        salas.set(nom, s);
-        return s;
-      };
+        base = b;
+      }
+      const t = performance.now();
+      while (!base.connected()) {
+        if (performance.now() - t > 14e3) throw { code: "bloqueo" };
+        await new Promise((q) => setTimeout(q, 120));
+      }
+      return base;
+    },
+    // para saber qué pasa cuando alguien no consigue entrar
+    informe: () => ({ repetidores: [...Z.values()].map((z) => [z.url.slice(6), z.ws?.readyState === 1 ? Math.round(z.lat) : -1]) })
+  };
+  var rehaz = (z) => {
+    const w = z.ws;
+    z.ws = null;
+    z.env.clear();
+    z.esp = 1e3;
+    if (w) {
+      w.onclose = w.onmessage = w.onopen = null;
+      try {
+        w.close();
+      } catch {
+      }
     }
-    return base;
-  } };
+    enchufa(z.url);
+  };
+  var oculto = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      oculto = performance.now();
+      return;
+    }
+    if (!TEMAS.size) return;
+    const mucho = oculto && performance.now() - oculto > 2e4;
+    oculto = 0;
+    for (const u of repes()) mucho && Z.has(u) ? rehaz(Z.get(u)) : enchufa(u);
+  });
+  for (const e of ["online", "pageshow"]) addEventListener(e, () => {
+    if (TEMAS.size) for (const u of repes()) enchufa(u);
+  });
+  setInterval(() => {
+    const t = performance.now();
+    for (const z of abiertos()) {
+      const v = z.env.values().next().value;
+      if (v && t - v > 12e3 && z.env.size > 3) rehaz(z);
+    }
+  }, 4e3);
 })();
+/*! Bundled license information:
+
+@noble/secp256k1/index.js:
+  (*! noble-secp256k1 - MIT License (c) 2019 Paul Miller (paulmillr.com) *)
+*/

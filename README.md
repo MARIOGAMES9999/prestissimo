@@ -13,10 +13,11 @@ No hay que instalar nada: se abre la página y se juega. Si quieres, puedes inst
 
 Quien lleva la sala puede expulsar o bloquear a otra persona. El bloqueo reconoce el navegador, no a la persona: para que no entre nadie más, cierra la sala.
 
-Los navegadores se conectan directamente entre sí (WebRTC). Eso significa dos cosas:
+Los navegadores se conectan directamente entre sí (WebRTC). Si alguna red no lo permite, los datos de la partida pasan por repetidores públicos de la red nostr, que también sirven para que los navegadores se encuentren. Ten en cuenta que:
 
-- Quienes comparten el juego en línea pueden llegar a ver la dirección IP de los demás.
-- Algunas redes de empresa o de móvil bloquean este tipo de conexión, y desde ellas no se puede entrar.
+- Quienes comparten el juego en línea pueden llegar a ver la dirección IP de los demás, y los repetidores ven la de quien se conecta.
+- Por la reserva, los datos van cifrados con una clave que sale del código de la sala: quien tenga el código puede leerlos. No escribas datos personales en el chat.
+- La reserva tiene algo más de retardo. En la lista de pilotos aparece como «conexión de reserva».
 
 ## Conducir girando el mando
 
@@ -24,6 +25,7 @@ Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switc
 
 ## Versiones
 
+- V3.1 (28/12/2026): arreglada la conexión en línea. Si dos redes no permiten la conexión directa, los datos pasan por una conexión de reserva; si la directa se corta en plena carrera, la reserva toma el relevo; y los avisos dicen qué ocurre de verdad, con un botón para actualizar el juego.
 - V3 (28/12/2026): MotoGP, con los 22 pilotos de 2026, caídas y temporada completa con carrera corta y larga; 13 circuitos nuevos, 58 en total, con calles, edificios, bosques y agua sacados de mapas reales; mucho menos trabajo de dibujo por fotograma; flechas de proximidad a izquierda, derecha y atrás; dirección girando el mando; escuela de pilotaje con doce lecciones; dificultad que se adapta; retos con tu fantasma en Contrarreloj.
 - V2.3 (28/12/2026): seis modos en el multijugador, en pantalla partida y en línea (carrera, campeonato, eliminación, contrarreloj, derrape y libre); los 45 circuitos revisados para que nada del decorado pise la pista.
 - V2.2 (28/12/2026): los rivales se adelantan entre ellos; el color de cada neumático corresponde a su compuesto; en línea, quien lleva la sala puede expulsar, bloquear, cerrar la puerta o ceder el mando, y hay mensajes, votación de circuito, puntos y salida automática; calibración guiada para conducir inclinando el móvil.
