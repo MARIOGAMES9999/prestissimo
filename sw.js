@@ -1,5 +1,5 @@
 // Prestissimo sin conexión: la página se pide siempre a la red para tener la última versión y, si no responde, se usa la guardada
-const CAJA = 'prestissimo-2.1', FIJOS = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
+const CAJA = 'prestissimo-2.2', FIJOS = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CAJA).then(c => c.addAll(FIJOS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k.startsWith('prestissimo-') && k !== CAJA).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

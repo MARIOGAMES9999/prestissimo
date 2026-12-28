@@ -21,8 +21,8 @@ function aplicaGuardada() {
 }
 // ── Pausa: al volver, cuenta atrás para recolocar las manos ──
 function reanuda() {
-  $('pausa').hidden = true; document.activeElement?.blur(); if (CFG.cuenta === 0 || J.fase === 'luces' || J.fase === 'intro') { J.estado = 'carrera'; SON.ctx?.resume?.(); J.ult = performance.now(); return; }
-  J.estado = 'cuenta'; const id = J.idCta = {}; let n = 3; const paso = () => { if (J.idCta !== id || J.estado !== 'cuenta') return; if (n) { mensaje(String(n), '', .75); n--; setTimeout(paso, 620); } else { mensaje('', '', .01); J.estado = 'carrera'; SON.ctx?.resume?.(); J.ult = performance.now(); } }; paso();
+  $('pausa').hidden = true; document.activeElement?.blur(); if (CFG.cuenta === 0 || J.fase === 'luces' || J.fase === 'intro') { if (CFG.tac.cal.com.ini) centraGiro(500); J.estado = 'carrera'; SON.ctx?.resume?.(); J.ult = performance.now(); return; }
+  J.estado = 'cuenta'; const id = J.idCta = {}; let n = 3; const paso = () => { if (J.idCta !== id || J.estado !== 'cuenta') return; if (n) { mensaje(String(n), '', .75); n--; setTimeout(paso, 620); } else { mensaje('', '', .01); if (CFG.tac.cal.com.ini) centraGiro(500); J.estado = 'carrera'; SON.ctx?.resume?.(); J.ult = performance.now(); } }; paso();
 }
 // ── Registro de fallos: se quedan en este dispositivo y solo salen de aquí si la persona copia el informe ──
 const FALLOS = { seg: 0 };

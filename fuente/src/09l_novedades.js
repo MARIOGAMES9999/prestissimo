@@ -3,6 +3,13 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '2.2', fecha: '2026-12-28', img: 'nov_2_2', titulo: 'Ahora pelean todos', lema: 'Los rivales también se adelantan entre ellos, y en línea la sala es tuya.', accion: ['Correr una carrera', () => { cierraNov(); entraModo('carrera'); }], puntos: [
+    ['Adelantamientos entre rivales', 'Aguantan en el rebufo, salen en la recta y rematan en la frenada. Cada piloto tiene sus rachas, y la clasificación deja coches rápidos fuera de sitio.'],
+    ['El color del neumático, de verdad', 'Rojo, amarillo, blanco, verde o azul según el compuesto que lleva cada coche, también al parar en boxes, en las repeticiones y en el garaje.'],
+    ['Una sala con normas', 'Quien la lleva puede expulsar, bloquear para siempre, cerrar la puerta o ceder el mando.'],
+    ['Antes de la carrera', 'Escribíos en la sala y en la parrilla, votad el circuito, sumad puntos entre carreras y salid solos cuando todos estéis preparados.'],
+    ['Inclinar el móvil, calibrado a tus manos', 'Tres pasos y el volante aprende tu postura, tu recorrido a cada lado y tu pulso. El centro se toma en el semáforo.'],
+  ] },
   { v: '2.1', fecha: '2026-12-28', img: 'nov_2_1', titulo: 'Cierra los ojos y sabrás cuál es', lema: 'Todos los coches suenan con grabaciones de motores reales.', accion: ['Escuchar los motores', () => { cierraNov(); entraModo('coches'); }], puntos: [
     ['Motores de verdad', 'Dieciséis motores hechos con grabaciones reales: del V10 de Schumacher en Suzuka a los camiones de Le Mans.'],
     ['Cada Fórmula 1, con su voz', 'Once escuderías, once sonidos: el Honda petardea, el Audi rasga y el Mercedes suena limpio.'],

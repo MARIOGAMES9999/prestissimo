@@ -200,20 +200,27 @@
         <div id="redSala" hidden>
           <div class="salaCab"><div><h2 id="salaT"></h2><p id="salaP" class="nota"></p></div><div class="cod"><span>Código</span><b id="salaC"></b></div></div>
           <div class="inv"><button id="salaInv" class="cta">Copiar invitación</button><a id="salaWa" class="bot" target="_blank" rel="noopener">Enviar por WhatsApp</a><p id="salaNI" class="nota"></p><textarea id="salaEn" readonly rows="2" hidden aria-label="Texto de la invitación"></textarea></div>
-          <div class="redDos">
-            <div><h3>Pilotos</h3><div id="salaJ"></div><div class="fila redMio"><label>Tu coche<select id="salaCo"></select></label><label>Color<input type="color" id="salaK"></label></div><h3>Mensajes</h3><div id="salaCh"></div><div class="chips" id="salaFr"></div></div>
+          <div class="salaDos">
+            <div><h3>Pilotos</h3><div id="salaJ"></div><div id="salaIdos" hidden></div><div class="fila redMio"><label>Tu coche<select id="salaCo"></select></label><label>Color<input type="color" id="salaK"></label></div>
+              <h3>¿Dónde corremos?</h3><label>Mi voto<select id="salaV"></select></label><div id="salaVo"></div></div>
+            <div class="salaMsg"><h3>Mensajes</h3><div id="salaCh" role="log" aria-label="Mensajes de la sala" tabindex="0"></div><p id="salaW" class="nota"></p><form id="salaF" class="redCod"><input type="text" id="salaTx" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="Escribe un mensaje" aria-label="Mensaje para la sala"><button class="cta">Enviar</button></form><div class="chips reac" id="salaRe"></div><div class="chips" id="salaFr"></div><p id="salaAv" class="nota"></p></div>
+          </div>
+          <div class="salaDos">
             <div><h3>Carrera</h3><p id="salaR" class="nota"></p>
               <label>Conducción<select data-sala="fis"><option value="std">Estándar</option><option value="sim">Simulación: como en la vida real</option></select></label>
               <label>Circuito<select id="salaCi" data-sala="circuito"></select></label>
               <div class="fila dos"><label>Vueltas<input type="number" data-sala="vueltas" min="1" max="30" inputmode="numeric"></label><label>Rivales de la IA<input type="number" data-sala="rivales" min="0" max="14" inputmode="numeric"></label></div>
-              <div class="fila dos"><label>Nivel de la IA<select data-sala="nivel"><option value="0">Fácil</option><option value="1">Media</option><option value="2">Difícil</option><option value="3">Leyenda</option></select></label><label>Ambiente<select id="salaAm" data-sala="ambiente"></select></label></div>
+              <div class="fila dos"><label>Nivel de la IA<select data-sala="nivel"><option value="0">Fácil</option><option value="1">Media</option><option value="2">Difícil</option><option value="3">Leyenda</option></select></label><label>Ambiente<select id="salaAm" data-sala="ambiente"></select></label></div></div>
+            <div><h3>Reglas</h3>
               <div class="fila dos"><label>Límites de pista<select id="salaLi" data-sala="limites"></select></label><label>Neumáticos y combustible<select data-sala="desgaste"><option value="no">Sin desgaste</option><option value="real">Desgaste real</option><option value="x4">Desgaste x4</option><option value="x10">Desgaste x10</option></select></label></div>
-              <div class="ayudas"><label><input type="checkbox" data-sala="igual"> Todos con el coche de quien lleva la sala</label><label><input type="checkbox" data-sala="contacto"> Contacto entre coches</label><label><input type="checkbox" data-sala="dano"> Daños</label></div></div>
+              <label>Mensajes<select data-sala="chat"><option value="todo">Todos pueden escribir</option><option value="frases">Solo frases hechas</option></select></label>
+              <div class="ayudas uno"><label><input type="checkbox" data-sala="sola"> Empezar sola cuando todos estén preparados</label><label><input type="checkbox" data-sala="cerr"> Cerrar la sala: no entra nadie más</label><label><input type="checkbox" data-sala="igual"> Todos con el coche de quien lleva la sala</label><label><input type="checkbox" data-sala="contacto"> Contacto entre coches</label><label><input type="checkbox" data-sala="dano"> Daños</label></div></div>
           </div>
           <p id="salaN" class="nota"></p>
           <div class="fila dos"><button id="salaIr" class="cta"></button><button id="salaSal" class="sec">Salir de la sala</button></div>
         </div>
         <p id="redAviso" class="aviso" role="status"></p>
+        <details id="redBloq" hidden><summary id="redBloqN"></summary><div id="redBloqL"></div></details>
       </div>
     </aside>
   </section>
@@ -243,6 +250,7 @@
 <canvas id="hudV" hidden></canvas><div id="tacV" hidden></div><button id="bPauV" hidden>Pausa</button>
 <section id="hud" hidden>
   <div id="hProg" hidden></div><div id="hNom" hidden></div><div id="hRed" hidden></div>
+  <div id="hChat" hidden><b>Mientras cargan los demás</b><div id="hChL"></div><form id="hChF"><input type="text" id="hChI" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="Escribe un mensaje" aria-label="Mensaje para la sala"><button>Enviar</button></form></div>
   <div id="hPos"><b id="hP">1</b><span id="hPt"></span><b id="hV"></b><span id="hVt"></span><p id="hAvi" hidden>Límites<i></i><i></i><i></i></p></div>
   <ol id="hTabla"></ol>
   <div id="hTiempos"><span>Vuelta</span><b id="hAct">0:00,000</b><span>Última</span><b id="hUlt">–</b><span>Mejor</span><b id="hMej">–</b><em id="hDel"></em><p id="hSec"><i></i><i></i><i></i></p></div>
@@ -266,12 +274,14 @@
   <div id="hBot"><button id="bCam">Cámara</button><button id="bRep">Reponer</button><button id="bBox">Boxes</button><button id="bReb">Rebobinar</button><button id="bPau">Pausa</button></div>
 </section>
 
+<section id="calib" role="dialog" aria-modal="true" aria-labelledby="caT" hidden><div><p id="caN"></p><h2 id="caT"></h2><p id="caP"></p><canvas id="caG" width="560" height="330"></canvas><p id="caE" role="status"></p><div class="caB"><button id="caIr" class="cta"></button><button id="caRe" class="sec">Repetir</button><button id="caX" class="sec">Cancelar</button></div></div></section>
 <section id="pausa" class="velo" hidden><div class="caja">
   <h2 id="pausaT">En pausa</h2>
   <button id="pSeguir" class="cta">Seguir</button>
   <button id="pRei" class="sec">Reiniciar</button>
   <button id="pIA" class="sec">Que conduzca la IA</button>
   <div class="fila dos"><button id="pRepl" class="sec">Repetición</button><button id="pFoto" class="sec">Modo foto</button><button id="pTele" class="sec">Telemetría</button><button id="pCtl" class="sec">Controles</button></div>
+  <div id="pRed" hidden><h3>Mensaje rápido</h3><div class="chips" id="pRedF"></div><h3>Pilotos en la sala</h3><div id="pRedL"></div></div>
   <details class="ayP"><summary>Ayudas a la conducción</summary><div class="ayudas uno ayuS"></div></details>
   <fieldset class="ayudas uno"><legend>Imagen y sonido</legend>
     <label><input type="checkbox" id="z-blur"> Desenfoque de movimiento</label>

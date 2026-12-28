@@ -9,6 +9,9 @@ No hay que instalar nada: se abre la página y se juega. Si quieres, puedes inst
 1. Entra en Multijugador y elige «Por internet».
 2. Crea una sala y pulsa «Copiar invitación» o «Enviar por WhatsApp».
 3. Quien abra ese enlace entra directamente en la sala. No necesita cuenta.
+4. Todos tienen que usar la misma versión del juego. Si alguien no puede entrar, que recargue la página.
+
+Quien lleva la sala puede expulsar o bloquear a otra persona. El bloqueo reconoce el navegador, no a la persona: para que no entre nadie más, cierra la sala.
 
 Los navegadores se conectan directamente entre sí (WebRTC). Eso significa dos cosas:
 
@@ -17,6 +20,7 @@ Los navegadores se conectan directamente entre sí (WebRTC). Eso significa dos c
 
 ## Versiones
 
+- V2.2 (28/12/2026): los rivales se adelantan entre ellos; el color de cada neumático corresponde a su compuesto; en línea, quien lleva la sala puede expulsar, bloquear, cerrar la puerta o ceder el mando, y hay mensajes, votación de circuito, puntos y salida automática; calibración guiada para conducir inclinando el móvil.
 - V2.1 (28/12/2026): todos los coches suenan con grabaciones de motores reales, con una voz para cada escudería de Fórmula 1; efectos reales de neumáticos, golpes, boxes y público; botón para escuchar cada motor en el garaje.
 - V2 (28/12/2026): menú nuevo con vídeos; carrera de piloto, de la cantera a la Fórmula 1; modo Mánager con desarrollo, fichajes y carreras en directo desde el muro; escuderías y pilotos reales; trece coches modelados de nuevo; editor de forma, pintura, rótulos y calcomanías.
 - V1.3 (28/12/2026): dos modos de conducción, Estándar y Simulación, con velocidades y reglas ajustadas a la realidad; ayudas que se quitan una a una, también en carrera; dirección y cámara más estables.
