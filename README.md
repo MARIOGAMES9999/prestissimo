@@ -20,6 +20,7 @@ Los navegadores se conectan directamente entre sí (WebRTC). Eso significa dos c
 
 ## Versiones
 
+- V2.3 (28/12/2026): seis modos en el multijugador, en pantalla partida y en línea (carrera, campeonato, eliminación, contrarreloj, derrape y libre); los 45 circuitos revisados para que nada del decorado pise la pista.
 - V2.2 (28/12/2026): los rivales se adelantan entre ellos; el color de cada neumático corresponde a su compuesto; en línea, quien lleva la sala puede expulsar, bloquear, cerrar la puerta o ceder el mando, y hay mensajes, votación de circuito, puntos y salida automática; calibración guiada para conducir inclinando el móvil.
 - V2.1 (28/12/2026): todos los coches suenan con grabaciones de motores reales, con una voz para cada escudería de Fórmula 1; efectos reales de neumáticos, golpes, boxes y público; botón para escuchar cada motor en el garaje.
 - V2 (28/12/2026): menú nuevo con vídeos; carrera de piloto, de la cantera a la Fórmula 1; modo Mánager con desarrollo, fichajes y carreras en directo desde el muro; escuderías y pilotos reales; trece coches modelados de nuevo; editor de forma, pintura, rótulos y calcomanías.

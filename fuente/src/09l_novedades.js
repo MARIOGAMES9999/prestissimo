@@ -3,6 +3,13 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '2.3', fecha: '2026-12-28', img: 'nov_2_3', titulo: 'Seis maneras de picarse', lema: 'Elegid modo en el multijugador, en la misma pantalla o por internet.', accion: ['Jugar con amigos', () => { cierraNov(); entraModo('multi'); }], puntos: [
+    ['Elige a qué jugáis', 'Carrera, campeonato, eliminación, contrarreloj, derrape o conducción libre. Hasta cuatro en casa y ocho por internet.'],
+    ['Campeonatos con amigos', 'Tres, cinco u ocho circuitos al azar, o una de las copas. Los puntos se guardan carrera a carrera hasta que hay campeón.'],
+    ['Eliminación y derrape, entre varios', 'Quien cae se queda mirando a los demás. En contrarreloj y derrape nadie choca con nadie.'],
+    ['Todo a mano', 'Circuito, duración, rivales y reglas se eligen en el mismo panel, y solo aparecen los ajustes que tocan.'],
+    ['La pista, siempre despejada', 'Ni gradas ni césped en mitad del asfalto: los 45 circuitos revisados metro a metro, y una revisión automática que también cuida los tuyos.'],
+  ] },
   { v: '2.2', fecha: '2026-12-28', img: 'nov_2_2', titulo: 'Ahora pelean todos', lema: 'Los rivales también se adelantan entre ellos, y en línea la sala es tuya.', accion: ['Correr una carrera', () => { cierraNov(); entraModo('carrera'); }], puntos: [
     ['Adelantamientos entre rivales', 'Aguantan en el rebufo, salen en la recta y rematan en la frenada. Cada piloto tiene sus rachas, y la clasificación deja coches rápidos fuera de sitio.'],
     ['El color del neumático, de verdad', 'Rojo, amarillo, blanco, verde o azul según el compuesto que lleva cada coche, también al parar en boxes, en las repeticiones y en el garaje.'],

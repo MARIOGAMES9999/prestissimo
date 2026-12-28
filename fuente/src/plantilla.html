@@ -181,8 +181,9 @@
       <div class="seg" id="mVista"><button data-v="local">En este dispositivo</button><button data-v="red">Por internet</button></div>
       <div id="mLocal">
         <div class="fila mCab"><fieldset class="seg" id="locN"><legend>Jugadores</legend><button data-v="2">Dos</button><button data-v="3">Tres</button><button data-v="4">Cuatro</button></fieldset><label id="locDiv">Pantalla<select id="locD"><option value="h">Arriba y abajo</option><option value="v">Lado a lado</option></select></label></div>
+        <h3>Qué corréis</h3><div class="modM" id="locMo"></div><p id="locMd" class="nota"></p><p id="locCp" class="nota" hidden></p><div class="camM" id="locCa"></div>
         <fieldset class="fisF"><legend>Conducción</legend><div class="seg fisM"></div></fieldset>
-        <div id="locJ"></div>
+        <h3>Quién juega</h3><div id="locJ"></div>
         <p class="nota">¿Tenéis mandos? Conectadlos y pulsad un botón: cada uno ocupa su sitio.</p>
         <p id="locNota" class="nota"></p>
       </div>
@@ -206,15 +207,12 @@
             <div class="salaMsg"><h3>Mensajes</h3><div id="salaCh" role="log" aria-label="Mensajes de la sala" tabindex="0"></div><p id="salaW" class="nota"></p><form id="salaF" class="redCod"><input type="text" id="salaTx" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="Escribe un mensaje" aria-label="Mensaje para la sala"><button class="cta">Enviar</button></form><div class="chips reac" id="salaRe"></div><div class="chips" id="salaFr"></div><p id="salaAv" class="nota"></p></div>
           </div>
           <div class="salaDos">
-            <div><h3>Carrera</h3><p id="salaR" class="nota"></p>
+            <div><h3>Qué corréis</h3><p id="salaR" class="nota"></p><div class="modM" id="salaMo"></div><p id="salaMd" class="nota"></p><div id="salaCp" class="cpM" hidden></div>
+              <div class="camM" id="salaCa"></div></div>
+            <div><h3>Reglas de la sala</h3>
               <label>Conducción<select data-sala="fis"><option value="std">Estándar</option><option value="sim">Simulación: como en la vida real</option></select></label>
-              <label>Circuito<select id="salaCi" data-sala="circuito"></select></label>
-              <div class="fila dos"><label>Vueltas<input type="number" data-sala="vueltas" min="1" max="30" inputmode="numeric"></label><label>Rivales de la IA<input type="number" data-sala="rivales" min="0" max="14" inputmode="numeric"></label></div>
-              <div class="fila dos"><label>Nivel de la IA<select data-sala="nivel"><option value="0">Fácil</option><option value="1">Media</option><option value="2">Difícil</option><option value="3">Leyenda</option></select></label><label>Ambiente<select id="salaAm" data-sala="ambiente"></select></label></div></div>
-            <div><h3>Reglas</h3>
-              <div class="fila dos"><label>Límites de pista<select id="salaLi" data-sala="limites"></select></label><label>Neumáticos y combustible<select data-sala="desgaste"><option value="no">Sin desgaste</option><option value="real">Desgaste real</option><option value="x4">Desgaste x4</option><option value="x10">Desgaste x10</option></select></label></div>
               <label>Mensajes<select data-sala="chat"><option value="todo">Todos pueden escribir</option><option value="frases">Solo frases hechas</option></select></label>
-              <div class="ayudas uno"><label><input type="checkbox" data-sala="sola"> Empezar sola cuando todos estén preparados</label><label><input type="checkbox" data-sala="cerr"> Cerrar la sala: no entra nadie más</label><label><input type="checkbox" data-sala="igual"> Todos con el coche de quien lleva la sala</label><label><input type="checkbox" data-sala="contacto"> Contacto entre coches</label><label><input type="checkbox" data-sala="dano"> Daños</label></div></div>
+              <div class="ayudas uno"><label><input type="checkbox" data-sala="igual"> Todos con el coche de quien lleva la sala</label><label><input type="checkbox" data-sala="sola"> Empezar sola cuando todos estén preparados</label><label><input type="checkbox" data-sala="cerr"> Cerrar la sala: no entra nadie más</label></div></div>
           </div>
           <p id="salaN" class="nota"></p>
           <div class="fila dos"><button id="salaIr" class="cta"></button><button id="salaSal" class="sec">Salir de la sala</button></div>
@@ -281,7 +279,7 @@
   <button id="pRei" class="sec">Reiniciar</button>
   <button id="pIA" class="sec">Que conduzca la IA</button>
   <div class="fila dos"><button id="pRepl" class="sec">Repetición</button><button id="pFoto" class="sec">Modo foto</button><button id="pTele" class="sec">Telemetría</button><button id="pCtl" class="sec">Controles</button></div>
-  <div id="pRed" hidden><h3>Mensaje rápido</h3><div class="chips" id="pRedF"></div><h3>Pilotos en la sala</h3><div id="pRedL"></div></div>
+  <div id="pRed" hidden><h3>Mensaje rápido</h3><div class="chips" id="pRedF"></div><h3>Pilotos en la sala</h3><div id="pRedL"></div><button id="pFinT" class="sec" hidden>Terminar para todos y volver a la sala</button></div>
   <details class="ayP"><summary>Ayudas a la conducción</summary><div class="ayudas uno ayuS"></div></details>
   <fieldset class="ayudas uno"><legend>Imagen y sonido</legend>
     <label><input type="checkbox" id="z-blur"> Desenfoque de movimiento</label>
@@ -296,7 +294,7 @@
 
 <section id="fin" class="velo" hidden><div class="caja grande">
   <h2 id="fTit"></h2><p id="fSub"></p><p id="fReto" hidden></p><div id="fXp" hidden><b id="fXpT"></b><div class="barraN"><i id="fXpB"></i></div></div>
-  <div class="scroll"><table><thead><tr><th>Pos.</th><th class="name">Piloto</th><th>Coche</th><th>Tiempo</th><th>Mejor</th><th>Paradas</th><th>Sanciones</th><th id="fPts">Puntos</th></tr></thead><tbody id="fTab"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Pos.</th><th class="name">Piloto</th><th>Coche</th><th id="fT4">Tiempo</th><th>Mejor</th><th>Paradas</th><th>Sanciones</th><th id="fPts">Puntos</th></tr></thead><tbody id="fTab"></tbody></table></div>
   <div class="scroll"><h3>Posición vuelta a vuelta</h3><svg id="fGraf"></svg></div>
   <div id="fCampC"><h3>Campeonato</h3><div id="fCamp" class="tcamp"></div></div>
   <div class="fila cuatro"><button id="fRei" class="cta">Repetir</button><button id="fRep" class="sec">Ver la repetición</button><button id="fTele" class="sec">Telemetría</button><button id="fSalir" class="sec">Volver al menú</button></div>
