@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Construye el juego a partir de src/ y recursos/.  Uso: python3 construir.py
+  index.html   un solo archivo con todo dentro (para pruebas)
+  web/         edición de claude.ai: código, imágenes y datos en archivos sueltos y legibles
+  abierta/     edición para cualquier alojamiento web: un solo archivo con conexión directa entre navegadores"""
+import base64, json, pathlib, re, shutil, struct, zlib
+R = pathlib.Path(__file__).parent; REC = R / 'recursos'; SRC = R / 'src'; WEB = R / 'web'; ABI = R / 'abierta'
+b64 = lambda p: base64.b64encode(p.read_bytes()).decode(); mini = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+IMG = [p for p in sorted(REC.glob('*')) if p.suffix in ('.webp', '.jpg')]
+leeJS = lambda: '\n'.join(f'// ═════════ {p.name} ═════════\n' + p.read_text() for p in sorted(SRC.glob('*.js')))
+# «{data:x}» en código minificado parece una URI de datos a ojos de un analizador: un espacio lo evita sin cambiar nada
+MODS = sorted(p.stem for p in REC.glob('mod_*.json'))
+VID = REC / 'videos'
+BAN = sorted(p.stem[4:] for p in REC.glob('son_*.mp3')) # bancos de sonido
+def sonidos(d): (d / 'son').mkdir(exist_ok=True); [shutil.copy(REC / f'son_{k}.{x}', d / 'son' / f'{k}.{x}') for k in BAN for x in ('mp3', 'json')]
+limpia = lambda s: re.sub(r"\bdata:(?=[A-Za-z_$][\w$.]*[,}\s])", 'data: ', s)
+tres = limpia((REC / 'three.js').read_text().replace('</script', '<\\/script')); js = limpia(leeJS()); css = (SRC / 'estilo.css').read_text() + (SRC / 'estilo2.css').read_text(); plant = (SRC / 'plantilla.html').read_text()
+
+def incrustado(red='', mods=True):
+    d = [f"DATOS[{json.dumps(p.stem)}]='data:image/{'webp' if p.suffix == '.webp' else 'jpeg'};base64,{b64(p)}';" for p in IMG]
+    d += [f"DATOS.trees_img=DATOS.trees;DATOS.trees={(REC / 'trees.json').read_text()};"] + [f"DATOS.{n}={(REC / (n + '.json')).read_text()};" for n in ('sky', 'car', 'circuitos', *(MODS if mods else []))]
+    if mods: d += [f"DATOS['son_{k}']={(REC / f'son_{k}.json').read_text()};DATOS['sonm_{k}']='{b64(REC / f'son_{k}.mp3')}';" for k in BAN]
+    fu = ''.join(f"@font-face{{font-family:'{f}';font-weight:{w};font-style:{st};font-display:swap;src:url(data:font/woff2;base64,{b64(REC / (a + '.woff2'))}) format('woff2')}}\n" for f, w, st, a in [('Barlow Condensed', 600, 'normal', 'barlow-condensed-latin-600-normal'), ('Barlow Condensed', 800, 'italic', 'barlow-condensed-latin-800-italic'), ('Barlow', 500, 'normal', 'barlow-latin-500-normal'), ('Barlow', 700, 'normal', 'barlow-latin-700-normal')])
+    return plant.replace('/*FUENTES*/', fu).replace('/*ESTILO*/', css).replace('<!--MOTOR-->', '<script>' + tres + '</script>').replace('<!--DATOS-->', '<script>const DATOS={};\n' + '\n'.join(d) + '</script>' + red).replace('/*JUEGO*/', js)
+
+def infla(s):
+    b = base64.b64decode(s)
+    for w in (-15, 15, 31):
+        try: return zlib.decompress(b, w)
+        except zlib.error: pass
+    raise ValueError('compresión desconocida')
+firma = lambda v, n: v - (1 << n) if v >= 1 << (n - 1) else v
+
+def circuitos():
+    C = json.loads((REC / 'circuitos.json').read_text()); (WEB / 'datos').mkdir(parents=True); L = []; G = {}
+    for c in C:
+        u = infla(c['d']); t = len(u) // 2; z = [u[i] | u[t + i] << 8 for i in range(t)]; v = [(q >> 1) ^ -(q & 1) for q in z]; n, g, p = c['n'], c['nx'] * c['ny'], 0; T = []
+        for k in (n, n, n, g, 18 * 144): T.append(v[p:p + k]); p += k
+        L.append({**{k: q for k, q in c.items() if k != 'd'}, 'v': {'x': T[0], 'y': T[1], 'h': T[2]}, 'rel': f'datos/relieve-{len(L) // 6 + 1}.json'}); G.setdefault(L[-1]['rel'], {})[c['id']] = {'cerca': T[3], 'lejos': T[4]}
+    for f, q in G.items(): (WEB / f).write_text('{\n' + ',\n'.join(json.dumps(k) + ':' + mini(v) for k, v in q.items()) + '\n}')
+    (WEB / 'datos/circuitos.json').write_text('[\n' + ',\n'.join(mini(c) for c in L) + '\n]')
+
+def mallas(origen, pre, indice): # binario compacto → listas de números en archivos de tamaño moderado
+    A = json.loads((REC / f'{origen}.json').read_text()); I = {}
+    for lod in ('hi', 'lo'):
+        u = infla(A[lod]['d']); I[lod] = []; piezas = []; junta = lambda o, n: [firma(u[o + i] | u[o + n + i] << 8, 16) for i in range(n)]
+        for k, e in enumerate(A[lod]['meta']):
+            nv = e['nv']; q = dict(e); q['p'] = junta(e['p'], nv * 3); q['q'] = [firma(x, 8) for x in u[e['q']:e['q'] + nv * 3]]; q['i'] = junta(e['i'], e['ni'])
+            if 'u' in e: q['u'] = [round(x, 5) for x in struct.unpack(f'<{nv * 2}f', u[e['u']:e['u'] + nv * 8])]
+            if 'a' in e: q['a'] = junta(e['a'], nv * 2)
+            if 'o' in e: q['o'] = [firma(x, 8) for x in u[e['o']:e['o'] + nv]]
+            piezas.append(mini(q))
+        while piezas:
+            t = [piezas.pop(0)]
+            while piezas and sum(map(len, t)) + len(piezas[0]) < 700000: t.append(piezas.pop(0))
+            f = f'datos/{pre}-{lod}-{len(I[lod]) + 1}.json'; (WEB / f).write_text('[\n' + ',\n'.join(t) + '\n]'); I[lod].append(f)
+    if 'info' in A: I['info'] = A['info']
+    (WEB / 'datos' / indice).write_text(mini(I))
+def coche():
+    mallas('car', 'coche', 'coche.json')
+    for m in MODS: mallas(m, m.replace('_', '-'), m.replace('_', '-') + '.json')
+
+INSTALABLE = """<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="theme-color" content="#15171a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prestissimo">
+<meta name="description" content="Juego de carreras 3D gratis en el navegador: 18 coches, 45 circuitos reales, retos diarios y multijugador.">"""
+
+def instalable():
+    """Lo que necesita la edición web para instalarse y funcionar sin conexión"""
+    v = re.search(r"v: '([\d.]+)', fecha", (SRC / '09l_novedades.js').read_text()).group(1)
+    for n in ('icono-192', 'icono-512', 'icono-180', 'icono-mascara'): shutil.copy(REC / f'{n}.png', ABI / f'{n}.png')
+    M = {'name': 'Prestissimo', 'short_name': 'Prestissimo', 'description': 'Juego de carreras 3D: coches, circuitos reales, retos diarios y multijugador.', 'lang': 'es', 'start_url': './', 'scope': './', 'id': './', 'display': 'fullscreen', 'display_override': ['fullscreen', 'standalone'], 'orientation': 'any', 'background_color': '#15171a', 'theme_color': '#15171a', 'categories': ['games', 'sports'],
+         'icons': [{'src': 'icono-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icono-512.png', 'sizes': '512x512', 'type': 'image/png'}, {'src': 'icono-mascara.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}
+    (ABI / 'manifest.webmanifest').write_text(json.dumps(M, ensure_ascii=False, indent=1))
+    (ABI / 'sw.js').write_text("""// Prestissimo sin conexión: la página se pide siempre a la red para tener la última versión y, si no responde, se usa la guardada
+const CAJA = 'prestissimo-%s', FIJOS = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
+self.addEventListener('install', e => e.waitUntil(caches.open(CAJA).then(c => c.addAll(FIJOS)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k.startsWith('prestissimo-') && k !== CAJA).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (e.request.mode === 'navigate') {
+    e.respondWith((async () => {
+      const c = await caches.open(CAJA), guardada = await c.match('./'), red = fetch('./', { cache: 'no-cache' }).then(r => { if (r.ok) c.put('./', r.clone()); return r; });
+      if (!guardada) return red; red.catch(() => { }); const lento = new Promise(f => setTimeout(() => f(null), 6000)); try { return await Promise.race([red, lento]) || guardada; } catch { return guardada; }
+    })()); return;
+  }
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(q => { if (q.ok && q.status === 200 && /\\/(datos|videos|son)\\//.test(u.pathname)) { const c = q.clone(); caches.open(CAJA).then(k => k.put(e.request, c)).catch(() => { }); } return q; })));
+});
+""" % v)
+
+def web():
+    if WEB.exists(): shutil.rmtree(WEB)
+    (WEB / 'img').mkdir(parents=True); D = {}
+    for p in IMG: shutil.copy(p, WEB / 'img' / p.name); D['trees_img' if p.stem == 'trees' else p.stem] = f'img/{p.name}'
+    circuitos(); coche(); shutil.copy(REC / 'sky.json', WEB / 'datos/cielos.json'); shutil.copy(REC / 'trees.json', WEB / 'datos/arboles.json')
+    (WEB / 'three.js').write_text(tres); (WEB / 'juego.js').write_text(js); (WEB / 'estilo.css').write_text(css)
+    h = re.sub(r'<style>.*?</style>', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@500;700&display=swap">\n<link rel="stylesheet" href="estilo.css">', plant, flags=re.S)
+    h = h.replace('<!--MOTOR-->', '<script src="three.js"></script>').replace('<!--DATOS-->', '<script>const DATOS = ' + json.dumps(D, indent=1) + ';</script>').replace('<script>\n/*JUEGO*/\n</script>', '<script src="juego.js"></script>'); h = h.replace('<!--INSTALABLE-->\n', ''); (WEB / 'index.html').write_text(h)
+    if VID.exists(): shutil.copytree(VID, WEB / 'videos', dirs_exist_ok=True)
+    sonidos(WEB)
+    F = [p for p in WEB.rglob('*') if p.is_file()]; print('web/', len(F), 'archivos,', round(sum(p.stat().st_size for p in F) / 1e6, 2), 'MB; mayor:', max(F, key=lambda p: p.stat().st_size).name, round(max(p.stat().st_size for p in F) / 1e6, 2), 'MB')
+
+import subprocess, sys, tempfile
+_t = pathlib.Path(tempfile.mkdtemp()) / 'juego.js'; _t.write_text(js); _r = subprocess.run(['node', '--check', str(_t)], capture_output=True, text=True)
+if _r.returncode: sys.exit('Error de sintaxis, no se construye nada:\n' + _r.stderr[:900])
+for _f in sorted(SRC.glob('*.js')): # un comentario a mitad de línea puede anular código sin avisar
+    for _i, _l in enumerate(_f.read_text().splitlines(), 1):
+        _q = re.sub(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|`(?:\\.|[^`\\])*`", '""', _l); _m = re.search(r'(?<![:\\/"])//(.*)$', _q)
+        if _m and _q[:_m.start()].strip() and re.search(r'[\w\])]\.\w+ *(?:=[^=]|\(|\.\w)', _m.group(1)): sys.exit(f'Comentario que anula código en {_f.name}:{_i}: {_m.group(1)[:90]}')
+_n = re.findall(r'^(?:async )?(?:function|const|let) ([A-Za-z0-9_]+)', js, re.M); _d = sorted({x for x in _n if _n.count(x) > 1})
+if _d: sys.exit('Nombres repetidos: ' + ', '.join(_d))
+h = incrustado(); (R / 'index.html').write_text(h); print('index.html', round(len(h.encode()) / 1e6, 2), 'MB'); web()
+if (REC / 'trystero' / 'conexion.js').exists():
+    ABI.mkdir(exist_ok=True); a = incrustado('<script>' + (REC / 'trystero' / 'conexion.js').read_text().replace('</script', '<\\/script') + '</script>', False); shutil.rmtree(ABI / 'datos', True); (ABI / 'datos').mkdir(); [shutil.copy(REC / f'{m}.json', ABI / 'datos' / f"{m.replace('_', '-')}.json") for m in MODS]; VID.exists() and shutil.copytree(VID, ABI / 'videos', dirs_exist_ok=True); shutil.rmtree(ABI / 'son', True); sonidos(ABI); a = a.replace('<!--INSTALABLE-->', INSTALABLE); instalable(); (ABI / 'index.html').write_text(a); print('abierta/index.html', round(len(a.encode()) / 1e6, 2), 'MB')

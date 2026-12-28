@@ -1,0 +1,46 @@
+{
+"audi": {
+"m": "aud",
+"p": 6
+},
+"aston": {
+"m": "hon",
+"p": 4
+},
+"redbull": {
+"m": "rbf",
+"p": 14
+},
+"racingbulls": {
+"m": "rbf",
+"p": 0
+},
+"mercedes": {
+"m": "mer",
+"p": 8
+},
+"mclaren": {
+"m": "mer",
+"p": 15
+},
+"williams": {
+"m": "mer",
+"p": 1
+},
+"alpine": {
+"m": "mer",
+"p": 7
+},
+"ferrari": {
+"m": "fer",
+"p": 13
+},
+"haas": {
+"m": "fer",
+"p": 16
+},
+"cadillac": {
+"m": "fer",
+"p": 10
+}
+}

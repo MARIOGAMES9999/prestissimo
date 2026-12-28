@@ -1,0 +1,1 @@
+import fs from 'fs'; import {fileURLToPath} from 'url'; export const RAIZ=fileURLToPath(new URL('../',import.meta.url)),CAP=RAIZ+'pruebas/capturas/',AUD=RAIZ+'pruebas/audio/'; for(const d of [CAP,AUD]) fs.mkdirSync(d,{recursive:true});

@@ -1,0 +1,65 @@
+// ───────────────────────── Novedades del juego ─────────────────────────
+// Para anunciar una versión nueva basta con añadirla aquí arriba: la primera de la lista es la actual. La fecha va en año-mes-día
+// y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
+const DIAS_ESTRENO = 5;
+const NOVEDADES = [
+  { v: '2.1', fecha: '2026-12-28', img: 'nov_2_1', titulo: 'Cierra los ojos y sabrás cuál es', lema: 'Todos los coches suenan con grabaciones de motores reales.', accion: ['Escuchar los motores', () => { cierraNov(); entraModo('coches'); }], puntos: [
+    ['Motores de verdad', 'Dieciséis motores hechos con grabaciones reales: del V10 de Schumacher en Suzuka a los camiones de Le Mans.'],
+    ['Cada Fórmula 1, con su voz', 'Once escuderías, once sonidos: el Honda petardea, el Audi rasga y el Mercedes suena limpio.'],
+    ['Escúchalos en el garaje', 'Un botón arranca el motor y lo lleva hasta el corte. Si diseñas tu Fórmula 1, eliges qué motor monta.'],
+    ['El circuito también suena', 'Neumáticos, grava, muros, pistolas de boxes, lluvia y público reales. En la cámara de televisión, los coches pasan de largo.'],
+  ] },
+  { v: '2.0', fecha: '2026-12-28', img: 'nov_2_0', titulo: 'Tu historia empieza aquí', lema: 'Hazte un nombre al volante o levanta tu propia escudería.', accion: ['Empezar mi carrera de piloto', () => { cierraNov(); abreHub('pil'); }], puntos: [
+    ['Carrera de piloto', 'De la cantera a la Fórmula 1, carrera a carrera: objetivos, ofertas, prensa, rivales y talentos.'],
+    ['Mánager', 'Diseña tu monoplaza, ficha, desarrolla y dirige cada gran premio en directo desde el muro de boxes.'],
+    ['Escuderías y pilotos reales', 'Los once equipos de Fórmula 1 y los once de Fórmula 2, con sus colores y dorsales. También en la carrera rápida.'],
+    ['Coches modelados de nuevo', 'Trece coches rehechos pieza a pieza, además de pilotos, mecánicos y ruedas. Y cada box, con los colores de su escudería.'],
+    ['Tu sello en el coche', 'Forma, pintura, rótulos y casco. Y calcomanías con tus propias imágenes, que no salen de tu dispositivo.'],
+  ] },
+  { v: '1.3', fecha: '2026-12-28', img: 'nov_1_3', titulo: 'Tú eliges: Estándar o Simulación', lema: 'Dos maneras de conducir, y las dos a tu medida.', accion: ['Probar la Simulación', () => { cierraNov(); eligeFis('sim'); pestana('carrera'); }], puntos: [
+    ['Simulación', 'Velocidades, frenadas, peso y temperaturas ajustados a los reales. Y el DRS, solo en su zona y a menos de un segundo.'],
+    ['Ayudas a tu gusto', 'En Simulación empiezas con todas y quitas las que quieras, una a una y hasta en plena carrera: freno al girar, ABS, tracción…'],
+    ['Estándar más sereno', 'Dirección sin latigazos, cámara estable y coches que ya no salen despedidos al tocarse.'],
+    ['También con amigos', 'Elige el modo en tus carreras, a pantalla partida y en las salas en línea.'],
+  ] },
+  { v: '1.2', fecha: '2026-12-28', img: 'nov_1_2', titulo: 'Tu móvil, tus mandos', lema: 'Controles táctiles a tu gusto y un motivo para correr cada día.', get accion() { return conTactil() ? ['Elegir mis controles', () => { cierraNov(); CTL.disp = 'tac'; abreControles(); }] : ['Ver los retos de hoy', () => { cierraNov(); pestana('hoy'); }]; }, puntos: [
+    ['Controles táctiles a medida', 'Elige entre flechas, barra o inclinar el móvil. Después arrastra, agranda u oculta cada botón.'],
+    ['DRS y ERS en el móvil', 'Los coches que los llevan ya tienen sus dos botones, con la batería siempre a la vista.'],
+    ['Algo nuevo cada día', 'Carrera rápida, retos del día y de la semana, objetivos, niveles y pinturas que se ganan corriendo.'],
+    ['Tu carrera no se pierde', 'Se guarda sola: si te llaman o cierras el juego, la sigues donde estaba. Y puedes llevar tu progreso a otro aparato.'],
+  ] },
+  { v: '1.1', fecha: '2026-12-28', img: 'nov_1_1', titulo: 'Más fluido y a tu medida', lema: 'El juego pide menos a tu equipo y ahora decides tú cómo se ve.', accion: ['Probar mi equipo', () => { cierraNov(); pestana('carrera'); abreGraficos(); $('gTodas').focus(); }], puntos: [
+    ['Carreras más fluidas', 'El movimiento es más suave, sobre todo en pantallas de 120 o 144 Hz, y ya no hay parón al empezar la carrera.'],
+    ['Prueba de rendimiento', 'En uno o dos minutos sabrás qué calidad gráfica le va mejor a tu equipo.'],
+    ['Gráficos personalizados', 'Quince ajustes para dejarlo a tu gusto: resolución, sombras, humo, árboles, público y más.'],
+    ['Pensado para cualquier equipo', 'Nueva calidad Mínima, límite de imágenes por segundo y humo más ligero al frenar.'],
+  ] },
+  { v: '1', fecha: '2026-12-27', img: 'nov_1', titulo: 'Arranca Prestissimo', lema: 'El juego completo: elige coche, elige circuito y a correr.', puntos: [
+    ['18 coches y 45 circuitos reales', 'De los karts a los monoplazas, con pintura y preparación a tu gusto. También puedes dibujar tu propio circuito.'],
+    ['Seis formas de jugar', 'Carrera, campeonato, eliminación, contrarreloj, derrape y conducción libre.'],
+    ['Multijugador', 'Hasta cuatro personas en el mismo dispositivo, o en línea con salas públicas y privadas.'],
+    ['Carreras de verdad', 'Paradas en boxes, desgaste de neumáticos, límites de pista con sanciones, lluvia, noche y clima cambiante.'],
+    ['Para revivirlo', 'Repeticiones, modo foto, rebobinado, récords y logros.'],
+  ] },
+];
+const fechaNov = f => f.split('-').reverse().join('/'), diasDe = f => { const [a, m, d] = f.split('-').map(Number), h = new Date(); return Math.round((new Date(h.getFullYear(), h.getMonth(), h.getDate()) - new Date(a, m - 1, d)) / 864e5); };
+const reciente = n => diasDe(n.fecha) <= DIAS_ESTRENO, novVista = () => LS.lee('nov', '') === NOVEDADES[0].v;
+const puntosNov = n => n.puntos.map(([t, x]) => { const l = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = t; s.textContent = x; l.append(b, s); return l; });
+let focoNov = null;
+function marcaNov() { $('novV').textContent = 'V' + NOVEDADES[0].v; $('novP').hidden = novVista(); $('btnNov').setAttribute('aria-label', `Novedades del juego. Versión ${NOVEDADES[0].v}${novVista() ? '' : ', sin leer'}`); }
+function abreNovedades() {
+  $('estreno').hidden = true; const L = $('novL'); L.textContent = ''; for (const [i, n] of NOVEDADES.entries()) {
+    const a = document.createElement('article'), im = document.createElement('img'), c = document.createElement('div'), p = document.createElement('p'), b = document.createElement('b'), h = document.createElement('h3'), u = document.createElement('ul'); im.src = DATOS[n.img]; im.alt = ''; im.width = 1280; im.height = 640; p.className = 'novF'; b.textContent = 'V' + n.v; p.append(b, fechaNov(n.fecha)); if (!i && reciente(n)) { const e = document.createElement('em'); e.textContent = 'Nueva'; p.append(e); } h.textContent = n.titulo; u.className = 'novP'; u.append(...puntosNov(n)); c.append(p, h, u); a.append(im, c); L.append(a);
+  }
+  LS.pon('nov', NOVEDADES[0].v); marcaNov(); $('novedades').hidden = false; $('novX').focus();
+}
+// Anuncio a pantalla completa: solo en los primeros días, una vez por jugador, y nunca delante de una invitación
+function estrena() { const n = NOVEDADES[0]; if (!reciente(n) || novVista() || J.estado !== 'menu' || typeof codigoEnlace === 'function' && codigoEnlace()) return; muestraEstreno(n); }
+function muestraEstreno(n) {
+  $('esI').src = DATOS[n.img]; $('esV').textContent = 'Actualización V' + n.v; $('esT').textContent = n.titulo; $('esL').textContent = n.lema; const u = $('esP'); u.textContent = ''; u.append(...puntosNov(n)); const a = $('esAcc'); a.hidden = !n.accion; if (n.accion) { a.textContent = n.accion[0]; a.onclick = n.accion[1]; } $('estreno').hidden = false; $('esIr').focus({ preventScroll: true });
+}
+function cierraNov() { $('estreno').hidden = $('novedades').hidden = true; LS.pon('nov', NOVEDADES[0].v); marcaNov(); focoNov?.focus?.(); focoNov = null; }
+function enlazaNovedades() {
+  marcaNov(); $('btnNov').onclick = () => { focoNov = $('btnNov'); abreNovedades(); }; $('novX').onclick = $('esIr').onclick = cierraNov; $('esTo').onclick = abreNovedades; for (const k of ['estreno', 'novedades']) $(k).onclick = e => { if (e.target === $(k)) cierraNov(); };
+  addEventListener('keydown', e => { const d = !$('estreno').hidden ? $('estreno') : !$('novedades').hidden ? $('novedades') : null; if (!d) return; if (e.key === 'Escape') { e.stopImmediatePropagation(); cierraNov(); } else if (e.key === 'Tab') { const B = [...d.querySelectorAll('button:not([hidden])')], i = B.indexOf(document.activeElement), s = e.shiftKey ? -1 : 1; e.preventDefault(); B[(i + s + B.length) % B.length].focus(); } }, true);
+}

@@ -1,0 +1,298 @@
+// ───────────────────────── Física del vehículo ─────────────────────────
+// Modelo de 4 ruedas con deslizamiento combinado, transferencia de pesos, aerodinámica,
+// transmisión con cambio de marchas y rueda libre resuelta de forma implícita.
+const G = 9.81, RHO = 1.2, KPY = .115, KPX = .1, MC = 1.42, MB = Math.tan(Math.PI / 2 / MC);
+const curvaNeum = r => Math.sin(MC * Math.atan(MB * r));
+// Curvas de par normalizadas (fracción de régimen → fracción de par)
+const PAR = {
+  atmosferico: [[0, .45], [.2, .62], [.4, .8], [.6, .95], [.75, 1], [.88, .97], [1, .86]],
+  turbo: [[0, .3], [.15, .5], [.3, .92], [.4, 1], [.65, 1], [.8, .92], [1, .74]],
+  f1: [[0, .35], [.3, .6], [.55, .9], [.7, 1], [.85, .97], [1, .84]],
+  v8: [[0, .6], [.2, .84], [.45, 1], [.65, .99], [.85, .86], [1, .68]],
+  electrico: [[0, 1], [.35, 1], [.5, .72], [.7, .5], [1, .33]],
+};
+const interpPar = (t, x) => { for (let i = 1; i < t.length; i++) if (x <= t[i][0]) return lerp(t[i - 1][1], t[i][1], (x - t[i - 1][0]) / (t[i][0] - t[i - 1][0])); return Math.max(0, t[t.length - 1][1] - (x - 1) * 8); };
+function prepararEspec(e) { // deriva constantes a partir de la ficha
+  const s = { ...e }; const t = PAR[s.par]; let pm = 0; for (let x = .05; x <= 1; x += .01) pm = Math.max(pm, interpPar(t, x) * x);
+  s.parMax = s.kw * 1000 / (pm * s.rpm * TAU / 60); s.b = s.bat * (1 - s.repD); s.a = s.bat - s.b; // a: cdg→eje delantero
+  s.a = s.bat * (1 - s.repD); s.b = s.bat * s.repD; s.Izz = s.m * s.a * s.b * (s.inercia || 1.05); s.Iw = s.iw || 1.3; s.R = s.R || .34;
+  const vmax = s.vmax / 3.6; if (!s.marchas) { const n = s.nm, r = []; const v1 = s.v1 / 3.6, vg = s.vtop ? s.vtop / 3.6 : vmax * 1.03; for (let i = 0; i < n; i++) { const v = n === 1 ? vg * 1.01 : v1 * (vg / v1) ** ((i / (n - 1)) ** .86); r.push(s.rpm * TAU / 60 * s.R / v); } s.marchas = r; }
+  s.cda = s.cda || 2 * s.kw * 1000 * .9 / (RHO * vmax ** 3); s.kd = .5 * RHO * s.cda; s.kl = .5 * RHO * s.cla;
+  return s;
+}
+function nuevoCoche(esp, T) {
+  return { e: esp, T, x: 0, z: 0, y: 0, psi: 0, u: 0, v: 0, r: 0, w: [0, 0, 0, 0], ax: 0, ay: 0, marcha: 1, rpm: esp.ral || 1000, cambio: 0, ultimoCambio: 9, dir: 0, gas: 0, freno: 0, mano: 0, automatico: true, tc: 1, abs: 1, esp: .5, tcF: 1, absF: [1, 1, 1, 1], idx: 0, f: 0, d: 0, sup: [0, 0, 0, 0], desl: [0, 0, 0, 0], Fz: [0, 0, 0, 0], agarre: 1, bateria: 1, ers: 0, drs: 0, rebufo: 0, golpe: 0, golpeX: 0, golpeZ: 0, temp: [70, 70, 70, 70], prox: { i: 0, f: 0, d: 0 }, vueltas: 0, s: 0, parado: 0, danos: 0, cabeceo: 0, balanceo: 0, vib: 0, comp: 'M', uso: [0, 0, 0, 0], comb: 1, gw: 1, km: 0, enPit: false, limitador: 0, impulso: 0, alaRota: false, agarreAmb: 1 };
+}
+function coloca(c, i, d) { const T = c.T; i = mod(i, T.N); c.x = T.px[i] + T.nx[i] * d; c.z = T.pz[i] + T.nz[i] * d; c.psi = T.rumbo[i]; c.idx = i; c.d = d; c.f = 0; c.u = c.v = c.r = 0; c.w = [0, 0, 0, 0]; c.marcha = 1; c.ax = c.ay = 0; c.y = T.py[i] + T.bk[i] * d; c.s = i * T.ds; }
+const AG = { [SUP.ASF]: 1, [SUP.PIANO]: .95, [SUP.HIERBA]: .46, [SUP.GRAVA]: .55, [SUP.ESCAPE]: .97 };
+const RESIST = { [SUP.ASF]: .012, [SUP.PIANO]: .016, [SUP.HIERBA]: .075, [SUP.GRAVA]: .3, [SUP.ESCAPE]: .013 };
+const _P = [0, 0, 0, 0];
+// ───────────────────────── Neumáticos, combustible y daños ─────────────────────────
+const COMP = { B: { n: 'Blando', col: '#e0201b', g: 1.035, vida: 85 }, M: { n: 'Medio', col: '#f2c21a', g: 1, vida: 140 }, D: { n: 'Duro', col: '#f1f1ee', g: .972, vida: 215 }, I: { n: 'Intermedio', col: '#1fa24a', g: .92, vida: 130 }, L: { n: 'Lluvia', col: '#1d6fd6', g: .86, vida: 130 } };
+// Adherencia relativa de cada compuesto según lo mojada que esté la pista (0 seca, 1 empapada)
+function agarreComp(k, m) { const c = COMP[k] || COMP.M; if (k === 'I') return c.g - .07 * m - .13 * smooth(.55, 1, m); if (k === 'L') return c.g - .025 * m; return c.g * lerp(1, .46, smooth(.02, .78, m)); }
+const factorUso = u => 1 - .07 * u - .3 * smooth(.72, 1, u); // pierde poco a poco y, al final, se desploma
+const usoMedio = c => (c.uso[0] + c.uso[1] + c.uso[2] + c.uso[3]) / 4;
+const DESGASTE = { no: 0, real: 1, x4: 4, x10: 10 }; const AUTON = 130; // km por depósito a ritmo real
+function desgasta(c, dt, amb, mult, danosOn) { // se llama a 60 Hz
+  const m = amb.mojado || 0, V = Math.hypot(c.u, c.v), km = V * dt / 1000; c.km += km; c.gw = agarreComp(c.comp, m) * (amb.gBase || 1) * factorUso(usoMedio(c)); c.agarreAmb = c.gw; if (!mult) return; const cc = COMP[c.comp], seco = (c.comp === 'I' ? 2.4 : c.comp === 'L' ? 3.4 : 1), f = lerp(seco, 1, smooth(.1, .45, m));
+  for (let q = 0; q < 4; q++) { const s = Math.min(3.5, c.desl[q]); c.uso[q] = Math.min(1, c.uso[q] + (km / cc.vida * mult * f * (.72 + .38 * s) + s * s * dt * .00035 * mult) * (c.fDes || 1) * (c.rDes || 1)); }
+  c.comb = Math.max(0, c.comb - km / AUTON * mult * (.38 + 1.02 * c.gas) * (c.rCom || 1));
+}
+function pasoCoche(c, dt, amb) {
+  const e = c.e, T = c.T, i = c.idx, da = c.danos; const sn = Math.sin(c.psi), cs = Math.cos(c.psi);
+  // orientación relativa a la pista
+  const ct = cs * T.tz[i] + sn * T.tx[i], st = sn * T.nx[i] + cs * T.nz[i]; // avance·tangente, avance·normal(izq)
+  const hw2 = e.via / 2; const lat = (xl, zf) => c.d + zf * st + xl * ct;
+  c.sup[0] = superficie(T, i, lat(hw2, e.a)); c.sup[1] = superficie(T, i, lat(-hw2, e.a)); c.sup[2] = superficie(T, i, lat(hw2, -e.b)); c.sup[3] = superficie(T, i, lat(-hw2, -e.b));
+  const v2 = c.u * c.u + c.v * c.v, V = Math.sqrt(v2); const drs = c.drs ? 1 : 0;
+  const S = c.sim, ma = S ? e.m + S.kg * c.comb : e.m; // en Simulación pesa el combustible
+  const ql = e.kl * v2 * (1 - (S ? .2 : .28) * drs) * (1 - (S ? .36 : .22) * c.rebufo) * (1 - .22 * da), qd = e.kd * (1 - (S ? .13 : .14) * drs) * (1 - (S ? .17 : .24) * c.rebufo) * (1 + .16 * da);
+  const g = Math.max(2.2, G + clamp(T.kv[i], -.012, .012) * c.u * c.u * (T.puente[i] ? .3 : 1)); // compresiones y cambios de rasante
+  const P = ma * g, h = e.hcg, dL = clamp(ma * c.ax * h / e.bat, -P * .45, P * .45), dT = ma * c.ay * h / e.via;
+  const aeroD = ql * (e.repA - (S ? .055 * c.rebufo : 0)) * (c.alaRota ? .45 : 1), aeroT = ql * (1 - e.repA), Fd = Math.max(0, P * e.b / e.bat - dL + aeroD), Ft = Math.max(0, P * e.a / e.bat + dL + aeroT); // delantero / trasero
+  const rb = e.rigD || .55; const F = c.Fz; const dF = clamp(dT * rb, -Fd * .48, Fd * .48), dR = clamp(dT * (1 - rb), -Ft * .48, Ft * .48);
+  F[0] = Fd / 2 - dF; F[1] = Fd / 2 + dF; F[2] = Ft / 2 - dR; F[3] = Ft / 2 + dR; // ay>0 (izq.) carga las de la derecha
+  if (S) cargaPianos(c, S, F, V);
+  // motor
+  const m = e.marchas, rel = m[Math.abs(c.marcha) - 1] || m[0], atras = c.marcha < 0; const electr = e.par === 'electrico';
+  const wm = e.trac === 'T' ? (c.w[2] + c.w[3]) / 2 : e.trac === 'D' ? (c.w[0] + c.w[1]) / 2 : (c.w[0] + c.w[1] + c.w[2] + c.w[3]) / 4;
+  let rpmR = Math.abs(wm) * rel * 60 / TAU; const embr = electr ? 0 : lerp(e.ral, e.rpm * .52, c.gas); let rpmObj = Math.max(rpmR, c.marcha === 0 ? lerp(e.ral, e.rpm * .9, c.gas) : rpmR < embr ? embr : rpmR);
+  c.rpm += (rpmObj - c.rpm) * Math.min(1, dt * (rpmR > embr ? 60 : 9)); if (electr) c.rpm = rpmR;
+  c.ultimoCambio += dt; if (c.cambio > 0) c.cambio -= dt;
+  let gas = c.gas * c.tcF; if (c.cambio > 0) gas = 0; if (c.limitador && c.u > c.limitador - .4) gas = Math.min(gas, clamp((c.limitador - c.u) * 1.5, 0, 1)); const lim = c.rpm > e.rpm * 1.005 ? 0 : 1;
+  let par = gas * lim * e.parMax * interpPar(PAR[e.par], clamp(c.rpm / e.rpm, 0, 1.05)) * (e.potF || 1) * (c.comb > 0 ? S ? 1 : 1.018 - .03 * c.comb : .1) * (S ? motorSim(c, S, gas, rpmR, dt) : 1) * (1 - .12 * da) * (1 + .05 * c.impulso);
+  if (c.ers && c.bateria > 0 && gas > .5 && e.ersKw) { par += e.ersKw * 1000 / Math.max(80, c.rpm * TAU / 60); c.bateria = Math.max(0, c.bateria - dt / (S ? 33 : 26)); }
+  if (e.ersKw && c.freno > .1 && c.u > 15) c.bateria = Math.min(1, c.bateria + dt / (S ? 34 : 22) * c.freno);
+  if (c.gas < .05 && c.marcha !== 0 && c.cambio <= 0) par -= e.parMax * (e.retencion || .09) * (S ? 1.15 : 1) * clamp(c.rpm / e.rpm, 0, 1) * (c.u > 3 ? 1 : 0);
+  let Tm = par * rel * .93 * (atras ? -1 : 1); if (c.marcha === 0) Tm = 0;
+  const kd = e.trac === 'D' ? 1 : e.trac === '4' ? (e.repPar || .4) : 0;
+  const dif = Math.min(e.dif || 45, .3 * e.Iw / dt), /* acoplamiento estable aunque la rueda pese poco */ TD = Tm * kd / 2, TT = Tm * (1 - kd) / 2, dfD = clamp((c.w[0] - c.w[1]) * dif * (kd ? 1 : 0), -900, 900), dfT = clamp((c.w[2] - c.w[3]) * dif * (kd < 1 ? 1 : 0), -1400, 1400);
+  _P[0] = TD - dfD; _P[1] = TD + dfD; _P[2] = TT - dfT; _P[3] = TT + dfT;
+  // neumáticos
+  const cd = Math.cos(c.dir), sd = Math.sin(c.dir); let Fx = 0, Fy = 0, Mz = 0, maxK = 0, humo = 0; const llu = c.gw, bg = 1 + .05 * c.impulso; let vib = 0;
+  for (let q = 0; q < 4; q++) {
+    const del = q < 2, xl = q & 1 ? -hw2 : hw2, zf = del ? e.a : -e.b; const vf = c.u - c.r * xl, vl = c.v + c.r * zf;
+    const fw = del ? vf * cd + vl * sd : vf, la = del ? -vf * sd + vl * cd : vl, den = Math.max(Math.abs(fw), 3.2);
+    const su = c.sup[q]; let mu = (del ? e.muD : e.muT) * (S ? AGSIM[su] : c.suave && AGSUA[su] || AG[su]) * (su >= SUP.HIERBA && su !== SUP.ESCAPE ? lerp(1, llu, .6) : llu) * (1 - (S ? .085 : .055) * (F[q] / ((P + ql) / 4) - 1)) * c.agarre * bg * (S ? S.gt[q] * S.pista * (del ? .975 : 1.02) : 1); mu = Math.max(.15, mu);
+    let sy = la / den / KPY; if (S) { S.sy[q] += (sy - S.sy[q]) * Math.min(1, (Math.abs(fw) + 2) * dt / .3); sy = S.sy[q]; } /* el neumático tarda unos decímetros en apoyarse */ const kx = (c.w[q] * e.R - fw) / den; const sx = kx / KPX; const ro = Math.max(.02, Math.hypot(sx, sy)), D = mu * F[q] * curvaNeum(ro) / ro; const Kx = D / (KPX * den);
+    // freno con ABS
+    let Tb = c.freno * e.freno * (del ? e.repF + (S ? S.rep : 0) : 1 - e.repF - (S ? S.rep : 0)) / 2 * e.R * (S ? S.gb[q] : 1); if (!del && c.mano) Tb += c.mano * 5200;
+    if (c.abs && c.freno > 0 && !(c.mano && !del)) { const ob = S && !del ? -.55 : -1.02; c.absF[q] = clamp(c.absF[q] + (sx < ob ? -26 : 11) * dt * (sx < ob ? Math.min(2, -sx) : 1), .12, 1); Tb *= c.absF[q]; } else c.absF[q] = 1;
+    const I = e.Iw + (del ? (kd ? .5 : 0) : (kd < 1 ? .9 : 0)) * Math.min(1.2, e.kw / 500), a = 1 + dt / I * e.R * e.R * Kx; let wn = (c.w[q] + dt / I * (_P[q] + e.R * Kx * fw)) / a; const db = dt / I * Tb / a; wn = Math.abs(wn) <= db ? 0 : wn - Math.sign(wn) * db; c.w[q] = wn;
+    const fx = Kx * (wn * e.R - fw), fy = -D * sy; const kk = (wn * e.R - fw) / den; if ((q < 2 ? kd > 0 : kd < 1)) maxK = Math.max(maxK, (Tm > 0 ? Math.abs(kk) : 0) / (1 - .62 * Math.min(1, sy * sy)));
+    const X = del ? fx * cd - fy * sd : fx, Y = del ? fx * sd + fy * cd : fy; Fx += X; Fy += Y; Mz += zf * Y - xl * X;
+    const des = Math.hypot(kk * Math.abs(fw), la); if (S) calorRueda(c, S, q, D * ro, des, F[q], Tb, V, dt, amb); c.desl[q] = des * smooth(.9, 1.7, Math.hypot(kk / KPX, sy));
+    if (!S) c.temp[q] += (clamp(Math.abs(D * ro) * des * 4e-5, 0, 60) - (c.temp[q] - amb.temp) * (.02 + V * .0006)) * dt; if (su === SUP.PIANO) vib = Math.max(vib, .55); else if (su === SUP.GRAVA) vib = Math.max(vib, .9); else if (su === SUP.HIERBA) vib = Math.max(vib, .6);
+  }
+  c.vib = vib * Math.min(1, V / 25);
+  // control de tracción
+  if (S && c.tc) { const be = derivaT(c); if (be > .1) c.tcF = Math.min(c.tcF, 1 - .8 * smooth(.1, .24, be)); } // el control de tracción real también mira el giro
+  if (c.tc && maxK > (c.tc > 1 || S ? .1 : .14)) c.tcF = Math.max(.08, c.tcF - 14 * dt * Math.min(2, maxK / .12)); else c.tcF = Math.min(1, c.tcF + 4.5 * dt);
+  // resistencia, pendiente y peralte
+  let rr = 0; for (let q = 0; q < 4; q++) rr += RESIST[c.sup[q]] * F[q]; const res = V > .05 ? (qd * v2 + rr) / V : 0; Fx -= res * c.u; Fy -= res * c.v;
+  const pe = T.pend[i], ba = T.bk[i]; Fx -= ma * G * (pe * ct + ba * st); Fy -= ma * G * (ba * ct - pe * st); if (S && S.sus) Fy += S.sus * ma * Math.min(1, V / 30); // suspensión tocada: tira hacia un lado
+  // ayuda de estabilidad
+  if (c.esp) { const rt = clamp(c.u * Math.tan(c.dir) / e.bat, -1, 1) * 1; const mx = 1.05 * e.muT * llu * (g + ql / e.m) / Math.max(6, Math.abs(c.u)), ro = clamp(c.u * Math.tan(c.dir) / e.bat, -mx, mx); const beta = Math.atan2(c.v, Math.max(3, c.u)); if (c.u > 7) Mz += c.esp * e.Izz * (clamp((ro - c.r) * 3.2, -2.5, 2.5) * smooth(.03, .16, Math.abs(beta) + Math.abs(c.r - ro) * .12) + clamp(beta, -.35, .35) * 5.5 * smooth(.05, .2, Math.abs(beta))); }
+  const am = c.suave || S && S.dir ? 1 : 0; if (am && c.u > 7) amansa(c, e, llu * (S ? S.pista * Math.min(...S.gt) : 1), g, ql, am); else c.mzA = 0;
+  // modo derrape: sostiene el ángulo en lugar de corregirlo, y compensa parte de la velocidad perdida
+  if (c.modoDer && c.u > 4) { const be = Math.atan2(c.v, Math.max(3, c.u)), ab = Math.abs(be); Mz += e.Izz * (be * 15 * smooth(.42, .72, ab) - c.r * 3.4 * smooth(.34, .62, ab)); Fx += e.m * 3.1 * c.gas * smooth(.14, .4, ab) * smooth(34, 20, V); }
+  // integración
+  if (am) Mz += c.mzA || 0; const ax = Fx / ma, ay = Fy / ma; const kf = 1 - Math.exp(-dt * (S ? 9 : 14)); c.ax += (ax - c.ax) * kf; c.ay += (ay - c.ay) * kf;
+  if (V < .6 && c.freno > .2 && c.gas < .1) { c.u *= .9; c.v *= .9; c.r *= .9; } else { c.u += (ax + c.r * c.v) * dt; c.v += (ay - c.r * c.u) * dt; c.r += Mz / e.Izz * dt; }
+  if (V < 4) { const q = Math.exp(-dt * 6 * (1 - V / 4)); c.r *= q; c.v *= q; }
+  if (!isFinite(c.u + c.v + c.r)) { c.u = c.v = c.r = 0; c.w = [0, 0, 0, 0]; }
+  c.psi += c.r * dt; const s2 = Math.sin(c.psi), c2 = Math.cos(c.psi); c.x += (s2 * c.u + c2 * c.v) * dt; c.z += (c2 * c.u - s2 * c.v) * dt;
+  const p = proyecta(T, c.x, c.z, c.idx, c.prox); c.idx = p.i; c.f = p.f; c.d = p.d;
+  muros(c);
+}
+// Choque con las protecciones: impulso en la esquina que toca
+function impulso(c, rx, rz, nxw, nzw, e, mu, masaInv2 = 0, vn2 = 0) {
+  const s = Math.sin(c.psi), k = Math.cos(c.psi); let vx = s * c.u + k * c.v, vz = k * c.u - s * c.v; const px = vx + c.r * rz, pz = vz - c.r * rx; const vn = px * nxw + pz * nzw - vn2; if (vn >= 0) return 0;
+  const rn = rz * nxw - rx * nzw, J = -(1 + e) * vn / (1 / c.e.m + rn * rn / c.e.Izz + masaInv2); const tx = -nzw, tz = nxw, vt = px * tx + pz * tz, rt = rz * tx - rx * tz, Jt = clamp(-vt / (1 / c.e.m + rt * rt / c.e.Izz), -mu * J, mu * J);
+  vx += (J * nxw + Jt * tx) / c.e.m; vz += (J * nzw + Jt * tz) / c.e.m; c.r += (J * rn + Jt * rt) / c.e.Izz; c.r = clamp(c.r, -6, 6); c.u = s * vx + k * vz; c.v = k * vx - s * vz; return J;
+}
+function muros(c) {
+  const T = c.T, i = c.idx, e = c.e, L = e.largo / 2, W = e.ancho / 2, P = T.pit, dp = P && P.of[i] >= 0 ? c.d * P.sg : -1e9, hay = P && P.int[i] > 0; const en = hay && dp > P.wi + .45; c.enPit = en; const lim = en ? P.ext[i] : Math.min(T.muro[0][i], T.muro[1][i]);
+  if (!en && Math.abs(c.d) + L < lim) return; if (en && dp + L < P.ext[i] && dp - L > P.wi + .9) return;
+  const s = Math.sin(c.psi), k = Math.cos(c.psi);
+  for (let q = 0; q < 4; q++) { const zf = (q < 2 ? L : -L), xl = q & 1 ? -W : W, rx = s * zf + k * xl, rz = k * zf - s * xl, la = c.d + rx * T.nx[i] + rz * T.nz[i]; let pen, sg;
+    if (en) { const lp = la * P.sg; if (lp > P.ext[i]) { pen = lp - P.ext[i]; sg = -P.sg; } else { pen = P.wi + .9 - lp; sg = P.sg; } } else { const l = la >= 0 ? 0 : 1; pen = Math.abs(la) - T.muro[l][i]; sg = l ? 1 : -1; }
+    if (pen > 0) { const nx = T.nx[i] * sg, nz = T.nz[i] * sg, mo = Math.min(pen, .05); c.x += nx * mo; c.z += nz * mo; c.d += sg * mo; const J = impulso(c, rx, rz, nx, nz, c.suave ? .04 : .1, c.sim ? .34 : c.suave ? .1 : .22); if (c.suave && J > 0) c.r *= .82; if (pen > .6) { c.u *= .985; } if (J > 0) { const g = J / e.m; if (g > c.golpe) { c.golpe = g; c.golpeX = c.x + rx; c.golpeZ = c.z + rz; c.golpeF = zf > 0; } } if (Math.abs(c.u) > 6) c.roza = .12; } }
+}
+function choqueCoches(a, b) { // cajas orientadas, ejes separadores (en el pit lane no hay contacto)
+  if (a.enPit && b.enPit || a.fantasma || b.fantasma) return 0;
+  const dx = b.x - a.x, dz = b.z - a.z; if (dx * dx + dz * dz > 36 || Math.abs((a.y || 0) - (b.y || 0)) > 3) return 0; const sa = Math.sin(a.psi), ca = Math.cos(a.psi), sb = Math.sin(b.psi), cb = Math.cos(b.psi); const La = a.e.largo / 2, Wa = a.e.ancho / 2, Lb = b.e.largo / 2, Wb = b.e.ancho / 2; let mp = 1e9, mx = 0, mz = 0;
+  for (const [ax, az] of [[sa, ca], [ca, -sa], [sb, cb], [cb, -sb]]) { const d = dx * ax + dz * az, ra = La * Math.abs(ax * sa + az * ca) + Wa * Math.abs(ax * ca - az * sa), rb = Lb * Math.abs(ax * sb + az * cb) + Wb * Math.abs(ax * cb - az * sb), p = ra + rb - Math.abs(d); if (p <= 0) return 0; if (p < mp) { mp = p; const s = d >= 0 ? 1 : -1; mx = ax * s; mz = az * s; } }
+  const M = a.e.m + b.e.m; a.x -= mx * mp * b.e.m / M; a.z -= mz * mp * b.e.m / M; b.x += mx * mp * a.e.m / M; b.z += mz * mp * a.e.m / M;
+  // punto de contacto aproximado
+  const pt = (o, s, c, L, W, X, Z) => { const f = clamp((X - o.x) * s + (Z - o.z) * c, -L, L), l = clamp((X - o.x) * c - (Z - o.z) * s, -W, W); return [s * f + c * l, c * f - s * l]; };
+  const [rax, raz] = pt(a, sa, ca, La, Wa, b.x, b.z), [rbx, rbz] = pt(b, sb, cb, Lb, Wb, a.x + rax, a.z + raz); const vax = sa * a.u + ca * a.v + a.r * raz, vaz = ca * a.u - sa * a.v - a.r * rax, vbx = sb * b.u + cb * b.v + b.r * rbz, vbz = cb * b.u - sb * b.v - b.r * rbx; const vn = (vbx - vax) * mx + (vbz - vaz) * mz; if (vn >= 0) return 0;
+  const ra = raz * mx - rax * mz, rb = rbz * mx - rbx * mz, J = -1.12 * vn / (1 / a.e.m + 1 / b.e.m + ra * ra / a.e.Izz + rb * rb / b.e.Izz), /* la chapa se deforma: casi no rebotan */ ap = (o, s, c, rx, rz, X, Z, k) => { let vx = s * o.u + c * o.v + X / o.e.m, vz = c * o.u - s * o.v + Z / o.e.m; o.u = s * vx + c * vz; o.v = c * vx - s * vz; o.r = clamp(o.r + (rz * X - rx * Z) / o.e.Izz * k, -5, 5); };
+  ap(a, sa, ca, rax, raz, -J * mx, -J * mz, a.suave ? .45 : a.sim ? 1 : .6); ap(b, sb, cb, rbx, rbz, J * mx, J * mz, b.suave ? .45 : b.sim ? 1 : .6); return J;
+}
+// Cambio automático
+function cajaAuto(c) {
+  const e = c.e, n = e.marchas.length; if (c.cambio > 0 || n === 1 || c.marcha < 1) return; const rel = e.marchas, v = Math.abs(c.u), rp = k => v / e.R * rel[k - 1] * 60 / TAU;
+  if (c.marcha < n && c.rpm > e.rpm * (e.subir || .975) && c.ultimoCambio > .12 && rp(c.marcha) > e.rpm * .86) subir(c); else if (c.marcha > 1 && c.ultimoCambio > .16 && rp(c.marcha - 1) < e.rpm * (c.freno > .1 ? .93 : .74)) bajar(c);
+}
+const subir = c => { if (c.marcha < c.e.marchas.length) { c.marcha++; c.cambio = c.marcha > 1 ? c.e.tCambio : 0; c.ultimoCambio = 0; c.evento = 'sube'; } };
+const bajar = c => { if (c.marcha > -1) { c.marcha--; if (c.marcha === 0 && c.u > 2) { c.marcha = 1; return; } c.cambio = c.e.tCambio * .6; c.ultimoCambio = 0; c.evento = 'baja'; } };
+// Dirección con límite de deriva: mando [-1,1] → ángulo de rueda
+function direccion(c, mando, dt, ayuda) {
+  const e = c.e, bf = Math.atan2(c.v + c.r * e.a, Math.max(4, Math.abs(c.u))), t = smooth(5, 16, c.u); const lento = mando * e.tope, rapido = bf * (.55 + .25 * ayuda) + mando * Math.min(e.tope, KPY * 1.12 + e.bat * e.muD * (G + e.kl * c.u * c.u / e.m) / Math.max(60, c.u * c.u) * .22);
+  const ob = clamp(lerp(lento, rapido, t), -e.tope, e.tope), vel = lerp(3.2, 2.1, t) * dt; c.dir += clamp(ob - c.dir, -vel, vel);
+}
+// ───────────────────────── Estándar: el mismo coche, más sereno para quien lo conduce ─────────────────────────
+const AGSUA = { [SUP.HIERBA]: .6, [SUP.GRAVA]: .62 }; // pisar la hierba resta, pero no arranca el coche de las manos
+function amansa(c, e, llu, g, ql, f) { // el giro sigue al volante sin latigazos y, tras un toque, se calma en menos de un segundo
+  const u = c.u, lim = 1.02 * e.muT * llu * (g + ql / e.m) / Math.max(6, u), ro = clamp(u * Math.tan(c.dir) / e.bat, -lim, lim), be = Math.atan2(c.v, Math.max(3, u)), k = f < 1 ? f : c.esp > 0 ? 1 : .35, tq = f === 1 && c.tToque < .8 ? 1 - c.tToque / .8 : 0;
+  c.mzA = c.modoDer ? 0 : e.Izz * (clamp((ro - c.r) * 2.6, -3, 3) * k * smooth(7, 22, u) + be * 7 * k * smooth(.045, .14, Math.abs(be)) - c.r * 3.2 * tq * (Math.abs(c.r) > Math.abs(ro) ? 1 : 0));
+}
+// Dirección de quien conduce en Estándar: el volante a tope queda justo por debajo del límite y, sin tocarlo, el coche acompaña a la pista
+function direccionStd(c, mando, dt) {
+  const e = c.e, T = c.T, u = Math.max(4, Math.abs(c.u)), t = smooth(5, 16, c.u), bf = Math.atan2(c.v + c.r * e.a, u), av = mando * e.tope; let rap = bf * .72 + mando * Math.min(e.tope, KPY * .94 + e.bat * e.muD * (G + e.kl * c.u * c.u / e.m) / Math.max(60, c.u * c.u) * .2);
+  const li = (1 - Math.min(1, Math.abs(mando) * 1.6)) * smooth(9, 24, c.u) * (Math.abs(c.d) < T.hw + 2 ? 1 : .3); if (li > .01 && c.u > 0) { const j = (c.idx + Math.round((u * .45 + 5) / T.ds)) % T.N, j2 = (j + 3) % T.N; let eh = T.rumbo[j] - c.psi; eh -= Math.round(eh / TAU) * TAU; let kr = T.rumbo[j2] - T.rumbo[j]; kr -= Math.round(kr / TAU) * TAU; if (Math.abs(eh) < .7) rap += li * e.bat * (clamp(eh, -.3, .3) * 1.5 / u + .45 * kr / (3 * T.ds)); }
+  const ob = clamp(lerp(av, rap, t), -e.tope, e.tope), vel = lerp(3.2, 1.7, t) * dt; c.dir += clamp(ob - c.dir, -vel, vel);
+}
+// ───────────────────────── Simulación ─────────────────────────
+// Cada coche lleva solo las ayudas que lleva el de verdad. kg: depósito lleno · op: temperatura ideal del neumático · an: margen
+// fr: discos de carbono (c) o de acero (a) · tb: retardo del turbo en segundos · cal: mantas térmicas en parrilla
+const AGSIM = { [SUP.ASF]: 1, [SUP.PIANO]: .93, [SUP.HIERBA]: .43, [SUP.GRAVA]: .5, [SUP.ESCAPE]: .96 };
+// Fichas ajustadas a cifras reales: aceleración, punta y vuelta. El monoplaza híbrido queda a un 1-2 % de las poles de verdad en 14 circuitos
+const FICHAR = {
+  f1h: { kw: 600, vmax: 309, vtop: 356, cla: 6.6, muD: 1.72, muT: 1.82, freno: 50000, repA: .44 }, f1v10: { m: 605, cla: 4.9, muD: 1.66, muT: 1.78, freno: 38000, vmax: 345, vtop: 368 }, f2: { vmax: 304, vtop: 332, cla: 4.2, muD: 1.62, muT: 1.7, freno: 38000 }, fe: { kw: 300, vmax: 282, vtop: 300 },
+  lmh: { kw: 440, trac: 'T', vmax: 320, vtop: 345, cla: 4.5, muD: 1.58, muT: 1.66, freno: 42000 }, gt3: { cla: 3.2, muD: 1.5, muT: 1.57, vmax: 278, vtop: 290 }, tcr: { muD: 1.36, muT: 1.31, vmax: 248 }, hyper: { kw: 860, trac: 'T', vmax: 392, vtop: 415 }, super: { kw: 430, vmax: 322 }, rally: { muD: 1.14, muT: 1.15 },
+  clasico: { muD: .93, muT: .99 }, jdm: { muD: 1.06, muT: 1.09, dif: 90 }, f67: { muD: 1.02, muT: 1.12 }, muscle: { muD: .98, muT: 1.03 }, camion: { muD: .96, muT: 1.02 },
+};
+const REAL = {
+  f1h: { abs: 0, tc: 0, kg: 105, op: 98, an: 34, fr: 'c', tb: .12, cal: 1 }, f1v10: { abs: 0, tc: 1, kg: 85, op: 95, an: 34, fr: 'c', cal: 1 }, f2: { abs: 0, tc: 0, kg: 95, op: 95, an: 36, fr: 'c', tb: .3 }, fe: { abs: 0, tc: 0, kg: 0, op: 78, an: 40, fr: 'c' },
+  lmh: { abs: 0, tc: 1, kg: 65, op: 92, an: 38, fr: 'c', tb: .15 }, gt3: { abs: 1, tc: 1, kg: 85, op: 90, an: 40, fr: 'a' }, tcr: { abs: 0, tc: 0, kg: 70, op: 85, an: 42, fr: 'a', tb: .25 }, rally: { abs: 0, tc: 0, kg: 55, op: 78, an: 46, fr: 'a', tb: .2 },
+  hyper: { abs: 1, tc: 1, esp: 1, kg: 70, op: 78, an: 48, fr: 'c', tb: .3 }, super: { abs: 1, tc: 1, esp: 1, kg: 60, op: 76, an: 48, fr: 'c' }, ev: { abs: 1, tc: 1, esp: 1, kg: 0, op: 76, an: 48, fr: 'c' }, muscle: { abs: 1, tc: 1, esp: 1, kg: 50, op: 74, an: 50, fr: 'a' }, suv: { abs: 1, tc: 1, esp: 1, kg: 65, op: 74, an: 50, fr: 'a', tb: .3 },
+  jdm: { abs: 1, tc: 0, kg: 48, op: 76, an: 48, fr: 'a', tb: .4 }, clasico: { abs: 0, tc: 0, kg: 70, op: 72, an: 52, fr: 'a' }, f67: { abs: 0, tc: 0, kg: 110, op: 76, an: 46, fr: 'a' }, kart: { abs: 0, tc: 0, kg: 6, op: 72, an: 42, fr: 'a' }, camion: { abs: 1, tc: 0, kg: 250, op: 80, an: 50, fr: 'a', tb: .4 },
+};
+// Reparto del calor (eje delantero, eje trasero, discos): calibrado para que a ritmo de carrera cada coche trabaje en su temperatura
+const TERM = { f1h: [0.3, 0.2, 0.74], f1v10: [0.23, 0.14, 0.61], f2: [0.54, 0.34, 0.89], fe: [0.58, 0.59, 1.41], lmh: [0.6, 0.44, 0.95], gt3: [0.82, 0.57, 0.64], hyper: [0.79, 0.36, 0.92], super: [0.72, 0.66, 1.23], ev: [0.46, 0.55, 1.07], muscle: [0.94, 0.59, 0.81], clasico: [0.98, 0.7, 0.81], jdm: [0.93, 0.6, 0.74], rally: [0.66, 0.99, 0.86], tcr: [0.54, 1.83, 0.7], f67: [1.1, 0.44, 0.71], kart: [1.11, 0.66, 1.38], camion: [1.11, 0.76, 1.48], suv: [0.59, 0.81, 0.7] };
+const realDe = e => REAL[e.id] || REAL.gt3;
+function ponSim(c) { const R = realDe(c.e), t0 = R.cal ? 82 : 62; c.sim = { kg: R.kg, op: R.op, an: R.an, gt: [1, 1, 1, 1], gb: [1, 1, 1, 1], sy: [0, 0, 0, 0], ts: [t0, t0, t0, t0], tb: [220, 220, 220, 220], pista: 1, rep: R.abs ? 0 : .035, sus: 0, tur: 0, sob: 0, bloq: 0 }; c.temp = [t0, t0, t0, t0]; c.suave = 0; return c.sim; }
+// Temperatura: el roce calienta la superficie, la superficie calienta el núcleo, y el agarre depende sobre todo del núcleo
+function calorRueda(c, S, q, Ft, des, Fz, Tb, V, dt, amb) {
+  const e = c.e, ref = (e.m * G / 4) * 1.5, m = amb.mojado || 0, ta = amb.temp;
+  if (S.fijo) { S.ts[q] = c.temp[q] = S.op; c.mojA = m; return; } const K = TERM[e.id] || TERM.gt3, roce = Math.min(150, Math.abs(Ft) * des / ref) * 6 * K[q < 2 ? 0 : 1], giro = V * Fz / ref * .05, cal = Math.max(0, S.ts[q] - S.op); S.ts[q] += (roce + giro - (S.ts[q] - ta) * (.05 + V * .0012) * (1 + 2.2 * m) * (1 + cal / 90) - (S.ts[q] - c.temp[q]) * .5) * dt; S.ts[q] = clamp(S.ts[q], ta - 5, 240); c.temp[q] += (S.ts[q] - c.temp[q]) * .045 * dt;
+  const op = S.op + (c.comp === 'B' ? -7 : c.comp === 'D' ? 8 : c.comp === 'I' ? -30 : c.comp === 'L' ? -42 : 0), x = (c.temp[q] * .72 + S.ts[q] * .28 - op) / S.an; c.mojA = m; S.gt[q] = 1.005 - (x < 0 ? .085 * Math.min(1.7, x * x) : .1 * Math.min(1.9, x * x));
+  const car = realDe(e).fr === 'c', pot = Tb * Math.abs(c.w[q]) / 1000; S.tb[q] += (pot * 1370 / e.m * K[2] - (S.tb[q] - ta) * (car ? .022 + V * .0016 : .016 + V * .0011)) * dt; S.tb[q] = clamp(S.tb[q], ta, 1250); const t = S.tb[q]; S.gb[q] = car ? lerp(.72, 1, smooth(90, 330, t)) * (1 - .22 * smooth(950, 1200, t)) : lerp(.93, 1, smooth(40, 140, t)) * (1 - .34 * smooth(560, 860, t));
+  if (!c.abs && c.freno > .15 && V > 6 && Math.abs(c.w[q] * e.R) < V * .35) S.bloq = .25;
+}
+function cargaPianos(c, S, F, V) { // los dientes del piano y la hierba hacen botar la rueda; fuera de la trazada hay menos goma
+  S.bloq = Math.max(0, S.bloq - 1 / 240); for (let q = 0; q < 4; q++) { const su = c.sup[q]; if (su === SUP.ASF || su === SUP.ESCAPE) continue; const s = (c.idx + c.f) * c.T.ds + (q > 1 ? 0 : c.e.bat); F[q] *= 1 + (su === SUP.PIANO ? .16 : .24) * Math.sin(s * (su === SUP.PIANO ? 3.4 : 1.9) + q * 2.1) * Math.min(1, V / 26); }
+  const T = c.T, l = T.linea[c.idx], x = Math.abs(c.d - l), m = c.mojA || 0; S.pista = m > .35 ? 1 - .03 * (1 - smooth(.8, 2.6, x)) : 1 - .045 * smooth(1.5, 4.6, x);
+}
+function motorSim(c, S, gas, rpmR, dt) { // turbo con retardo y motor que sufre si reduces de más
+  const e = c.e, tb = realDe(e).tb; if (rpmR > e.rpm * 1.07 && c.marcha > 0) { S.sob += dt; if (S.grave) c.danos = Math.min(1, c.danos + dt * .22 * (rpmR / e.rpm - 1.05) * 6); } else S.sob = Math.max(0, S.sob - dt); if (!tb) return 1; const ob = gas * smooth(.16, .5, c.rpm / e.rpm); S.tur += (ob - S.tur) * Math.min(1, dt / (ob > S.tur ? tb : .12)); return .58 + .42 * Math.min(1, S.tur / Math.max(.05, gas));
+}
+// En Simulación el volante manda directamente. Con teclas o pantalla no se puede dosificar, así que el giro se queda cerca del límite
+function direccionSim(c, mando, dt, digital) {
+  const e = c.e, u = Math.max(4, Math.abs(c.u)), t = smooth(6, 18, c.u), bf = Math.atan2(c.v + c.r * e.a, u), lim = Math.min(e.tope, KPY * (digital ? .9 : 1.12) + e.bat * e.muD * (G + e.kl * c.u * c.u / e.m) / Math.max(60, c.u * c.u) * (digital ? .2 : .3)), ob = clamp(lerp(mando * e.tope, mando * lim + bf * .5, t), -e.tope, e.tope), vel = (digital ? 1.9 + 3.4 * smooth(.035, .12, Math.abs(bf)) : 2.6 + 3 * smooth(.03, .12, Math.abs(bf))) * dt; c.dir += clamp(ob - c.dir, -vel, vel);
+}
+// Freno y acelerador asistidos al girar: recortan lo que no cabe en la curva. Cada uno se activa por separado
+const derivaT = c => Math.abs(Math.atan2(c.v - c.e.b * c.r, Math.max(3, c.u))) * smooth(4, 10, c.u); // cuánto se va el eje trasero: girar despacio no cuenta
+function dosifica(c, fre, gas) {
+  const e = c.e, S = c.sim, V2 = c.u * c.u, su = Math.min(...c.sup.map(q => AGSIM[q])), mu = Math.min(e.muD, e.muT) * c.gw * Math.min(...S.gt) * S.pista * (su < .9 ? su * .8 : 1), N = (e.m + S.kg * c.comb) * G + e.kl * V2, libre = Math.sqrt(Math.max(.06, 1 - (Math.abs(c.ay) * e.m / Math.max(1, mu * N)) ** 2)); if (fre) c.freno = Math.min(c.freno, clamp(mu * N * (c.abs ? 1.04 : .84) * libre / e.freno, .12, 1)); if (gas && c.marcha > 0 && c.u > 0) { const rel = e.marchas[c.marcha - 1] || 1, F = e.parMax * interpPar(PAR[e.par], clamp(c.rpm / e.rpm, 0, 1)) * rel * .93 / e.R, tr = e.trac === '4' ? 1 : e.trac === 'T' ? Math.min(.7, 1 - e.repD + .1) : e.repD - .08, be = derivaT(c); c.gas = Math.min(c.gas, clamp(mu * N * tr * (c.tc ? .95 : .8) * libre / Math.max(1, F), .08, 1) * (1 - .9 * smooth(.07, .18, be))); }
+}
+// ───────────────────────── Perfil de velocidad e IA ─────────────────────────
+function perfilVelocidad(T, e, amb, marg = 1) { // marg reduce solo la adherencia: en recta todos aceleran a tope
+  const { N, ds, klinea: k, kv, bk, pend } = T, V = new Float32Array(N); const mu = Math.min(e.muD, e.muT) * .93 * amb.agarre * marg, vm = e.vmax / 3.6 * (globalThis.J_SIM && e.ersKw ? e.drs ? 1.13 : 1.05 : 1.01), kl = e.kl / e.m, kd = e.kd / e.m, P = (e.kw + (globalThis.J_SIM ? (e.ersKw || 0) * .75 : 0)) * 1000 * .9 / e.m;
+  for (let i = 0; i < N; i++) { const a = Math.abs(k[i]) + 1e-6, g = Math.max(3, G); const per = -bk[i] * Math.sign(k[i]) * G; const den = a - mu * (kl + clamp(kv[i], -.01, .004)); V[i] = den <= 1e-6 ? vm : Math.min(vm, Math.sqrt((mu * g + per) / den)); }
+  for (let r = 0; r < 2; r++) {
+    for (let q = N - 1; q >= 0; q--) { const i = q, b = (i + 1) % N, v = V[b], am = mu * (G + (kl + clamp(kv[i], -.01, .004)) * v * v), al = v * v * Math.abs(k[i]), f = Math.sqrt(Math.max(.02, 1 - (al / am) ** 2)); const dec = Math.min(e.freno / e.m * .95, am * .86) * f + kd * v * v + G * pend[i]; V[i] = Math.min(V[i], Math.sqrt(v * v + 2 * Math.max(1.5, dec) * ds)); }
+    for (let i = 0; i < N; i++) { const b = (i + 1) % N, v = V[i], am = mu * (G + kl * v * v), al = v * v * Math.abs(k[i]), f = Math.sqrt(Math.max(.02, 1 - (al / am) ** 2)); const ac = Math.min(P / Math.max(v, 6), am * (e.trac === '4' ? .95 : .62) * f) - kd * v * v - .15 - G * pend[i]; V[b] = Math.min(V[b], Math.sqrt(Math.max(25, v * v + 2 * ac * ds))); }
+  }
+  let t = 0; for (let i = 0; i < N; i++) t += ds / Math.max(3, V[i]); return { V, tiempo: t };
+}
+// La IA guarda el perfil en seco y en mojado e interpola según la adherencia que tenga en cada momento
+function nuevaIA(c, perfil, nivel, r, perfilM) { return { c, V: perfil.V, Vm: perfilM ? perfilM.V : null, gs: perfil.g || 1, gm: perfilM ? perfilM.g : .6, nivel, off: 0, offObj: 0, r, ruido: r() * 100, atasco: 0, consist: .99 + r() * .012, tS: -1, reac: .12 + r() * .2, pit: 0 }; }
+const vObj = (ia, q) => { const c = ia.c; if (!ia.Vm) return ia.V[q]; const t = clamp((c.gw - ia.gm) / Math.max(.01, ia.gs - ia.gm), -.3, 1.15); return Math.max(6, lerp(ia.Vm[q], ia.V[q], t)); };
+// ── Espacio entre coches: todos los que van en paralelo tienen derecho a su ancho hasta la línea blanca ──
+const KCAR = 1.6, KVL = .15, KLOO = .34; const HOLG = .5, _pa = { lo: 0, hi: 0, n: 0, lim: 0, del: null, gap: 0, ocI: 0, ocD: 0, curva: 0, azul: 0, pri: 0 }; // aire entre costados (m)
+const J_VSC = () => globalThis.J_VSC_K || 0;
+const curvaMedia = T => { if (T.km) return T.km; const { N, k, ds } = T, r = Math.max(1, Math.round(9 / ds)), m = T.km = new Float32Array(N); for (let i = 0; i < N; i++) { let a = 0; for (let q = -r; q <= r; q++) a += k[(i + q + N) % N]; m[i] = a / (2 * r + 1); } return m; };
+const vLat = o => { const T = o.T, i = o.idx, s = Math.sin(o.psi), k = Math.cos(o.psi); return (s * o.u + k * o.v) * T.nx[i] + (k * o.u - s * o.v) * T.nz[i]; };
+function pasillo(ia, coches, v, aBox, sal) {
+  const c = ia.c, T = c.T, e = c.e, N = T.N, R = _pa, W = e.ancho / 2, km = curvaMedia(T), borde = T.hw - W - .12; let hi = T.hw - W - .35, lo = -hi, sI = 0, sD = 0, nI = 1e9, nD = 1e9, mg = 1e9; R.n = 0; R.lim = 1e9; R.del = null; R.ocI = R.ocD = 0; R.azul = 0; R.pri = 0;
+  { let m = 0; const f = Math.round((12 + v * 1.25) / T.ds), p = Math.max(2, Math.round(8 / T.ds)); for (let q = 0; q < f; q += p) { const k = km[(c.idx + q) % N]; if (Math.abs(k) > Math.abs(m)) m = k; } R.curva = m; }
+  for (const o of coches) {
+    if (o === c || o.fuera || o.parada || o.enPit || o.fantasma) continue; let ds = (o.idx + o.f - c.idx - c.f) * T.ds; if (ds > T.L / 2) ds -= T.L; if (ds < -T.L / 2) ds += T.L; if (ds < -45 || ds > 60) continue;
+    const LL = (e.largo + o.e.largo) / 2, gap = Math.abs(ds) - LL, wo = o.e.ancho / 2, vo = vLat(o), od = o.d + clamp(vo * .3, -1, 1), dl = od - c.d, an = W + wo, dv = v - o.u, ext = Math.abs(o.d) > T.hw + .3; if (Math.abs(o.d) - wo > T.hw + .2) continue;
+    // bandera azul: me dobla alguien que viene rápido por detrás
+    if (ds < -LL && o.prog !== undefined && c.prog !== undefined && o.prog - c.prog > T.L * .5 && !c.yo) R.azul = o.d > 0 ? -1 : 1;
+    const cierra = ds > 0 ? dv : -dv, llega = cierra > .4 ? gap / cierra : 99, lado = Math.abs(dl) > an * .55 || Math.abs(o.d - c.d) > an * .7;
+    // en paralelo ahora, o a punto de estarlo con el coche ya puesto a un lado
+    if (gap < 1.1 || lado && (ds < 0 ? llega < .75 && gap < 14 : llega < .9 && gap < 18)) {
+      if (gap > .2 && !lado) { if (ds > 0 && gap < mg) { mg = gap; R.del = o; } continue; }
+      if (aBox && T.pit && dl * T.pit.sg > 0 && o.ia?.pit !== 1) R.lim = Math.min(R.lim, Math.max(16, o.u - 5)); // voy a boxes y me tapa: le dejo pasar
+      R.n++; if (dl > 0) { sI += ext ? .01 : o.e.ancho + HOLG; nI = Math.min(nI, od - wo - HOLG - W); } else { sD += ext ? .01 : o.e.ancho + HOLG; nD = Math.min(nD, -od - wo - HOLG - W); }
+      if (gap < 0) R.pri += ds > 0 ? -1 : 1; continue;
+    }
+    if (ds > 0) { const tt = cierra > .3 ? gap / cierra : 99; if (gap < 9 + v * .35 || tt < 2.2) { if (Math.abs(o.d - (T.linea[(c.idx + 4) % N] + ia.off)) < an + .5 || Math.abs(o.d - c.d) < an + .15) { if (gap < mg) { mg = gap; R.del = o; } } else if (gap < 14) { if (o.d > c.d) R.ocI = Math.max(R.ocI, T.hw - o.d + wo + HOLG); else R.ocD = Math.max(R.ocD, T.hw + o.d + wo + HOLG); } } }
+  }
+  // los que ya van a mi lado también ocupan sitio para adelantar por ahí
+  if (sI) { hi = Math.min(hi, T.hw - .2 - sI - W, Math.max(nI, -borde)); R.ocI = Math.max(R.ocI, sI); } if (sD) { lo = Math.max(lo, -(T.hw - .2 - sD - W), Math.min(-nD, borde)); R.ocD = Math.max(R.ocD, sD); }
+  if (lo > hi + .05 && R.n) { if (sI && !sD) { hi = Math.max(hi, -borde); lo = -borde; } else if (sD && !sI) { lo = Math.min(lo, borde); hi = borde; } if (lo > hi) for (const o of coches) if (o !== c && !o.fuera) { const x = Math.abs((o.idx - c.idx) * T.ds); if (x < 8) R.lim = Math.min(R.lim, Math.max(8, o.u - 3)); } } // no cabemos: aflojo yo
+  R.lo = lo; R.hi = hi; R.gap = mg; return R;
+}
+// Velocidad que admite un carril fijo a la distancia lateral d, contando con la frenada
+function velCarril(ia, d, v) {
+  const c = ia.c, T = c.T, e = c.e, km = curvaMedia(T), mu = Math.min(e.muD, e.muT) * .93 * c.gw * (ia.nivel > .5 ? Math.min(.96, ia.nivel + .03) : .85), kl = e.kl / e.m, dec = Math.min(e.freno / e.m * .9, mu * (G + kl * v * v)) * .74, f = Math.min(170, v * v / (2 * Math.max(3, dec)) + 14); let m = 1e9;
+  for (let x = 0; x < f; x += 6) { const k = km[(c.idx + Math.round(x / T.ds)) % T.N], q = Math.abs(k / Math.max(.25, 1 - k * d)), den = q - mu * kl; if (den <= 1e-5 || q < 1 / 900) continue; m = Math.min(m, mu * G / den + 2 * dec * x); } return Math.sqrt(m);
+}
+function pasoIA(ia, dt, coches, activo) {
+  const c = ia.c, T = c.T, e = c.e, N = T.N, i = c.idx, v = Math.max(0, c.u); if (c.averia) return pasoAveria(ia, dt); if (!activo) { c.gas = .55; c.freno = 1; c.dir = 0; if (c.marcha > 0 && c.u < 1) c.marcha = 0; ia.tS = 0; ia.off = c.d - T.linea[i]; return; } if (ia.tS >= 0) { ia.tS += dt; if (ia.tS < ia.reac) { c.gas = .6; c.freno = 1; return; } if (c.marcha === 0) { c.marcha = 1; c.impulso = ia.buena ?? .5; } if (ia.tS > 9) ia.tS = -1; } const sal = ia.tS >= 0; if (ia.pit > 1) return pasoPitIA(ia, dt, coches);
+  ia.ruido += dt * .25; let lim = 1e9, bloqueo = false;
+  // tráfico: pasillo libre [lo, hi] que queda tras descontar a los coches en paralelo, y maniobra si alguien estorba delante
+  const hw = T.hw - e.ancho / 2 - .35, P = T.pit, aBox = ia.pit === 1 && P && (P.of[i] >= 0 || mod(P.a - i, N) * T.ds < 260), i4 = (i + 4) % N, pas = pasillo(ia, coches, v, aBox, sal); lim = pas.lim;
+  if (pas.del) { // coche delante en mi camino: buscar hueco o quedarse detrás
+    const o = pas.del, an = (e.ancho + o.e.ancho) / 2, gap = pas.gap, dv = v - o.u, dl = o.d - c.d, nec = e.ancho + HOLG + .3, izq = T.hw - o.d - o.e.ancho / 2 - pas.ocI, der = T.hw + o.d - o.e.ancho / 2 - pas.ocD; bloqueo = true;
+    const cu = pas.curva, dentro = Math.sign(cu), frenada = Math.abs(cu) > 1 / 170 && gap > -1; const vI = izq > nec ? izq + (dentro > 0 ? 2.2 : -.6) : -9, vD = der > nec ? der + (dentro < 0 ? 2.2 : -.6) : -9; let l = vI >= vD ? 1 : -1; if (ia.lad && ia.tLad > 0 && (ia.lad > 0 ? izq : der) > nec && Math.abs(vI - vD) < 4) l = ia.lad; else { ia.lad = l; ia.tLad = 1.6; }
+    const cabe = Math.max(vI, vD) > -9 && !o.averia, lanza = !frenada || l === dentro && gap < 2.5 + dv * .5 || Math.abs(dl) > an * .8; // sin tirarse por fuera ni desde lejos en plena frenada
+    if (J_VSC() && !o.averia) ia.offObj = 0; else if (cabe && lanza || o.averia) ia.offObj = o.d + (o.averia ? (izq > der ? 1 : -1) : l) * (an + HOLG + .12) - T.linea[i4]; else ia.offObj *= 1 - Math.min(1, dt * 1.5);
+    if (Math.abs(dl) < an + .3 && gap < 3.5 + v * .1 + Math.max(0, dv) * 1.25) lim = Math.min(lim, Math.max(0, o.u + (gap - 1.5 - v * .045) * 1.15));
+  } ia.tLad = (ia.tLad || 0) - dt;
+  if (!bloqueo) ia.offObj *= 1 - Math.min(1, dt * .5); if (pas.azul && !aBox) { ia.offObj = pas.azul * (hw - .3) - T.linea[i4]; if (Math.abs(T.klinea[i4]) < 1 / 400) lim = Math.min(lim, v * .985); } c.azul = pas.azul ? 1 : 0;
+  if (ia.cede > 0) { ia.cede -= dt; lim = Math.min(lim, vObj(ia, i4) * .74); } if (J_VSC()) lim = Math.min(lim, vObj(ia, i4) * J_VSC() * (c.fVsc || 1) * 1.04);
+  const vl = Math.min(3.4, .25 + v * (sal ? .05 : .16)); ia.offObj = clamp(ia.offObj, -2 * T.hw, 2 * T.hw); ia.off += clamp((ia.offObj - ia.off) * 2, -vl, vl) * dt;
+  // el pasillo se cierra enseguida y se abre poco a poco, para no volver de golpe a la trazada
+  { const cie = 11 * dt, abr = 2.4 * dt; ia.hi = ia.hi === undefined ? pas.hi : clamp(pas.hi, ia.hi - cie, ia.hi + abr); ia.lo = ia.lo === undefined ? pas.lo : clamp(pas.lo, ia.lo - abr, ia.lo + cie); if (pas.n) ia.tPar = .5; else ia.tPar = Math.max(0, (ia.tPar || 0) - dt); }
+  const look = 5 + v * (ia.tPar > 0 ? KLOO : .42) + (sal ? 9 * (1 - smooth(8, 22, v)) : 0), j = (i + Math.round(look / T.ds)) % N; const desv0 = clamp(T.linea[i] + ia.off - c.d, -2.2, 2.2); let base = clamp(T.linea[j] + ia.off + (noise2(ia.ruido, ia.nivel * 77) - .5) * .5, -hw, hw), lo = Math.min(ia.lo, hw), hi = Math.max(ia.hi, -hw), ceñido = 0; if (lo > hi) { const m = pas.pri >= 0 ? lo : hi; lo = hi = m; } const quiere = base; base = clamp(base, lo, hi); ceñido = Math.abs(quiere - base) > .05 || ia.tPar > 0 && (hi < hw - .1 || lo > -hw + .1);
+  let objD = ceñido ? base + clamp((clamp(c.d, lo, hi) - c.d) * KCAR - vLat(c) * KVL, -2.6, 2.6) : clamp(base + desv0 * .8, -T.hw, T.hw); if (quiere !== base) ia.off += (base - T.linea[j] - ia.off) * Math.min(1, dt * 3); ia.off = clamp(ia.off, -hw - T.linea[j], hw - T.linea[j]);
+  if (ceñido) lim = Math.min(lim, velCarril(ia, base, v)); // por su carril la curva es más cerrada: hay que ir a la velocidad que pide
+  const ox = T.px[j] + T.nx[j] * objD - c.x, oz = T.pz[j] + T.nz[j] * objD - c.z, ld = Math.hypot(ox, oz); let al = Math.atan2(ox, oz) - c.psi; al -= Math.round(al / TAU) * TAU; const vd = Math.atan2(c.v, Math.max(5, c.u));
+  const kap = 2 * Math.sin(clamp(al, -1.4, 1.4)) / ld, bf = Math.atan2(c.v + c.r * e.a, Math.max(4, c.u)), cap = Math.min(e.muD, e.muT) * .97 * (G + e.kl * v * v / e.m) * c.agarreAmb;
+  // deriva delantera necesaria para la aceleración lateral pedida, con realimentación de guiñada
+  const der = clamp((v * v * kap + .45 * v * (v * kap - c.r)) / Math.max(1, cap), -1.06, 1.06), ad = Math.abs(der), der0 = Math.min(1.25, Math.abs(v * v * kap / Math.max(1, cap)));
+  const ro = ad >= 1 ? 1 + (ad - 1) * 2 : Math.tan(Math.asin(ad) / MC) / MB; const ob = clamp(bf + Math.sign(der) * KPY * ro, -e.tope, e.tope), geo = clamp(Math.atan(e.bat * kap) * 1.1, -e.tope, e.tope), mo = lerp(geo, ob, smooth(6, 12, v)); c.dir += clamp(mo - c.dir, -4.5 * dt, 4.5 * dt);
+  // pedales
+  const q = (i + Math.round(v * .1 / T.ds) + 1) % N; const desv = Math.abs(ia.off) > .8 ? .975 : 1; let vo = vObj(ia, q) * ia.consist * desv; if (Math.abs(c.d) > T.hw + .5) vo = Math.min(vo, 28); vo = Math.min(vo, lim); if (Math.abs(al) > .5 && v > 8) vo = Math.min(vo, v * .85);
+  const er = vo - v; c.gas = clamp(er > 0 ? .35 + er * .55 : er > -.4 ? .25 : 0, 0, 1); c.freno = er < -.5 ? clamp(-er * .22, .08, 1) : 0; if (c.freno > 0) c.gas = 0; const fd = smooth(.6, 1.05, der0); if (v > 12) { c.gas *= 1 - .6 * fd * (e.trac === '4' ? .5 : 1); const li = cap * Math.sqrt(Math.max(.03, 1 - Math.min(1, der0) ** 2)) * (e.trac === '4' ? .78 : .52) + (e.kd * v * v) / e.m + .4; c.gas = Math.min(c.gas, lerp(1, li * e.m * v / (e.kw * 1000), smooth(.18, .42, der0))); } if (sal && er > 3 && der0 < .3) c.gas = 1; if (v > 10) c.gas *= 1 - .75 * smooth(.06, .13, Math.abs(vd + (e.b * c.r) / Math.max(8, v) * -1));
+  if (e.ersKw) c.ers = v > 35 && c.gas > .95 && c.bateria > .25 && Math.abs(T.k[i]) < 1 / 700 ? 1 : 0; if (e.drs) c.drs = v > 45 && c.gas > .95 && Math.abs(T.klinea[i]) < 1 / 900 && (!globalThis.J_SIM || drsPuede(c)) ? 1 : 0;
+  // decide entrar en boxes: se coloca en su lado y frena hasta la velocidad del pit lane
+  if (ia.pit === 1 && P) { const o = P.of[i], x = o >= 0 ? -o * T.ds : mod(P.a - i, N) * T.ds; if (x < 260) { const xl = x + P.tA * T.ds, mal = Math.max(0, T.hw - 1.6 - c.d * P.sg - 1.2) * smooth(130, 20, x); let vm = Math.sqrt(P.lim ** 2 + 2 * Math.min(7.5, 5.6 * Math.min(e.muD, e.muT)) * c.gw * Math.max(0, xl - 6 - mal * 9)); const gk = 7.6 * Math.min(e.muD, e.muT) * c.agarreAmb; for (let m = 0; m < 90; m += 6) { const kk = Math.abs(T.k[(i + Math.round(m / T.ds)) % N]); if (kk > 1 / 160) vm = Math.min(vm, Math.sqrt(gk / kk + 2 * 5.5 * m)); } if (v > vm) { c.gas = 0; c.freno = clamp((v - vm) * .3, .15, 1); } const w = smooth(240, 70, x); ia.offObj = lerp(ia.offObj, P.sg * (T.hw - 1.6) - T.linea[(i + 4) % N], w); if (o >= 0 && o < P.tA) { if (mal > 5.5 || v > P.lim + 24) { ia.falla = true; ia.pit = 0; ia.offObj = 0; } else { ia.pit = 2; ia.tP = 0; } } } }
+  // recuperación
+  if (v < 1.5 && c.marcha > 0 && !sal) ia.atasco += dt; else ia.atasco = Math.max(0, ia.atasco - dt * 2); if (ia.atasco > 3.5) { ia.atasco = 0; ia.reponer = true; }
+}
+// Conducción automática dentro del pit lane (rivales y, si se quiere, el jugador)
+const AMORT = .22; // amortiguación de guiñada al entrar en boxes
+function pasoPitIA(ia, dt, coches) {
+  const c = ia.c, T = c.T, P = T.pit, e = c.e, i = c.idx, o = P.of[i], v = Math.max(0, c.u), ds = T.ds; if (o < 0) { ia.pit = 0; ia.off = c.d - T.linea[i]; ia.offObj = 0; c.limitador = 0; return; }
+  const bx = ia.box ?? -1, xB = bx >= 0 ? (P.box[bx] - o - c.f) * ds : 1e9, va = ia.pit < 4 && bx >= 0; // 2 entrando, 3 parado, 4 saliendo
+  if (ia.pit === 3) { c.gas = 0; c.freno = 1; c.dir *= 1 - Math.min(1, dt * 6); return; }
+  const look = Math.max(5.5, v * (o < P.bA ? 1 : .6)), oj = Math.min(P.n, o + c.f + look / ds), j = mod(P.a + Math.round(oj), T.N), f = P.a + oj - Math.round(P.a + oj), box = ia.pit === 4 ? (o - P.box[bx] < 26 / ds ? bx : -1) : bx; let D = lineaPit(P, T.hw, oj, box, ds); if (ia.pit === 4 && bx >= 0) { const x = (oj - P.box[bx]) * ds; D = P.sg * lerp(P.db, P.df, smooth(3, 15, x)); if (oj > P.tB) D = lineaPit(P, T.hw, oj, -1, ds); }
+  if (o > P.i0 + 6 && o < P.i1 && c.d * P.sg < P.wi && ia.pit === 2) { ia.pit = 0; ia.falla = true; ia.off = c.d - T.linea[i]; ia.offObj = 0; c.limitador = 0; return; } // se ha pasado la entrada
+  const Dh = ia.pit === 4 && bx >= 0 && o - P.box[bx] < 16 / ds ? c.d : lineaPit(P, T.hw, o + c.f, box, ds); D += clamp(Dh - c.d, -1.6, 1.6) * .3; if (o < P.i0) { const m = .19 * look + .5; D = c.d + clamp(D - c.d, -m, m); }
+  const ox = T.px[j] + T.nx[j] * D + T.tx[j] * f * ds - c.x, oz = T.pz[j] + T.nz[j] * D + T.tz[j] * f * ds - c.z, ld = Math.hypot(ox, oz); let al = Math.atan2(ox, oz) - c.psi; al -= Math.round(al / TAU) * TAU; if (v > 7) al -= (c.r - v * T.k[i]) * AMORT * smooth(7, 15, v); const ob = clamp(Math.atan(e.bat * 2 * Math.sin(clamp(al, -1.3, 1.3)) / Math.max(3, ld)), -e.tope, e.tope); c.dir += clamp(ob - c.dir, -2.6 * dt, 2.6 * dt);
+  let vo = o < P.tA ? Math.sqrt(P.lim ** 2 + 2 * Math.min(7, 5.2 * Math.min(e.muD, e.muT)) * Math.max(0, (P.tA - o - 2) * ds)) : o > P.tB ? 90 : P.lim; c.limitador = o >= P.tA && o <= P.tB ? P.lim : 0;
+  if (o < P.i0 + 4) { const er0 = Math.abs(lineaPit(P, T.hw, o + c.f, -1, ds) - c.d); vo = Math.min(vo, P.lim + Math.max(0, vo - P.lim) * (1 - .8 * smooth(.8, 3, er0)) - 9 * smooth(1.2, 3.6, er0) * smooth(P.tA * .3, P.tA, o)); }
+  if (ia.pit === 4 && bx >= 0 && o <= P.tB) { const x = (o - P.box[bx]) * ds; if (x < 34) vo = Math.min(vo, 5.5 + Math.max(0, x) * .42); }
+  if (va) vo = Math.min(vo, Math.sqrt(Math.max(0, 2 * 5.2 * (xB - .12))), xB < 1.2 ? 1.1 : 1e9); if (va && xB <= .16) { ia.pit = 3; ia.llega = true; c.gas = 0; c.freno = 1; return; } if (va && xB < -1.5) ia.pit = 4;
+  for (const q of coches) if (q !== c) { let x = (q.idx - i) * ds; if (x > T.L / 2) x -= T.L; if (x < -T.L / 2) x += T.L; if (x > 0 && x < 34 && Math.abs(q.d - c.d) < (e.ancho + q.e.ancho) / 2 + .25 && !(va && xB < x - 3)) vo = Math.min(vo, Math.max(0, q.u + (x - (e.largo + q.e.largo) / 2 - 2.2) * .9)); }
+  if (o > P.tB) { const q = (i + Math.round(v * .1 / ds) + 1) % T.N; vo = Math.min(vo, vObj(ia, q)); if (o > P.n - 3) { ia.pit = 0; ia.off = c.d - T.linea[i]; ia.offObj = 0; } } const er = vo - v; if (c.marcha < 1) c.marcha = 1; c.gas = er > 0 ? clamp(.12 + er * .28, 0, o > P.tB ? 1 : o < P.i0 ? .3 : .75) : 0; c.freno = er < -.25 ? clamp(-er * .3, .05, 1) : 0; if (ia.pit !== 3 && v < .3 && vo > 1) ia.at2 = (ia.at2 || 0) + dt; else ia.at2 = 0; if (ia.at2 > 9) { ia.at2 = 0; ia.reponer = true; }
+}

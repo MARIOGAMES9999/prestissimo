@@ -1,0 +1,89 @@
+// ───────────────────────── Agrupación de piezas de los coches ─────────────────────────
+// Las piezas iguales de toda la parrilla (ruedas, carbono, cristales…) se dibujan con una sola orden.
+// El aspecto no cambia: el color, la rugosidad y el metal de cada pieza lisa viajan dentro de la malla.
+const matUnion = lado => M3['mUnion' + lado] ??= mat({ color: 0xffffff, roughness: 1, metalness: 1, vertexColors: true, side: lado }, s => {
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aRM; varying vec2 vRM;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRM=aRM;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vRM;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor=vRM.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vRM.y;'); SIN_BLUR(s);
+});
+const esLisa = a => a.type === 'MeshStandardMaterial' && a.userData.gancho === SIN_BLUR && !a.map && !a.normalMap && !a.aoMap && !a.emissiveMap && !a.transparent && !a.vertexColors && a.opacity === 1 && a.emissive.getHex() === 0;
+const huellas = new WeakMap(); // identifica una malla por su contenido
+function huella(g) {
+  let h = huellas.get(g); if (h) return h; const p = g.attributes.position.array, i = g.index?.array; let a = 0, b = 0; for (let k = 0; k < p.length; k++) { a += p[k] * (1 + k % 7); b += Math.abs(p[k]) * (k % 13); }
+  h = `${p.length},${i ? i.length : 0},${a.toFixed(3)},${b.toFixed(3)},${Object.keys(g.attributes).sort()}`; huellas.set(g, h); return h;
+}
+// Une varias piezas en una malla; si el giro invierte la pieza, se invierte también el orden de sus caras
+function unePiezas(L, lisa) {
+  const gs = L.map(({ m, r }) => {
+    const g0 = m.geometry, g = new THREE.BufferGeometry(), n = g0.attributes.position.count; for (const k in g0.attributes) if (!lisa || k === 'position' || k === 'normal') g.setAttribute(k, g0.attributes[k].clone());
+    g.setIndex(g0.index ? Array.from(g0.index.array) : [...Array(n).keys()]); g.applyMatrix4(r); if (r.determinant() < 0) { const i = g.index.array; for (let k = 0; k < i.length; k += 3) { const t = i[k]; i[k] = i[k + 1]; i[k + 1] = t; } }
+    if (lisa) { const a = m.material, c = new Float32Array(n * 3), q = new Float32Array(n * 2); for (let k = 0; k < n; k++) { c[k * 3] = a.color.r; c[k * 3 + 1] = a.color.g; c[k * 3 + 2] = a.color.b; q[k * 2] = a.roughness; q[k * 2 + 1] = a.metalness; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.setAttribute('aRM', new THREE.BufferAttribute(q, 2)); }
+    return g;
+  }); return gs.length > 1 ? THREE.mergeGeometries(gs) : gs[0];
+}
+const identidad = r => r.elements.every((v, k) => Math.abs(v - (k % 5 ? 0 : 1)) < 1e-6);
+// Nodos que otras partes del juego mueven u ocultan: cada pieza se queda pegada al suyo
+function nodosVivos(o) { const S = new Set([o.raiz, o.cuerpo]); for (const k in o) { const v = o[k]; if (v?.isObject3D) S.add(v); else if (Array.isArray(v)) for (const x of v) { if (x?.isObject3D) S.add(x); else for (const y in x) if (x[y]?.isObject3D) S.add(x[y]); } } return S; }
+function crearLotes(E, coches) {
+  const G = new Map(), aros = new Map(), modelos = []; for (const c of coches) for (const o of [c.mod, c.mod.hi]) if (o) modelos.push([c, o]);
+  for (const [c, o] of modelos) {
+    o.raiz.traverse(m => { if (m.isMesh && !m.renderOrder && !m.material.transparent) m.renderOrder = c.yo ? -5 : -3; }); // lo más cercano, primero
+    const base = c.yo ? o.raiz : E, pre = c.yo ? 'y' + c.rid : ''; for (const r of o.ruedas) r.modelo = r.gira.children[0].clone(); if (!M3.cal.det && o.pint && (o.bl || MOD[c.ficha.id]?.info)) o.cuerpo.traverse(m => { if (m.isMesh && m.castShadow && m.material !== o.pint && m.material !== M3.mBl?.K) m.castShadow = false; }); if (!M3.cal.det) for (const r of o.ruedas) r.gira.traverse(m => { if (m.isMesh && !m.userData.aro && (m.geometry.index?.count || 0) > 1800 && ![M3.mc.goma, M3.mc.flanco, M3.mc.banda].includes(m.material)) m.castShadow = false; }); /* los radios de la llanta no se distinguen en la sombra */ o.raiz.updateMatrixWorld(true); const V = nodosVivos(o), P = new Map();
+    o.raiz.traverse(m => {
+      if (!m.isMesh || m.isInstancedMesh || m.userData.aro || Array.isArray(m.material)) return; let w = m; while (!V.has(w)) { if (!w.visible) return; w = w.parent; } if (w === m && m.children.length) return;
+      const a = m.material, r = new THREE.Matrix4().copy(w.matrixWorld).invert().multiply(m.matrixWorld), lisa = esLisa(a); if (a.userData.luz && !identidad(r)) return;
+      const k = [w.uuid, lisa ? 'u' + a.side : a.uuid, +m.castShadow, +m.receiveShadow, m.renderOrder, lisa ? '' : Object.keys(m.geometry.attributes).sort()].join('|'); let q = P.get(k); if (!q) P.set(k, q = { w, lisa, L: [], f: k.slice(37) }); q.L.push({ m, r });
+    });
+    for (const q of P.values()) { const s = pre + q.f + '#' + q.L.map(({ m, r }) => huella(m.geometry) + '@' + r.elements.map(v => v.toFixed(4)) + (q.lisa ? `${m.material.color.getHex()},${m.material.roughness},${m.material.metalness}` : '')).join(';'); let g = G.get(s); if (!g) G.set(s, g = { base, D: [] }); g.D.push({ ...q, o }); }
+    if (o.aros) for (const a of o.aros) { const s = pre + a.geometry.uuid; let g = aros.get(s); if (!g) aros.set(s, g = { base, D: [], aro: 1 }); g.D.push({ w: a, o, L: [{ m: a, r: new THREE.Matrix4() }] }); }
+  }
+  const lotes = J.lotes = []; const quita = ({ L, w }) => L.forEach(({ m }) => m === w ? m.layers.disableAll() : m.parent.remove(m));
+  for (const g of [...G.values(), ...aros.values()]) {
+    const { D, base, aro } = g, d0 = D[0], m0 = d0.L[0].m, a = aro ? M3.mAros ??= mat({ color: 0xffffff, roughness: .6 }, SIN_BLUR) : d0.lisa ? matUnion(m0.material.side) : m0.material; if (D.length === 1 && d0.L.length === 1) continue; if (D.length === 1 && d0.w.isMesh) continue;
+    const geo = aro ? m0.geometry : unePiezas(d0.L, d0.lisa); if (!geo) continue; const uno = D.length === 1, n = uno ? new THREE.Mesh(geo, a) : new THREE.InstancedMesh(geo, a, D.length); n.castShadow = aro ? false : m0.castShadow; n.receiveShadow = m0.receiveShadow; n.renderOrder = m0.renderOrder; D.forEach(quita);
+    if (uno) { d0.w.add(n); continue; } n.frustumCulled = false; n.onBeforeShadow = () => { n.count = n.conSombra; }; n.onAfterShadow = () => { n.count = n.todas; }; n.instanceMatrix.setUsage(THREE.DynamicDrawUsage); if (aro) n.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(D.length * 3), 3); base.add(n); lotes.push({ n, D, aro, propio: base !== E });
+  }
+  for (const [, o] of modelos) { const vacios = []; o.raiz.traverse(m => { if (m.isGroup && !m.children.length) vacios.push(m); }); const V = nodosVivos(o); vacios.forEach(m => { if (!V.has(m)) m.parent?.remove(m); }); }
+}
+const _lt = { m: null }; 
+function actLotes() { // coloca cada pieza agrupada en su coche, justo antes de dibujar
+  const L = J.lotes; if (!L) return; const M = _lt.m ??= new THREE.Matrix4(), I = _lt.i ??= new THREE.Matrix4(), f = _lt.f ??= new THREE.Vector3(), cam = M3.cam, recorta = !M3.cal.env && !CFG.retro, som = M3.cal.farS + 25, topeS = M3.cal.det || J.coches.length < 12 ? 99 : 7, F = _lt.fr ??= new THREE.Frustum(), B = _lt.b ??= new THREE.Sphere(); cam.updateMatrixWorld(); F.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+  // primero los coches que pueden dar sombra a la vista; detrás, los que solo se ven a lo lejos (en el mapa de sombras no se dibujan)
+  for (const c of J.coches) for (const o of [c.mod, c.mod.hi]) { const z = o?.raiz; if (!z) continue; const p = z.position; z._di = f.copy(p).sub(cam.position).length(); z._ve = z.visible && (!recorta || z._di < som || F.intersectsSphere(B.set(p, 5))); if (z._ve) z.updateMatrixWorld(true); }
+  for (const { n, D, aro, propio } of L) {
+    const A = n.instanceMatrix.array; let k = 0, s = 0; if (!propio) D.sort((a, b) => a.o.raiz._di - b.o.raiz._di); for (const d of D) {
+      const z = d.o.raiz; if (!z._ve && !propio) continue; let w = d.w, ve = true; while (w && w !== z) { if (!w.visible) { ve = false; break; } w = w.parent; } if (!ve) continue;
+      if (propio) { M.multiplyMatrices(I.copy(z.matrixWorld).invert(), d.w.matrixWorld).toArray(A, k * 16); } else d.w.matrixWorld.toArray(A, k * 16); if (aro) { const c = d.w.material.color, B = n.instanceColor.array; B[k * 3] = c.r; B[k * 3 + 1] = c.g; B[k * 3 + 2] = c.b; } k++; if (propio || z._di < som && s < topeS) s = k;
+    } n.count = n.todas = k; n.conSombra = s; n.visible = k > 0; if (k) { n.instanceMatrix.needsUpdate = true; if (aro) n.instanceColor.needsUpdate = true; }
+  }
+}
+
+// ───────────────────────── Agrupación del decorado ─────────────────────────
+// Muros, vallas, arcenes y gradas vienen en trozos cortos; los que son vecinos y del mismo material se juntan en uno
+const esLisaM = a => a.type === 'MeshStandardMaterial' && !a.userData.gancho && !a.map && !a.normalMap && !a.aoMap && !a.emissiveMap && !a.roughnessMap && !a.metalnessMap && !a.alphaMap && !a.transparent && !a.alphaTest && !a.vertexColors && !a.polygonOffset && !a.flatShading && a.opacity === 1 && a.emissive.getHex() === 0;
+const matUnionM = lado => mat({ color: 0xffffff, roughness: 1, metalness: 1, vertexColors: true, side: lado }, s => {
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aRM; varying vec2 vRM;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRM=aRM;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vRM;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor=vRM.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vRM.y;');
+});
+function agrupaMundo(W, fijos) {
+  const g0 = W.grupo, C = 260, G = new Map(), un = {}; g0.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(g0.matrixWorld).invert(), c = new THREE.Vector3(), fuera = new Set([W.linea, W.agua, ...fijos]);
+  g0.traverse(m => {
+    if (!m.isMesh || m.isInstancedMesh || fuera.has(m) || !m.frustumCulled || Array.isArray(m.material) || m.children.length || m.onBeforeRender !== THREE.Object3D.prototype.onBeforeRender) return; for (let q = m; q && q !== g0; q = q.parent) if (!q.visible || fuera.has(q)) return;
+    const a = m.material, r = new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld), id = identidad(r); if (!id && (a.userData.gancho || a.isShaderMaterial)) return; const g = m.geometry, at = g.attributes; if (!at.position || Object.values(at).some(x => x.isInterleavedBufferAttribute || x.isInstancedBufferAttribute) || g.morphAttributes?.position || g.groups.length > 1 || g.drawRange.count !== Infinity) return;
+    if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius * r.getMaxScaleOnAxis() > C * .8) return; c.copy(g.boundingSphere.center).applyMatrix4(r); const lisa = esLisaM(a) && at.normal;
+    const k = [Math.round(c.x / C), Math.round(c.z / C), lisa ? 'u' + a.side : a.uuid, +m.castShadow, +m.receiveShadow, m.renderOrder, lisa ? '' : Object.keys(at).sort().map(x => x + at[x].itemSize + at[x].array.constructor.name)].join('|'); let q = G.get(k); if (!q) G.set(k, q = { lisa, L: [] }); q.L.push({ m, r });
+  });
+  for (const { lisa, L } of G.values()) {
+    if (L.length < 2) continue; const m0 = L[0].m, geo = unePiezas(L, lisa); if (!geo) continue; const n = new THREE.Mesh(geo, lisa ? un[m0.material.side] ??= matUnionM(m0.material.side) : m0.material); n.castShadow = m0.castShadow; n.receiveShadow = m0.receiveShadow; n.renderOrder = m0.renderOrder;
+    const orden = new Set(L.map(x => x.m.geometry)); L.forEach(({ m }) => m.parent.remove(m)); g0.add(n); orden.forEach(g => g.dispose());
+  }
+  const vacios = []; g0.traverse(m => { if (m.type === 'Group' && !m.children.length && m !== g0) vacios.push(m); }); vacios.forEach(m => m.parent.remove(m));
+  // el decorado no se mueve: sus posiciones se calculan una sola vez
+  g0.updateMatrixWorld(true); g0.traverse(m => { if (m.isMesh) m.matrixAutoUpdate = false; });
+}
+
+// Durante la pantalla de carga se compila y se sube a la gráfica todo lo que puede llegar a verse, para que no haya parones en carrera
+async function calienta(E) {
+  const r = M3.r, rt = new THREE.WebGLRenderTarget(16, 9, { type: THREE.HalfFloatType, samples: M3.cal.msaa, depthTexture: new THREE.DepthTexture(16, 9, THREE.UnsignedIntType) }), V = [], F = [];
+  E.traverse(o => { if (o.isLight) return; if (!o.visible) { let l = false; o.traverse(q => { if (q.isLight) l = true; }); if (!l) V.push(o); } if (o.frustumCulled && (o.isMesh || o.isPoints || o.isLine)) F.push(o); }); V.forEach(o => { o.visible = true; });
+  try { r.setRenderTarget(rt); if (r.extensions.has('KHR_parallel_shader_compile')) await r.compileAsync(E, M3.cam); else r.compile(E, M3.cam); F.forEach(o => { o.frustumCulled = false; }); r.setRenderTarget(rt); r.clear(); r.render(E, M3.cam); } catch (e) { console.warn(e); } finally { V.forEach(o => { o.visible = false; }); F.forEach(o => { o.frustumCulled = true; }); r.setRenderTarget(null); rt.depthTexture.dispose(); rt.dispose(); }
+}

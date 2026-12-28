@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prestissimo</title>
+<meta name="claude:search" content="Juego de carreras 3D en el navegador, en español. Modo carrera de piloto, de la cantera a la Fórmula 1, y modo Mánager con desarrollo del monoplaza, fichajes y carreras en directo desde el muro. Parrilla de Fórmula 1 y Fórmula 2 con sus escuderías y pilotos. Se elige y personaliza uno de los 18 coches y se corre en 45 circuitos reales con su relieve o en uno dibujado por ti: carrera, campeonato, eliminación, contrarreloj, derrape o libre. Multijugador de hasta cuatro personas a pantalla partida y en línea, con salas públicas o privadas por código. Boxes, reglamento FIA, clima, rebobinado, telemetría, repetición y modo foto. Aspecto fotorrealista, estilo simulador tipo Fórmula 1, Gran Turismo o Forza Horizon.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--INSTALABLE-->
+<style>
+/*FUENTES*/
+/*ESTILO*/
+</style>
+</head>
+<body class="m-carga">
+<canvas id="gl" aria-label="Vista 3D del juego"></canvas>
+
+<section id="carga">
+  <div class="caja">
+    <h1>Prestissimo</h1>
+    <p id="cargaTxt">Calentando neumáticos…</p>
+    <div class="piano" role="progressbar" aria-label="Carga"><i id="cargaBar"></i></div>
+    <p id="cargaPie">El tempo más rápido que existe, sobre los pianos de 45 circuitos.</p>
+  </div>
+</section>
+
+<section id="inicio" hidden>
+  <div id="inV" aria-hidden="true"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video><canvas id="inC"></canvas></div>
+  <nav id="inM" aria-label="Modos de juego"><b class="marca">Prestissimo</b><div id="inL"></div><div id="inF"><div id="inN"></div><div class="inU"><button id="inAj" type="button">Ajustes</button><button id="inSo" type="button" aria-pressed="true">Sonido</button><button id="inPa" type="button" aria-label="Pantalla completa">Pantalla</button><button id="inNo" type="button">Novedades</button></div></div></nav>
+  <div id="inT"></div><p id="inQ" role="status"></p>
+</section>
+<main id="menu" hidden>
+  <div id="avisoG" role="status" hidden><p>Tu navegador no está usando la tarjeta gráfica, así que el juego irá lento. Actívala en los ajustes del navegador, apartado Sistema: «Usar aceleración gráfica cuando esté disponible». Después, reinicia el navegador.</p><button id="avisoGx" class="sec">Entendido</button></div>
+  <header>
+    <button id="btnIni" type="button">Menú</button><b class="marca" id="tMod"></b>
+    <nav role="tablist">
+      <button id="tab-hoy" role="tab" aria-selected="true" hidden>Hoy</button>
+      <button id="tab-coche" role="tab" aria-selected="false">Coche</button>
+      <button id="tab-circuito" role="tab" aria-selected="false">Circuito</button>
+      <button id="tab-carrera" role="tab" aria-selected="false">Carrera</button>
+      <button id="tab-multi" role="tab" aria-selected="false" aria-label="Multijugador" hidden>Multi<span>jugador</span></button>
+      <button id="tab-palmares" role="tab" aria-selected="false" hidden>Palmarés</button>
+    </nav>
+    <div class="util"><button id="btnNov" aria-label="Novedades del juego"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4.2L4.2 17h15.6L18 13.2V9a6 6 0 0 0-6-6zM9.6 19a2.5 2.5 0 0 0 4.8 0z" fill="currentColor"/></svg><span id="novV"></span><i id="novP" hidden></i></button><button id="btnCtl">Controles</button><button id="btnSon" aria-pressed="true">Sonido</button><button id="btnPant" aria-label="Pantalla completa">Pantalla<span> completa</span></button></div>
+  </header>
+
+  <div class="hueco" id="hueco"></div>
+
+  <section id="p-hoy" class="paneles">
+    <aside class="panel ancho hoy" aria-label="Hoy">
+      <h2 id="hoyT"></h2>
+      <div id="hoySig" class="tHoy fuerte" hidden><b>Carrera a medias</b><strong id="hsT"></strong><span id="hsS"></span><div><button id="hsIr" class="cta">Seguir la carrera</button><button id="hsNo">Descartar</button></div></div>
+      <div class="tHoy"><b>Carrera rápida</b><strong id="hrT"></strong><span id="hrS"></span><div><button id="hrO" class="sec">Otro circuito</button></div><div class="seg fisM" role="group" aria-label="Conducción"></div></div>
+      <div class="tHoy"><b>Reto del día</b><strong id="retoT"></strong><span id="retoS"></span><div><button id="retoIr" class="sec">Correr el reto</button></div></div>
+      <div class="tHoy"><b>Reto de la semana</b><strong id="hwT"></strong><span id="hwS"></span><div><button id="hwIr" class="sec">Correr contrarreloj</button></div></div>
+      <h3>Objetivos de hoy</h3>
+      <ul id="hoyObj"></ul>
+      <div id="hoyIns" class="tHoy" hidden><b>Instala Prestissimo</b><strong>Llévalo en tu pantalla de inicio</strong><span id="hiS"></span><div><button id="hiIr" class="sec">Instalar</button><button id="hiNo" class="enl">No, gracias</button></div></div>
+    </aside>
+    <div class="ficha hNiv">
+      <p class="clase" id="hnR"></p>
+      <h2 id="hnN"></h2>
+      <div class="barraN"><i id="hnB"></i></div>
+      <p id="hnF"></p>
+      <div id="hnD" aria-hidden="true"></div>
+      <p id="hnQ"></p>
+    </div>
+  </section>
+  <section id="p-coche" class="paneles">
+    <div class="ficha">
+      <p class="clase" id="cClase"></p>
+      <h2 id="cNombre"></h2>
+      <p id="cDesc"></p>
+      <div class="oye"><button id="oyeM" class="sec" type="button">Escuchar el motor</button><p id="oyeQ" class="nota"></p></div>
+      <dl id="cDatos"></dl>
+    </div>
+    <aside class="panel" aria-label="Personalizar coche">
+      <h3>Pintura</h3>
+      <div class="muestras" id="muestras"></div>
+      <div class="fila tres">
+        <label>Principal<input type="color" id="colA"></label>
+        <label>Secundario<input type="color" id="colB"></label>
+        <label>Llantas<input type="color" id="colC"></label>
+      </div>
+      <div class="fila dos">
+        <label>Acabado<select id="acab"><option value="metalizado">Metalizado</option><option value="brillo">Brillo</option><option value="perlado">Perlado</option><option value="mate">Mate</option><option value="cromado">Cromado</option></select></label>
+        <label>Diseño<select id="dise"></select></label>
+      </div>
+      <div class="fila dos">
+        <label>Dorsal<input type="number" id="dors" min="0" max="999" inputmode="numeric"></label>
+        <label>Nombre del coche<input type="text" id="nomC" maxlength="22"></label>
+      </div>
+      <h3>Preparación</h3>
+      <label class="desl">Potencia <output id="o-pot"></output><input type="range" id="a-pot" min="50" max="200" step="5"></label>
+      <label class="desl">Peso <output id="o-peso"></output><input type="range" id="a-peso" min="70" max="140" step="5"></label>
+      <label class="desl">Adherencia <output id="o-aga"></output><input type="range" id="a-aga" min="75" max="130" step="5"></label>
+      <label class="desl">Carga aerodinámica <output id="o-aero"></output><input type="range" id="a-aero" min="0" max="200" step="10"></label>
+      <button id="serie" class="sec">Volver a serie</button>
+    </aside>
+    <div class="tira" id="tira" role="listbox" aria-label="Coches"></div>
+  </section>
+
+  <section id="p-circuito" class="paneles" hidden>
+    <aside class="panel lista" aria-label="Elegir circuito">
+      <input type="search" id="busca" placeholder="Buscar circuito, ciudad o país" aria-label="Buscar circuito">
+      <div class="chips" id="regiones"></div>
+      <div class="fila dos"><button id="btnEditor" class="sec">Dibujar el mío</button><button id="btnAzar" class="sec">Uno al azar</button></div>
+      <div id="circuitos" role="listbox" aria-label="Circuitos"></div>
+    </aside>
+    <div class="ficha">
+      <p class="clase" id="kLoc"></p>
+      <h2 id="kNombre"></h2>
+      <dl id="kDatos"></dl>
+      <svg id="kPerfil" viewBox="0 0 600 90" preserveAspectRatio="none" role="img" aria-label="Perfil de elevación"></svg>
+      <p id="kNota"></p>
+      <button id="btnBorraC" class="sec" hidden>Eliminar este circuito</button>
+    </div>
+  </section>
+
+  <section id="p-carrera" class="paneles" hidden>
+    <aside class="panel ancho" aria-label="Configurar carrera">
+      <fieldset class="fisF"><legend>Conducción</legend><div class="fisS"></div><p id="notaFis" class="nota" hidden></p></fieldset>
+      <fieldset class="seg" id="modo"><legend>Modo</legend></fieldset>
+      <div class="soloCamp" id="campCaja">
+        <label>Copa<select id="copa"></select></label>
+        <ol id="campCal"></ol>
+        <div id="campTab" class="tcamp"></div>
+        <button id="campNuevo" class="sec">Empezar esta copa de cero</button>
+      </div>
+      <div class="fila tres soloCarrera">
+        <label id="lVueltas">Vueltas<input type="number" id="vueltas" min="1" max="60" inputmode="numeric"></label>
+        <label>Rivales<input type="number" id="rivales" min="1" max="21" inputmode="numeric"></label>
+        <label id="lSalida">Salgo<select id="salida"><option value="ultimo">El último</option><option value="medio">En mitad</option><option value="pole">En la pole</option></select></label>
+      </div>
+      <div class="fila dos soloCarrera">
+        <label>Parrilla<select id="parrilla"><option value="igual">Mismo coche que yo</option><option value="clase">Coches parecidos</option><option value="todos">Mezcla total</option></select></label>
+        <label>Dificultad<select id="nivel"><option value="0">Fácil</option><option value="1">Media</option><option value="2">Difícil</option><option value="3">Leyenda</option></select></label>
+      </div>
+      <div class="fila dos soloCarrera conPit">
+        <label>Neumáticos y combustible<select id="desgaste"><option value="no">Sin desgaste</option><option value="real">Desgaste real</option><option value="x4">Desgaste x4</option><option value="x10">Desgaste x10</option></select></label>
+        <label>Salgo con<select id="comp"><option value="auto">Lo que diga el equipo</option><option value="B">Blandos</option><option value="M">Medios</option><option value="D">Duros</option><option value="I">Intermedios</option><option value="L">Lluvia</option></select></label>
+      </div>
+      <fieldset class="ayudas soloCarrera conPit"><legend>Reglas de carrera</legend>
+        <label><input type="checkbox" id="x-clasif"> Clasificación previa</label>
+        <label><input type="checkbox" id="x-obligatoria"> Parada obligatoria</label>
+        <label><input type="checkbox" id="x-dano"> Daños</label>
+        <label><input type="checkbox" id="x-averias"> Averías y coche de seguridad virtual</label>
+        <label><input type="checkbox" id="x-grave"> Daños graves: suspensión, motor y abandono</label>
+        <label id="lRend"><input type="checkbox" id="x-rendReal"> Cada escudería corre con el nivel de su coche real</label>
+      </fieldset>
+      <p id="planPit" class="nota soloCarrera conPit"></p>
+      <fieldset class="seg" id="limites"><legend>Límites de pista</legend></fieldset>
+      <p id="notaLim" class="nota"></p>
+      <label>Rebobinar<select id="rebob"><option value="no">Desactivado</option><option value="3">Tres veces por carrera</option><option value="si">Sin límite</option></select></label>
+      <fieldset class="seg" id="ambiente"><legend>Ambiente</legend></fieldset>
+      <fieldset class="fisF"><legend>Ayudas a la conducción</legend><div class="ayudas ayuS"></div></fieldset>
+    </aside>
+    <div class="ficha">
+      <p class="clase" id="rCoche"></p>
+      <h2 id="rCirc"></h2>
+      <div class="teclas" id="teclas"></div>
+    </div>
+  </section>
+  <section id="p-ajustes" class="paneles" hidden>
+    <aside class="panel ancho" aria-label="Ajustes">
+      <h3>Tu piloto y la imagen</h3>
+      <button id="btnCtl2" class="sec">Controles y sensibilidad</button>
+      <div class="fila dos">
+        <label>Calidad gráfica<select id="calidad"><option value="auto">Automática</option><option value="minima">Mínima</option><option value="baja">Baja</option><option value="media">Media</option><option value="alta">Alta</option><option value="ultra">Ultra</option><option value="propia">Personalizada</option></select></label>
+        <label>Tu nombre<input type="text" id="piloto" maxlength="14"></label>
+      </div>
+      <button id="btnGraf" class="sec">Ajustes gráficos y prueba de rendimiento</button>
+      <p class="nota" id="grafica"></p>
+      <h3>Sonido</h3>
+      <label class="desl">Volumen general<input type="range" id="ajVol" min="0" max="100"></label>
+      <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label></div>
+      <h3>Tus datos</h3><p class="nota">Las copias de seguridad están en Palmarés.</p><button id="ajPal" class="sec">Ir a Palmarés</button>
+    </aside>
+  </section>
+  <section id="p-multi" class="paneles" hidden>
+    <aside class="panel palma" aria-label="Multijugador">
+      <div class="seg" id="mVista"><button data-v="local">En este dispositivo</button><button data-v="red">Por internet</button></div>
+      <div id="mLocal">
+        <div class="fila mCab"><fieldset class="seg" id="locN"><legend>Jugadores</legend><button data-v="2">Dos</button><button data-v="3">Tres</button><button data-v="4">Cuatro</button></fieldset><label id="locDiv">Pantalla<select id="locD"><option value="h">Arriba y abajo</option><option value="v">Lado a lado</option></select></label></div>
+        <fieldset class="fisF"><legend>Conducción</legend><div class="seg fisM"></div></fieldset>
+        <div id="locJ"></div>
+        <p class="nota">¿Tenéis mandos? Conectadlos y pulsad un botón: cada uno ocupa su sitio.</p>
+        <p id="locNota" class="nota"></p>
+      </div>
+      <div id="mRed" hidden>
+        <p id="redEst" class="nota" role="status"></p><button id="redCon" class="sec" hidden>Volver a conectar</button>
+        <div id="redInv" hidden><h2 id="invT"></h2><div class="fila redCod"><input type="text" id="invN" maxlength="14" placeholder="Tu nombre" aria-label="Tu nombre"><button id="invIr" class="cta">Entrar</button></div><p id="invE" class="nota" role="status"></p></div>
+        <div id="redFuera">
+          <div class="fila redYo"><label>Tu nombre<input type="text" id="redNom" maxlength="14" placeholder="Piloto"></label><label>Tu coche<select id="redCo"></select></label><label>Color<input type="color" id="redK"></label></div>
+          <div class="redDos">
+            <div><h3>Salas públicas</h3><div id="redLista"></div><p id="redNada" class="nota">Ahora no hay ninguna abierta. Crea la primera.</p></div>
+            <div><h3>Entrar con código</h3><div class="fila redCod"><input type="text" id="redCod" maxlength="7" autocomplete="off" placeholder="ABCDE" aria-label="Código de la sala"><button id="redEntra" class="sec">Entrar</button></div>
+              <h3>Crear una sala</h3><div class="fila dos"><label>Nombre de la sala<input type="text" id="redSN" maxlength="24" placeholder="Sala de…"></label><label>Tipo<select id="redPub"><option value="1">Pública</option><option value="0">Privada, con código</option></select></label></div><button id="redCrea" class="cta">Crear sala</button></div>
+          </div>
+        </div>
+        <div id="redSala" hidden>
+          <div class="salaCab"><div><h2 id="salaT"></h2><p id="salaP" class="nota"></p></div><div class="cod"><span>Código</span><b id="salaC"></b></div></div>
+          <div class="inv"><button id="salaInv" class="cta">Copiar invitación</button><a id="salaWa" class="bot" target="_blank" rel="noopener">Enviar por WhatsApp</a><p id="salaNI" class="nota"></p><textarea id="salaEn" readonly rows="2" hidden aria-label="Texto de la invitación"></textarea></div>
+          <div class="redDos">
+            <div><h3>Pilotos</h3><div id="salaJ"></div><div class="fila redMio"><label>Tu coche<select id="salaCo"></select></label><label>Color<input type="color" id="salaK"></label></div><h3>Mensajes</h3><div id="salaCh"></div><div class="chips" id="salaFr"></div></div>
+            <div><h3>Carrera</h3><p id="salaR" class="nota"></p>
+              <label>Conducción<select data-sala="fis"><option value="std">Estándar</option><option value="sim">Simulación: como en la vida real</option></select></label>
+              <label>Circuito<select id="salaCi" data-sala="circuito"></select></label>
+              <div class="fila dos"><label>Vueltas<input type="number" data-sala="vueltas" min="1" max="30" inputmode="numeric"></label><label>Rivales de la IA<input type="number" data-sala="rivales" min="0" max="14" inputmode="numeric"></label></div>
+              <div class="fila dos"><label>Nivel de la IA<select data-sala="nivel"><option value="0">Fácil</option><option value="1">Media</option><option value="2">Difícil</option><option value="3">Leyenda</option></select></label><label>Ambiente<select id="salaAm" data-sala="ambiente"></select></label></div>
+              <div class="fila dos"><label>Límites de pista<select id="salaLi" data-sala="limites"></select></label><label>Neumáticos y combustible<select data-sala="desgaste"><option value="no">Sin desgaste</option><option value="real">Desgaste real</option><option value="x4">Desgaste x4</option><option value="x10">Desgaste x10</option></select></label></div>
+              <div class="ayudas"><label><input type="checkbox" data-sala="igual"> Todos con el coche de quien lleva la sala</label><label><input type="checkbox" data-sala="contacto"> Contacto entre coches</label><label><input type="checkbox" data-sala="dano"> Daños</label></div></div>
+          </div>
+          <p id="salaN" class="nota"></p>
+          <div class="fila dos"><button id="salaIr" class="cta"></button><button id="salaSal" class="sec">Salir de la sala</button></div>
+        </div>
+        <p id="redAviso" class="aviso" role="status"></p>
+      </div>
+    </aside>
+  </section>
+  <section id="p-palmares" class="paneles" hidden>
+    <aside class="panel palma" aria-label="Palmarés">
+      <dl id="palEst"></dl>
+      <h3>Logros <span id="palN"></span></h3>
+      <div id="palLog"></div>
+      <h3>Medallas de contrarreloj</h3>
+      <div id="palMed"></div>
+      <h3>Tus datos</h3>
+      <p class="nota">Récords, nivel, logros, circuitos y pinturas se guardan en este navegador. Con una copia puedes llevarlos a otro. Al cargarla se juntan los dos progresos y se queda lo mejor de cada uno; los ajustes de gráficos y controles no viajan, porque dependen de cada aparato.</p>
+      <div class="datB"><button id="datF" class="sec">Descargar copia</button><button id="datC" class="sec">Copiar código</button><label class="bot">Cargar archivo<input type="file" id="datA" accept=".json,application/json"></label></div>
+      <div class="fila redCod"><input type="text" id="datT" placeholder="O pega aquí un código" aria-label="Código de la copia"><button id="datP" class="sec">Cargar</button></div>
+      <p id="datE" class="nota" role="status"></p>
+      <p class="nota">¿Algo falla? <button id="datInf" class="enl">Copiar informe técnico</button></p>
+      <h3>Créditos</h3>
+      <p id="creditos">Juego de aficionado, sin relación con la Fórmula 1, la FIA ni las escuderías o pilotos que aparecen: sus nombres se usan solo para identificarlos, y su nivel y sus sueldos son estimaciones del juego · Trece coches, pilotos y mecánicos: modelos propios hechos con Blender · Coche base de los demás: Car Concept © DGG/Khronos, CC BY 4.0 · Cielos, texturas y árboles: Poly Haven, CC0 · Trazados: f1-circuits (MIT) y © colaboradores de OpenStreetMap, ODbL · Relieve: Terrain Tiles · three.js · Conexión directa de la edición abierta: Trystero (MIT). Las marcas de las vallas y los patrocinadores son inventados.</p>
+      <details class="credS"><summary id="credN"></summary><p class="nota">Grabaciones de freesound.org con licencia Creative Commons, obtenidas del conjunto de datos abierto LAION. Están recortadas, limpiadas de ruido de fondo y convertidas en bucles por régimen de motor.</p><ul id="credSon"></ul></details>
+    </aside>
+  </section>
+  <button id="btnIr" class="cta">Elegir circuito</button>
+</main>
+
+<section id="hub" hidden></section>
+<section id="muro" hidden></section>
+<canvas id="hudV" hidden></canvas><div id="tacV" hidden></div><button id="bPauV" hidden>Pausa</button>
+<section id="hud" hidden>
+  <div id="hProg" hidden></div><div id="hNom" hidden></div><div id="hRed" hidden></div>
+  <div id="hPos"><b id="hP">1</b><span id="hPt"></span><b id="hV"></b><span id="hVt"></span><p id="hAvi" hidden>Límites<i></i><i></i><i></i></p></div>
+  <ol id="hTabla"></ol>
+  <div id="hTiempos"><span>Vuelta</span><b id="hAct">0:00,000</b><span>Última</span><b id="hUlt">–</b><span>Mejor</span><b id="hMej">–</b><em id="hDel"></em><p id="hSec"><i></i><i></i><i></i></p></div>
+  <canvas id="hMapa" width="360" height="360"></canvas>
+  <canvas id="hCuad" width="560" height="400"></canvas>
+  <canvas id="hNeu" width="340" height="190"></canvas>
+  <canvas id="hRad" width="200" height="200"></canvas><div id="hIzq"></div><div id="hDer"></div>
+  <div id="hTop"><div id="hRadio" role="status"><b>Ingeniero</b><span></span></div><div id="hDir" role="status"><i></i><b></b><span></span></div><div id="hCentro" hidden><b></b><span></span></div></div>
+  <div id="hReb" hidden><b>Rebobinando</b><span></span></div>
+  <div id="hLogro"><b>Logro conseguido</b><strong></strong><span></span></div>
+  <div id="hFps"></div>
+  <div id="hPit" hidden>
+    <p><b id="pitTit">Boxes</b><span id="pitDist"></span></p>
+    <div id="pitComp"></div>
+    <div class="fila dos"><button id="pitComb"></button><button id="pitRep"></button></div>
+  </div>
+  <div id="hMsg" role="status"></div>
+  <div id="hCurva"></div>
+  <div id="hTouch" hidden>
+  </div>
+  <div id="hBot"><button id="bCam">Cámara</button><button id="bRep">Reponer</button><button id="bBox">Boxes</button><button id="bReb">Rebobinar</button><button id="bPau">Pausa</button></div>
+</section>
+
+<section id="pausa" class="velo" hidden><div class="caja">
+  <h2 id="pausaT">En pausa</h2>
+  <button id="pSeguir" class="cta">Seguir</button>
+  <button id="pRei" class="sec">Reiniciar</button>
+  <button id="pIA" class="sec">Que conduzca la IA</button>
+  <div class="fila dos"><button id="pRepl" class="sec">Repetición</button><button id="pFoto" class="sec">Modo foto</button><button id="pTele" class="sec">Telemetría</button><button id="pCtl" class="sec">Controles</button></div>
+  <details class="ayP"><summary>Ayudas a la conducción</summary><div class="ayudas uno ayuS"></div></details>
+  <fieldset class="ayudas uno"><legend>Imagen y sonido</legend>
+    <label><input type="checkbox" id="z-blur"> Desenfoque de movimiento</label>
+    <label><input type="checkbox" id="z-retro"> Retrovisor</label>
+    <label><input type="checkbox" id="z-radio"> Radio del ingeniero</label>
+    <label><input type="checkbox" id="z-fps"> Ver fotogramas por segundo</label>
+    <label><input type="checkbox" id="z-cuenta"> Cuenta atrás al volver</label>
+  </fieldset>
+  <label class="desl">Volumen<input type="range" id="pVol" min="0" max="100"></label>
+  <button id="pSalir" class="sec">Volver al menú</button>
+</div></section>
+
+<section id="fin" class="velo" hidden><div class="caja grande">
+  <h2 id="fTit"></h2><p id="fSub"></p><p id="fReto" hidden></p><div id="fXp" hidden><b id="fXpT"></b><div class="barraN"><i id="fXpB"></i></div></div>
+  <div class="scroll"><table><thead><tr><th>Pos.</th><th class="name">Piloto</th><th>Coche</th><th>Tiempo</th><th>Mejor</th><th>Paradas</th><th>Sanciones</th><th id="fPts">Puntos</th></tr></thead><tbody id="fTab"></tbody></table></div>
+  <div class="scroll"><h3>Posición vuelta a vuelta</h3><svg id="fGraf"></svg></div>
+  <div id="fCampC"><h3>Campeonato</h3><div id="fCamp" class="tcamp"></div></div>
+  <div class="fila cuatro"><button id="fRei" class="cta">Repetir</button><button id="fRep" class="sec">Ver la repetición</button><button id="fTele" class="sec">Telemetría</button><button id="fSalir" class="sec">Volver al menú</button></div>
+</div></section>
+
+<section id="replay" hidden>
+  <button id="rPlay" class="sec">Pausa</button><input type="range" id="rBarra" min="0" max="100" step="any" aria-label="Posición en la repetición">
+  <button id="rVel" class="sec">x1</button><button id="rCam" class="sec">Cámara</button><button id="rAnt" class="sec" aria-label="Coche anterior">‹</button><b id="rNom"></b><button id="rSig" class="sec" aria-label="Coche siguiente">›</button><button id="rFoto" class="sec">Foto</button><button id="rSal" class="cta">Salir</button>
+</section>
+<section id="foto" hidden>
+  <p>Arrastra para girar, rueda o flechas para acercarte.</p>
+  <label class="desl">Zoom<input type="range" id="fFov" min="12" max="85"></label>
+  <label class="desl">Fondo desenfocado<input type="range" id="fDof" min="0" max="200"></label>
+  <label class="desl">Exposición<input type="range" id="fExp" min="40" max="220"></label>
+  <label>Filtro<select id="fFil"><option value="0">Natural</option><option value="1">Blanco y negro</option><option value="2">Cálido antiguo</option><option value="3">Vivo</option><option value="4">Azul noche</option></select></label>
+  <div class="fila dos"><button id="fOc" class="sec">Ocultar panel</button><button id="fCer" class="cta">Salir</button></div>
+</section>
+
+<section id="tele" class="velo" hidden><div class="caja teleC">
+  <h2 id="tTit">Telemetría</h2><p id="tSub"></p>
+  <div class="scroll"><canvas id="tGraf" width="1200" height="480"></canvas></div>
+  <p id="tNota" class="nota"></p>
+  <p class="nota ley"><i style="background:#d3121b"></i>Tú<i style="background:#8a9097"></i>Referencia<i style="background:#1b62d6"></i>Diferencia de tiempo</p>
+  <button id="tCerrar" class="cta">Cerrar</button>
+</div></section>
+
+<section id="controles" class="velo" hidden><div class="caja ctrlC">
+  <div class="cIzq">
+    <h2>Controles</h2>
+    <div class="seg" id="cDisp"><button data-v="tec">Teclado</button><button data-v="man">Mando o volante</button><button data-v="tac">Pantalla táctil</button></div>
+    <div class="seg" id="cPre"><button data-v="suave">Suave</button><button data-v="normal">Normal</button><button data-v="directa">Directa</button><button id="cSerie">Restablecer todo</button></div>
+    <div id="cDesl"></div>
+  </div>
+  <div class="cDch">
+    <h3>Pruébalo aquí</h3><p id="cMando" class="nota"></p>
+    <div id="cTac" hidden></div>
+    <canvas id="cGraf" width="560" height="340"></canvas>
+    <label class="desl">Velocidad simulada <output id="cVelO"></output><input type="range" id="cVel" min="0" max="320" step="10" value="120"></label>
+    <div class="barras"><span>Volante</span><div class="bV"><i id="cBarV"></i></div><b id="cVolT"></b><span>Gas</span><div><i id="cBarG"></i></div><b></b><span>Freno</span><div><i id="cBarF"></i></div><b></b></div>
+    <div id="cAsig"><h3>Asignación</h3><p id="cAviso" class="nota" role="status"></p><div id="cTecl"></div></div>
+  </div>
+  <button id="cCerrar" class="cta">Listo</button>
+</div></section>
+
+<section id="eligeTac" class="velo" role="dialog" aria-modal="true" aria-labelledby="elH" hidden><div class="caja grande">
+  <h2 id="elH">¿Cómo quieres conducir?</h2>
+  <div id="elT" class="tBases"></div>
+  <p class="nota">Podrás cambiarlo cuando quieras en Controles, donde también se mueve y se agranda cada botón.</p>
+</div></section>
+<section id="edTac" hidden>
+  <div id="edL"></div><i id="edGx" hidden></i><i id="edGy" hidden></i>
+  <div id="edBar">
+    <div class="edF"><button id="edDes">Deshacer</button><button id="edEsp">Invertir lados</button><button id="edMas">Mostrar u ocultar</button><button id="edRes">Restablecer</button><button id="edOk" class="ok">Listo</button></div>
+    <p id="edNota"></p>
+    <div id="edSel" class="edF" hidden><b id="edNom"></b><span>Tamaño<button id="edZn" aria-label="Más pequeño">−</button><button id="edZm" aria-label="Más grande">+</button></span><span id="edAn">Ancho<button id="edAnN" aria-label="Más estrecho">−</button><button id="edAnM" aria-label="Más ancho">+</button></span><span id="edAl">Alto<button id="edAlN" aria-label="Más bajo">−</button><button id="edAlM" aria-label="Más alto">+</button></span><button id="edOc">Ocultar</button></div>
+    <div id="edEl" hidden></div>
+  </div>
+</section>
+<section id="graficos" class="velo" hidden><div class="caja ctrlC">
+  <div class="cIzq">
+    <h2>Gráficos</h2>
+    <div class="seg" id="gNiv"></div>
+    <p id="gQue" class="nota"></p>
+    <div id="gAj"></div>
+  </div>
+  <div class="cDch">
+    <h3>Prueba de rendimiento</h3>
+    <p id="gVer" class="gVer" role="status"></p>
+    <div class="gBot"><button id="gTodas" class="sec">Probar todas las calidades</button><button id="gUsa" class="sec oscuro" hidden></button></div>
+    <div class="scroll"><table id="gTab"></table></div>
+    <p id="gDonde" class="nota"></p>
+    <p class="nota">Probarlas todas lleva uno o dos minutos. Se usa el coche, el circuito y los rivales que tengas elegidos, y no cuenta para tus récords.</p>
+    <label>Límite de imágenes por segundo<select id="gLim"><option value="0">Sin límite</option><option value="60">60</option><option value="30">30, más estable en equipos justos</option></select></label>
+  </div>
+  <button id="gCerrar" class="cta">Listo</button>
+</div></section>
+<div id="prueba" role="status" hidden><b id="pruT"></b><button id="pruX" class="sec">Cancelar</button></div>
+
+<section id="estreno" class="velo" role="dialog" aria-modal="true" aria-labelledby="esT" hidden><div class="caja estreno">
+  <figure><img id="esI" alt=""><figcaption><b id="esV"></b><h2 id="esT"></h2></figcaption></figure>
+  <div class="esTx"><p id="esL"></p><ul id="esP" class="novP"></ul>
+    <div class="esB"><button id="esIr" class="cta">A correr</button><button id="esAcc" class="sec" hidden></button><button id="esTo" class="sec">Todas las novedades</button></div></div>
+</div></section>
+<section id="novedades" class="velo" role="dialog" aria-modal="true" aria-labelledby="novT" hidden><div class="caja novC">
+  <h2 id="novT">Novedades</h2>
+  <div id="novL"></div>
+  <button id="novX" class="cta">Listo</button>
+</div></section>
+
+<section id="fallo" class="velo" role="alertdialog" aria-modal="true" aria-labelledby="faT" hidden><div class="caja"><h2 id="faT"></h2><p id="faS"></p><button id="faSig" class="cta"></button><button id="faMen" class="sec">Volver al menú</button><button id="faInf" class="enl">Copiar informe técnico</button></div></section>
+<div id="perdida" role="status" hidden><b>Recuperando la imagen</b><span>El dispositivo ha reiniciado la gráfica. Tu carrera está guardada.</span></div>
+
+<section id="editor" class="velo" hidden><div class="caja editor">
+  <div class="lz"><canvas id="eLz" aria-label="Lienzo para dibujar el circuito"></canvas><p id="eAyuda">Traza el circuito de una vez, con el ratón o el dedo. Se cierra solo al soltar.</p></div>
+  <div class="ctl">
+    <h2>Tu circuito</h2>
+    <label>Nombre<input type="text" id="eNom" maxlength="30"></label>
+    <label class="desl">Longitud <output id="eKmO"></output><input type="range" id="eKm" min="1.5" max="12" step=".1"></label>
+    <label class="desl">Relieve <output id="eReO"></output><input type="range" id="eRe" min="0" max="100" step="5"></label>
+    <label class="desl">Anchura <output id="eAnO"></output><input type="range" id="eAn" min="8" max="18" step=".5"></label>
+    <label>Entorno<select id="eBio"><option value="mediterraneo">Mediterráneo</option><option value="bosque">Bosque</option><option value="alpino">Alpino</option><option value="pradera">Pradera</option><option value="tropical">Tropical</option><option value="desierto">Desierto</option><option value="seco">Monte seco</option><option value="urbano">Urbano</option></select></label>
+    <div class="fila dos"><button id="eAzar" class="sec">Generar otro</button><button id="eLimpia" class="sec">Borrar</button></div>
+    <button id="eGuarda" class="cta">Guardar y usar</button><button id="eCierra" class="sec">Cancelar</button>
+  </div>
+</div></section>
+<!--MOTOR-->
+<!--DATOS-->
+<script>
+/*JUEGO*/
+</script>
+</body>
+</html>

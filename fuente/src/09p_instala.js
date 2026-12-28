@@ -1,0 +1,8 @@
+// ───────────────────────── Instalación en el dispositivo (solo en la edición para la web) ─────────────────────────
+// Instalado, se abre desde un icono, ocupa toda la pantalla (también en iPhone) y funciona sin conexión.
+const INST = { pide: null };
+const instalado = () => matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches && !document.fullscreenElement || navigator.standalone === true;
+if (ABIERTA && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); INST.pide = e; if (J.estado === 'menu' && ES.tab === 'hoy') pintaInstala(); });
+addEventListener('appinstalled', () => { INST.pide = null; pintaInstala(); });
+function pintaInstala() { const el = $('hoyIns'), ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1; el.hidden = !ABIERTA || instalado() || !!LS.lee('ins', 0) || !(INST.pide || ios); if (el.hidden) return; $('hiS').textContent = INST.pide ? 'Se abre desde un icono, a pantalla completa y también sin conexión.' : 'Pulsa Compartir en Safari y elige «Añadir a pantalla de inicio»: se abrirá a pantalla completa y sin conexión.'; $('hiIr').hidden = !INST.pide; $('hiIr').onclick = async () => { const p = INST.pide; if (!p) return; p.prompt(); await p.userChoice.catch(() => { }); INST.pide = null; pintaInstala(); }; $('hiNo').onclick = () => { LS.pon('ins', 1); el.hidden = true; }; }

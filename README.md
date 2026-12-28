@@ -24,6 +24,10 @@ Los navegadores se conectan directamente entre sí (WebRTC). Eso significa dos c
 - V1.1 (28/12/2026): carreras más fluidas, prueba de rendimiento, gráficos personalizados, calidad Mínima y apartado de novedades.
 - V1 (27/12/2026): el juego completo.
 
+## Código original
+
+La carpeta [fuente/](fuente/LEEME.md) contiene el código sin montar, los modelos de Blender, las herramientas de sonido y las pruebas, con las instrucciones para volver a construir el juego.
+
 ## Créditos y licencias
 
 - Trece coches, pilotos y mecánicos: modelos propios hechos con Blender.

@@ -1,0 +1,30 @@
+"""Personas articuladas: cada pieza tiene su origen en la articulación, igual que el esqueleto del juego"""
+import sys, json, pathlib, time; from nucleo import *; import nucleo
+V = lambda E: (lambda t: lambda x, y, z, tapa=.02: t(x, z, y, tapa))(Tubo(E, 'y w a b n x')) # tubo vertical: secciones en y, 'y' es el desplazamiento en z
+def caps(x, y, z, p, q, r): p, q = np.array(p, F), np.array(q, F); d = q - p; h = np.clip(((x - p[0]) * d[0] + (y - p[1]) * d[1] + (z - p[2]) * d[2]) / (d @ d), 0, 1); return np.sqrt((x - p[0] - h * d[0]) ** 2 + (y - p[1] - h * d[1]) ** 2 + (z - p[2] - h * d[2]) ** 2) - r
+arruga = lambda y, c, a, w, k=1.: a * np.exp(-((y - c) / w) ** 2) * np.sin((y - c) * 150 * k)
+def torso(x, y, z):
+    ax = np.abs(x); t = V([(-.1, .0, .15, .115, .125, 2.6), (0, 0, .168, .118, .13, 2.7), (.12, .0, .158, .112, .112, 2.6), (.26, .004, .176, .125, .115, 2.6), (.37, .002, .192, .128, .118, 2.7), (.45, -.004, .168, .11, .108, 2.5), (.5, -.008, .11, .085, .09, 2.3), (.545, -.008, .076, .074, .078, 2.1), (.6, -.004, .068, .068, .07, 2)])(x, y, z, .03)
+    h = esfera(ax, y, z, (.205, .425, -.004), (.082, .078, .082)); d = une(t, h, .07); d = d - arruga(y + z * .5, .06, .0035, .07) - arruga(y - ax * .4, .3, .0022, .08, .7); c = np.abs(y - .035) - .017; d = np.minimum(d, np.maximum(t - .006, c)); d = une(d, np.sqrt((np.sqrt(x * x + (z + .006) ** 2) - .075) ** 2 + (y - .545) ** 2) - .016, .01); return corta(d, np.maximum(np.abs(x) - .003, np.maximum(-z, np.abs(y - .3) - .22)) , .003)
+def brazo(x, y, z): d = V([(-.3, .0, .053, .052, .052, 2.2), (-.24, 0, .054, .054, .052, 2.2), (-.12, .002, .062, .064, .058, 2.2), (-.02, 0, .068, .07, .066, 2.2), (.03, 0, .055, .058, .056, 2.1)])(x, y, z, .03); return d - arruga(y, -.23, .003, .06)
+def antebrazo(x, y, z): d = V([(-.25, 0, .036, .038, .036, 2.3), (-.2, 0, .041, .043, .04, 2.2), (-.08, 0, .051, .053, .049, 2.2), (0, 0, .052, .053, .052, 2.1), (.035, 0, .04, .04, .04, 2.1)])(x, y, z, .025); return np.minimum(d - arruga(y, -.05, .0028, .05), V([(-.262, 0, .044, .045, .043, 2.4), (-.225, 0, .046, .047, .045, 2.4)])(x, y, z, .008))
+def mano(x, y, z): # origen a la altura de la palma
+    d = caja(x, y, z, (0, .0, .004), (.021, .046, .04), .019); d = une(d, caps(x, y, z, (0, .07, 0), (0, .03, 0), .028), .025)
+    for i, zz in enumerate((-.027, -.009, .009, .027)): d = une(d, np.minimum(caps(x, y, z, (.002, -.04, zz + .004), (-.012, -.072 + abs(i - 1.5) * .005, zz + .004), .0098), caps(x, y, z, (-.012, -.072 + abs(i - 1.5) * .005, zz + .004), (-.036, -.078 + abs(i - 1.5) * .006, zz + .004), .0092)), .006)
+    return une(d, caps(x, y, z, (-.006, .01, .038), (-.034, -.03, .05), .0115), .012)
+def muslo(x, y, z): d = V([(-.45, .004, .068, .07, .066, 2.2), (-.38, .003, .07, .073, .066, 2.2), (-.2, .004, .084, .088, .08, 2.2), (-.05, 0, .096, .1, .1, 2.3), (.03, 0, .085, .09, .095, 2.2)])(x, y, z, .04); return d - arruga(y, -.36, .0035, .07) - arruga(y - z * .6, -.06, .003, .06)
+def espinilla(x, y, z): d = V([(-.4, 0, .049, .05, .052, 2.2), (-.32, -.004, .053, .052, .058, 2.2), (-.16, -.012, .061, .056, .068, 2.2), (-.04, 0, .066, .068, .064, 2.2), (.04, 0, .056, .058, .056, 2.1)])(x, y, z, .03); return d - arruga(y, -.33, .003, .06) - arruga(y, -.04, .0026, .05)
+def bota(x, y, z): t = Tubo([(-.085, -.408, .034, .05, .048, 3, 0), (-.03, -.405, .042, .06, .051, 3, 0), (.05, -.418, .046, .044, .038, 3, 0), (.13, -.427, .05, .036, .029, 3, 0), (.18, -.433, .04, .026, .023, 2.8, 0)], 'y w a b n x')(x, y, z, .02); c = V([(-.42, -.01, .046, .05, .055, 2.4), (-.33, -.006, .05, .052, .055, 2.3)])(x, y, z, .01); s = np.maximum(t - .005, y + .443); return np.minimum(une(t, c, .03), s)
+def casco0(x, y, z): # centrado en la cabeza
+    d = esfera(x, y, z, (0, .012, -.008), (.128, .132, .148)); m = esfera(np.abs(x), y, z, (.0, -.062, .062), (.098, .062, .098)); d = une(d, m, .05); d = une(d, esfera(x, y, z, (0, .035, -.142), (.075, .03, .035)), .03); d = np.maximum(d, -(y + .128)); return d
+VIS = redondea([(-.6, .052), (.6, .052), (.62, -.012), (.4, -.045), (-.4, -.045), (-.62, -.012)], .02, 4)
+def ojo(x, y, z): return np.maximum(poligono(np.arctan2(x, z) * .5, y, [(p[0] * .7, p[1]) for p in VIS]), .02 - z) # abertura de la visera
+def casco(x, y, z): d = casco0(x, y, z); d = corta(d, np.maximum(ojo(x, y, z), -d - .012), .003); r = np.maximum(np.maximum(np.abs(np.abs(x) - .03) - .014, np.abs(y + .088) - .006), .08 - z); return corta(d, np.maximum(r, -d - .008), .002)
+def pieza(f, lim, h, n, mit=True): v, t = malla(f, lim, h, mit); v, t = simplifica(v, t, n); return espejo(v, t) if mit else (v, t)
+if __name__ == '__main__':
+    D = {}; t0 = time.time()
+    for lod, n in ((0, 'hi'), (1, 'lo')):
+        q = lambda a, b: b if lod else a; h = q(.006, .011); G = {'torso': pieza(torso, ((0, .3), (-.12, .63), (-.16, .16)), h, q(1500, 260)), 'brazo': pieza(brazo, ((-.09, .09), (-.33, .06), (-.09, .09)), h, q(700, 110), False), 'antebrazo': pieza(antebrazo, ((-.07, .07), (-.29, .06), (-.07, .07)), h, q(700, 110), False), 'mano': pieza(mano, ((-.06, .05), (-.11, .11), (-.06, .08)), h * .7, q(900, 110), False), 'muslo': pieza(muslo, ((-.12, .12), (-.49, .07), (-.12, .13)), h, q(800, 120), False), 'espinilla': pieza(espinilla, ((-.09, .09), (-.44, .08), (-.1, .1)), h, q(700, 110), False), 'bota': pieza(bota, ((0, .07), (-.47, -.31), (-.11, .21)), h * .7, q(420, 70)), 'casco': pieza(casco, ((0, .15), (-.14, .16), (-.19, .18)), h * .7, q(1700, 320))}
+        v, t = malla(lambda x, y, z: casco0(x, y, z) + .004, ((0, .15), (-.09, .1), (0, .18)), h * .8); c = v[t].mean(1); m = ojo(*c.T) < .006; G['visor'] = espejo(*simplifica(*compacta(v, t[m]), q(260, 60)))
+        P = {k: normales(np.asarray(v, F), np.asarray(t), 45) for k, (v, t) in G.items()}; D[n] = empaqueta({k: (*p, np.ones(len(p[0]), F)) for k, p in P.items()}); print(n, {k: len(p[2]) for k, p in P.items()}, len(D[n]['d']) // 1024, 'KB', round(time.time() - t0), 's')
+    D['info'] = {}; (pathlib.Path(__file__).parent.parent / 'recursos/mod_persona.json').write_text(json.dumps(D))

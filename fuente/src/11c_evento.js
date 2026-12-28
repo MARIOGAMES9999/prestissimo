@@ -1,0 +1,27 @@
+// ───────────────────────── Carreras con escuderías: rendimiento de cada coche, pilotos, fallos y fiabilidad ─────────────────────────
+const ZST = ['aer', 'vel', 'mot', 'cha', 'neu', 'fia', 'box'], NST = { aer: 'Aerodinámica', vel: 'Velocidad punta', mot: 'Motor', cha: 'Chasis', neu: 'Trato al neumático', fia: 'Fiabilidad', box: 'Paradas' };
+const ZPI = ['rit', 'con', 'llu', 'neu', 'ade', 'sal'], NPI = { rit: 'Ritmo', con: 'Constancia', llu: 'Lluvia', neu: 'Neumáticos', ade: 'Adelantamiento', sal: 'Salidas' };
+const deLista = (K, V) => Object.fromEntries(K.map((k, i) => [k, V[i]])), fuerza = s => .34 * s.aer + .14 * s.vel + .24 * s.mot + .28 * s.cha, nivelP = s => .5 * s.rit + .2 * s.con + .08 * s.llu + .08 * s.neu + .08 * s.ade + .06 * s.sal;
+const apellido = n => { const p = n.split(' '); return p.length > 1 ? p.slice(1).join(' ') : n; };
+// Ficha física de un coche según el nivel de su escudería y el reglaje elegido
+function fichaEq(cat, st, aj = {}) {
+  const C = CATS[cat], f = fichaAjustada(C.coche), d = k => ((st?.[k] ?? 80) - 80) / 100, al = aj.ala || 0, sv = f.vmax; f.kw *= C.kw * (1 + .055 * d('mot') + (aj.pot || 0)); if (f.ersKw) f.ersKw *= 1 + .05 * d('mot'); f.cla *= C.cla * (1 + .16 * d('aer') + .055 * al + (aj.car || 0)); f.cda *= (C.kw < 1 ? .92 : 1) * (1 - .07 * d('vel') + .05 * al); const m = 1 + .035 * d('cha') + (aj.agarre || 0); f.muD *= m; f.muT *= m; f.vmax = Math.cbrt(2 * f.kw * 900 / (RHO * f.cda)) * 3.6; if (f.vtop) f.vtop = Math.max(f.vtop * f.vmax / sv, f.vmax * 1.03); return f;
+}
+const margenDe = (base, st) => Math.min(.998, base * (1 + (st.rit - 86) * .0013)); // cuánta adherencia se atreve a usar cada piloto
+// Preparación de cada coche de la parrilla de un evento
+function vistePiloto(c, g) { c.g = g; const p = g.st, s = g.car || {}; c.fDes = (1 - ((s.neu ?? 80) - 80) * .005) * (1 - ((p?.neu ?? 80) - 80) * .004) * (g.fDes || 1); c.fBox = (88 - (s.box ?? 80)) * .03 + (g.fBox || 0); c.rDes = 1; c.rCom = 1; c.fSal = ((p?.sal ?? 80) - 80) / 60; const r = (100 - (s.fia ?? 80)) / 100 * .34 * Math.min(1, J.vTot / 14 + .25) * (J.ev.fia ?? 1); c.rompe = !g.yo && Math.random() < r ? .08 + Math.random() * .86 : 0; c.pErr = (100 - (p?.con ?? 80)) / 100 * .5; c.tErr = 0; const t = g.tal || {}; c.fReb = 1 + .12 * (t.reb || 0); c.rCom = 1 - .05 * (t.com || 0); c.fDan = 1 - .2 * (t.dur || 0); c.tLlu = t.llu || 0; if (!g.yo && c.ia) c.ia.buena = clamp(c.ia.buena + c.fSal * .5, 0, 1); }
+function pasoEvento(dt) { // una vez por fotograma simulado
+  if (J.yo?.tLlu && J.yo.agarre >= .99) J.yo.agarre = 1 + .018 * J.yo.tLlu * (J.amb.mojado || 0); if (J.prog && J.yo) J.prog.ds = Math.max(J.prog.ds || 0, 0) + (Math.max(...J.yo.desl) > 1.5 ? dt / 9 : 0); if (J.fase !== 'carrera') return; const lid = J.pos[0]; for (const c of J.coches) {
+    if (!c.g || c.fuera || c.fin) continue; const pr = (c.vuelta + c.idx / J.T.N) / Math.max(1, J.vTot); if (c.rompe && pr > c.rompe && !c.averia && c.ia && !c.enPit) { c.rompe = 0; rompe(c); J.ev.alRomper?.(c); }
+    if (!c.ia || c.yo && !J.iaYo) continue; if (c.tErr > 0) { c.tErr -= dt; if (c.tErr <= 0) c.ia.consist = c.ia.consist0; } else if (!c.enPit && !c.averia && J.tCar > 8 && Math.random() < dt / 90 * c.pErr * (c.rErr || 1) * (1 + 1.6 * Math.max(...c.uso)) * (1 + (J.amb.mojado || 0) * (1.4 - (c.g.st?.llu ?? 80) / 100))) { c.ia.consist0 ??= c.ia.consist; const gr = Math.random(); c.tErr = .8 + gr * 2; c.ia.consist = c.ia.consist0 * (.93 - gr * .12); c.uso = c.uso.map(u => Math.min(1, u + .008 + gr * .015)); J.ev.alFallar?.(c, gr); }
+  }
+}
+// Parrilla de la carrera normal con monoplazas: escuderías y pilotos de verdad
+const conEscu = id => id === 'f1h' ? [EQ_F1, PI_F1, 'f1'] : id === 'f2' ? [EQ_F2, PI_F2, 'f2'] : null;
+const cfPiloto = (cat, q, i) => { const cf = cat === 'f1' ? cfRepl(q[4], i) : cfFicha((cat === 'f2' ? EQ_F2 : EQ_FP).find(e => e[0] === q[4]), i); return { ...cf, numero: q[2], casco: q[8] ? { a: q[8][0], b: q[8][1], c: q[8][2], d: q[8][3] } : { a: cf.color2, b: cf.color, c: cf.color3, d: Object.keys(CASCOS)[q[2] % 8] } }; };
+function rivalesReales(id, n, R) { const [EQ, PI, cat] = conEscu(id), mio = CFG.escu?.[id], L = PI.filter(q => q[0] !== mio); for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L.slice(0, n).map(q => ({ eq: q[4], eqN: EQ.find(e => e[0] === q[4])[1], n: apellido(q[1]), cf: cfPiloto(cat, q, PI.filter(p => p[4] === q[4]).indexOf(q)), st: cat === 'f1' ? deLista(ZPI, q[5]) : { rit: q[5], con: q[5] }, car: cat === 'f1' ? deLista(ZST, EQ.find(e => e[0] === q[4])[7]) : deLista(ZST, Array(7).fill(EQ.find(e => e[0] === q[4])[6])) })); }
+// Pintura del jugador: su diseño o la de la escudería elegida
+function cfEscuderia(id) { const E = conEscu(id), q = E && E[1].find(p => p[0] === CFG.escu?.[id]); return q ? cfPiloto(E[2], q, E[1].filter(p => p[4] === q[4]).indexOf(q)) : null; }
+// Fichas de tiempos sin entrar en pista: el mismo cálculo que usa la IA
+const _pis = new Map(); async function pistaDe(id) { let T = _pis.get(id); if (!T) { T = construirPista(await decodificarCircuito(circuitoDe(id), true)); if (_pis.size > 3) _pis.delete(_pis.keys().next().value); _pis.set(id, T); } return T; }
+const ordenMuro = c => { const o = c.mPit, V = J.vTot - c.vuelta; c.mPit = null; c.plan = []; const i = ordenIA(c); return { comp: o.comp || i.comp, comb: J.mult ? clamp(V / (AUTON / Math.max(1, J.mult) / 1.16 / (J.T.L / 1000)) * 1.06 + .04, c.comb, 1) : 1, rep: o.rep !== 0 }; };

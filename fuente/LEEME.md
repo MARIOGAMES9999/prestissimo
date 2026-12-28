@@ -1,0 +1,30 @@
+# Código original de Prestissimo
+
+Lo que hay en la raíz del repositorio es el juego ya montado. Aquí está todo lo necesario para modificarlo y volver a montarlo.
+
+## Montar el juego
+
+Hacen falta Python 3 y Node (solo para comprobar la sintaxis).
+
+```bash
+python3 construir.py
+```
+
+Genera tres ediciones: `index.html` (un solo archivo, para pruebas), `web/` (archivos sueltos y legibles) y `abierta/`, que es la que se copia a la raíz para GitHub Pages: `index.html`, `sw.js`, `manifest.webmanifest`, iconos, `datos/`, `videos/` y `son/`.
+
+## Carpetas
+
+- `src/`: el juego. JavaScript sin dependencias, que se une por orden alfabético, más los estilos y la plantilla. Al publicar una versión se añade su entrada en `09l_novedades.js`; el número de versión sale de ahí.
+- `recursos/`: texturas, cielos, circuitos, tipografías, modelos ya exportados (`mod_*.json`), bancos de sonido (`son_*`) y vídeos del menú.
+- `modelado/`: los coches y las personas, descritos con código y convertidos en malla con Blender como módulo de Python (`pip install bpy numpy scipy scikit-image`). `exporta.py f1|f2|v10|fe` para monoplazas, `turismo.py <coche>` para los demás y `persona.py` para pilotos y mecánicos.
+- `sonido/`: de la grabación al motor (`pip install numpy scipy soundfile pillow` y ffmpeg). `descarga.py` baja las 48 grabaciones originales (unos 97 MB), `construye.py` fabrica los motores, `efectos.py` los efectos y `simula.py` compara el resultado con la grabación real. `fuentes.py` dice qué tramo de cada grabación se usa y `equipos.json`, qué pasada le toca a cada escudería.
+- `pruebas/`: recorridos automáticos con Playwright. Por ejemplo, `node pruebas/garaje.mjs` después de montar.
+
+## Qué suele tocarse
+
+- Escuderías, pilotos y calendario: `src/11b_datos.js`. Colores y formas de cada réplica: `src/11a_replicas.js`.
+- Fichas de los coches: `src/03_coches.js`. Física: `src/02_fisica.js` y `src/09q_simulacion.js`.
+- Carácter de cada motor (volumen, petardeo, turbo): tablas `VOZ` y `CARF1` de `src/08_audio.js`.
+- Economía y dificultad del Mánager: `src/12d_manager.js`. Carrera de piloto: `src/12c_piloto.js`.
+
+Las licencias de los materiales de terceros están en el README de la raíz y en `licencias/`.
