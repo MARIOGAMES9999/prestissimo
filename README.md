@@ -2,7 +2,7 @@
 
 Juego de carreras 3D para el navegador, en español: 18 coches, 45 circuitos reales, boxes, límites de pista, pantalla partida para hasta cuatro personas y carreras en línea.
 
-No hay que instalar nada: se abre la página y se juega. Hace falta un navegador reciente con WebGL 2 (Chrome, Edge, Firefox o Safari).
+No hay que instalar nada: se abre la página y se juega. Si quieres, puedes instalarlo desde el navegador para abrirlo con un icono, a pantalla completa y sin conexión. Hace falta un navegador reciente con WebGL 2 (Chrome, Edge, Firefox o Safari).
 
 ## Jugar en línea
 
@@ -17,6 +17,7 @@ Los navegadores se conectan directamente entre sí (WebRTC). Eso significa dos c
 
 ## Versiones
 
+- V1.2 (28/12/2026): controles táctiles a medida, DRS y ERS en el móvil, portada diaria con retos y niveles, carrera que se guarda sola, copia del progreso e instalación como aplicación.
 - V1.1 (28/12/2026): carreras más fluidas, prueba de rendimiento, gráficos personalizados, calidad Mínima y apartado de novedades.
 - V1 (27/12/2026): el juego completo.
 
