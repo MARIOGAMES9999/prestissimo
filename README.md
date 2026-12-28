@@ -15,6 +15,11 @@ Los navegadores se conectan directamente entre sí (WebRTC). Eso significa dos c
 - Quienes comparten el juego en línea pueden llegar a ver la dirección IP de los demás.
 - Algunas redes de empresa o de móvil bloquean este tipo de conexión, y desde ellas no se puede entrar.
 
+## Versiones
+
+- V1.1 (28/12/2026): carreras más fluidas, prueba de rendimiento, gráficos personalizados, calidad Mínima y apartado de novedades.
+- V1 (27/12/2026): el juego completo.
+
 ## Créditos y licencias
 
 - Coche base: Car Concept, © DGG/Khronos, CC BY 4.0 (modificado).
