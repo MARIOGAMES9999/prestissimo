@@ -7,13 +7,15 @@ const CALIDAD = {
   media: { px: 1, msaa: 2, casc: 2, sombra: 1536, farS: 150, arboles: .65, hierba: .4, blur: 6, bloom: 1, env: 0, tex: 1024, publico: 1, aniso: 4, lod: 45, humo: 2, det: 1 },
   alta: { px: 1.5, msaa: 4, casc: 3, sombra: 2048, farS: 240, arboles: 1, hierba: 1, blur: 8, bloom: 1, env: 1, tex: 1024, publico: 1, aniso: 8, lod: 70, humo: 4, det: 2 },
   ultra: { px: 2, min: 1.35, msaa: 4, casc: 3, sombra: 3072, farS: 340, arboles: 1.4, hierba: 1.6, blur: 12, bloom: 1, env: 2, tex: 1024, publico: 1, aniso: 16, lod: 110, humo: 8, det: 2 },
+  // solo con el juego descargado: cielos y suelos en alta definición
+  maxima: { px: 2, min: 1.5, msaa: 4, casc: 3, sombra: 4096, farS: 420, arboles: 1.8, hierba: 2, blur: 12, bloom: 1, env: 2, tex: 2048, hd: 1, publico: 1, aniso: 16, lod: 180, humo: 8, det: 2 },
 };
-const NIVELES = { minima: 'Mínima', baja: 'Baja', media: 'Media', alta: 'Alta', ultra: 'Ultra', propia: 'Personalizada' };
-const SOMBRAS = [[1, 0, 1], [1, 1024, 90], [2, 1536, 150], [3, 2048, 240], [3, 3072, 340]]; // partes, tamaño y alcance de cada nivel
+const NIVELES = { minima: 'Mínima', baja: 'Baja', media: 'Media', alta: 'Alta', ultra: 'Ultra', maxima: 'Máxima', propia: 'Personalizada' };
+const SOMBRAS = [[1, 0, 1], [1, 1024, 90], [2, 1536, 150], [3, 2048, 240], [3, 3072, 340], [3, 4096, 420]]; // partes, tamaño y alcance de cada nivel
 const escalaDe = q => q.rel ? q.rel * (window.devicePixelRatio || 1) : Math.max(q.min || 0, Math.min(window.devicePixelRatio || 1, q.px));
 // Los ajustes personalizados parten siempre de los valores de una calidad
-function ajustesDe(n) { const q = CALIDAD[n] || CALIDAD.baja; return { res: Math.round(escalaDe(q) / (window.devicePixelRatio || 1) * 20) * 5, msaa: q.msaa, som: { minima: 1, baja: 1, media: 2, alta: 3, ultra: 4 }[n] || 1, arb: Math.round(q.arboles * 100), hierba: q.hierba, publico: q.publico, env: q.env, humo: q.humo, tex: q.tex, aniso: q.aniso, lod: q.lod, det: q.det, blur: q.blur, bloom: q.bloom, din: 0 }; }
-function calidadDe(n) { if (n !== 'propia') return { ...(CALIDAD[n] || CALIDAD.baja) }; const g = { ...ajustesDe('baja'), ...(CFG.graf || {}) }, [casc, sombra, farS] = SOMBRAS[g.som] || SOMBRAS[1]; return { px: 1, rel: g.res / 100, msaa: g.msaa, casc, sombra, farS, arboles: g.arb / 100, hierba: g.hierba, blur: g.blur, bloom: g.bloom, env: g.env, tex: g.tex, publico: g.publico, aniso: g.aniso, lod: g.lod, humo: g.humo, det: g.det }; }
+function ajustesDe(n) { const q = CALIDAD[n] || CALIDAD.baja; return { res: Math.round(escalaDe(q) / (window.devicePixelRatio || 1) * 20) * 5, msaa: q.msaa, som: { minima: 1, baja: 1, media: 2, alta: 3, ultra: 4, maxima: 5 }[n] || 1, arb: Math.round(q.arboles * 100), hierba: q.hierba, publico: q.publico, env: q.env, humo: q.humo, tex: q.tex, aniso: q.aniso, lod: q.lod, det: q.det, blur: q.blur, bloom: q.bloom, din: 0 }; }
+function calidadDe(n) { if (n !== 'propia') { const q = { ...(CALIDAD[n] || CALIDAD.baja) }; if (q.hd && !hdListo()) { q.hd = 0; q.tex = 1024; } return q; } const g = { ...ajustesDe('baja'), ...(CFG.graf || {}) }, [casc, sombra, farS] = SOMBRAS[g.som] || SOMBRAS[1]; return { px: 1, rel: g.res / 100, msaa: g.msaa, casc, sombra, farS, arboles: g.arb / 100, hierba: g.hierba, blur: g.blur, bloom: g.bloom, env: g.env, tex: g.tex > 1024 && !hdListo() ? 1024 : g.tex, hd: g.tex > 1024 && hdListo() ? 1 : 0, publico: g.publico, aniso: g.aniso, lod: g.lod, humo: g.humo, det: g.det }; }
 // Ambientes: cielo fotográfico HDR + sol coherente con él
 const AMBIENTES = {
   dia: { nombre: 'Día', cielo: 'dia', esc: 1, sol: [4.6, 4.5, 4.05], el: 44, exp: .82, niebla: .000105, agarre: 1, temp: 28, colorNiebla: [.36, .42, .55], sat: 1.06 },
@@ -24,8 +26,8 @@ const AMBIENTES = {
   noche: { nombre: 'Noche', cielo: 'noche', esc: .045, sol: [.2, .24, .34], el: 38, exp: 1.25, niebla: .00012, agarre: .98, gBase: .985, temp: 17, colorNiebla: [.012, .016, .026], sat: 1.05, noche: 1 },
 };
 const M3 = {}; // estado global del motor
-const _obj = {}; async function descarga(u) { const r = await fetch(u); if (!r.ok) throw new Error('no se ha podido descargar ' + u); return r; }
-async function imagen(nombre) { const im = new Image(); let u = DATOS[nombre]; if (u.startsWith('img/')) u = _obj[nombre] ??= URL.createObjectURL(await (await descarga(u)).blob()); im.src = u; await im.decode(); return im; }
+const _obj = {}; async function descarga(u) { const r = await fetch(conHuella(u)); if (!r.ok) throw new Error('no se ha podido descargar ' + u); return r; }
+async function imagen(nombre) { const hd = M3.cal?.hd && DATOS.hd?.[nombre]; if (hd) try { const im = new Image(); im.src = _obj['hd' + nombre] ??= URL.createObjectURL(await (await descarga(hd)).blob()); await im.decode(); return im; } catch { delete _obj['hd' + nombre]; } const im = new Image(); let u = DATOS[nombre]; if (u.startsWith('img/')) u = _obj[nombre] ??= URL.createObjectURL(await (await descarga(u)).blob()); im.src = u; await im.decode(); return im; }
 // Edición en archivos sueltos: los datos se descargan al arrancar. En la de un solo archivo ya vienen incrustados
 async function cargaDatos() { if (DATOS.circuitos) return; const j = async u => (await descarga(u)).json(); [DATOS.circuitos, DATOS.sky, DATOS.trees] = await Promise.all([j('datos/circuitos.json'), j('datos/cielos.json'), j('datos/arboles.json')]); }
 async function cargaCoche() { if (DATOS.car) return; const j = async u => (await descarga(u)).json(), I = await j('datos/coche.json'), o = {}; for (const lod of ['hi', 'lo']) o[lod] = { meta: (await Promise.all(I[lod].map(j))).flat() }; DATOS.car = o; }

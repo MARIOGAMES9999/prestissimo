@@ -2,17 +2,17 @@
 // Cada ajuste: clave, nombre, valores (o deslizador) y qué se nota al cambiarlo. El peso va de 1 a 3 y dice cuánto suele costar.
 const AJUSTES = [
   ['res', 'Resolución', { min: 35, max: 150, paso: 5, un: ' %' }, 3, 'Lo que más se nota en gráficas integradas. Por encima de 100 % solo suaviza los bordes.'],
-  ['arb', 'Árboles', { min: 10, max: 140, paso: 10, un: ' %' }, 2],
-  ['som', 'Sombras', [[0, 'Sin sombras'], [1, 'Bajas'], [2, 'Medias'], [3, 'Altas'], [4, 'Ultra']], 3],
+  ['arb', 'Árboles', { min: 10, max: 180, paso: 10, un: ' %' }, 2],
+  ['som', 'Sombras', [[0, 'Sin sombras'], [1, 'Bajas'], [2, 'Medias'], [3, 'Altas'], [4, 'Ultra'], [5, 'Máximas']], 3],
   ['msaa', 'Suavizado de bordes', [[0, 'No'], [2, 'x2'], [4, 'x4']], 3],
   ['humo', 'Humo y polvo', [[.25, 'Mínimo'], [.5, 'Poco'], [1, 'Normal'], [2, 'Bastante'], [4, 'Mucho'], [8, 'Sin recortar']], 2, 'Pesa sobre todo al frenar y al derrapar.'],
   ['env', 'Reflejos del coche', [[0, 'Fijos'], [1, 'En vivo'], [2, 'En vivo y nítidos']], 3],
   ['blur', 'Desenfoque de movimiento', [[0, 'No'], [6, 'Suave'], [8, 'Normal'], [12, 'Fino']], 2],
-  ['hierba', 'Hierba', [[0, 'No'], [.4, 'Poca'], [1, 'Normal'], [1.6, 'Mucha']], 2],
+  ['hierba', 'Hierba', [[0, 'No'], [.4, 'Poca'], [1, 'Normal'], [1.6, 'Mucha'], [2, 'Muchísima']], 2],
   ['publico', 'Público', [[0, 'Escaso'], [.35, 'Poco'], [.5, 'Medio'], [1, 'Lleno']], 1],
-  ['lod', 'Detalle de los rivales', [[30, 'Básico'], [45, 'Medio'], [70, 'Alto'], [110, 'Máximo']], 2],
+  ['lod', 'Detalle de los rivales', [[30, 'Básico'], [45, 'Medio'], [70, 'Alto'], [110, 'Muy alto'], [180, 'Máximo']], 2],
   ['det', 'Detalle del circuito', [[0, 'Básico'], [1, 'Medio'], [2, 'Completo']], 1],
-  ['tex', 'Texturas del terreno', [[512, 'Normales'], [1024, 'Finas']], 1],
+  ['tex', 'Texturas del terreno', [[512, 'Normales'], [1024, 'Finas'], [2048, 'Alta definición']], 1, 'La alta definición incluye los cielos y necesita el juego descargado.'],
   ['aniso', 'Nitidez del suelo a lo lejos', [[1, 'Mínima'], [2, 'Baja'], [4, 'Media'], [8, 'Alta'], [16, 'Máxima']], 1],
   ['bloom', 'Resplandor de las luces', [[0, 'No'], [1, 'Sí']], 1],
   ['din', 'Bajar la resolución si va justo', [[0, 'No'], [1, 'Sí']], 0, 'El juego la reduce solo mientras haga falta.'],
@@ -20,16 +20,16 @@ const AJUSTES = [
 const NIV = ['minima', 'baja', 'media', 'alta', 'ultra'], PRU = { r: null };
 function abreGraficos() { $('graficos').hidden = false; pintaGraficos(); $('gCerrar').focus(); }
 function cierraGraficos() { $('graficos').hidden = true; $('calidad').value = CFG.calidad; }
-function ponCalidad(n) { if (n === 'propia' && !CFG.graf) CFG.graf = ajustesDe(calidadAuto()); CFG.calidad = n; guarda(); $('calidad').value = n; recalidad(); pintaGraficos(); }
+function ponCalidad(n) { if (n === 'maxima' && !hdListo()) { cierraGraficos(); return abreInstala(); } if (n === 'propia' && !CFG.graf) CFG.graf = ajustesDe(calidadAuto()); CFG.calidad = n; guarda(); $('calidad').value = n; recalidad(); pintaGraficos(); }
 const ajustesAhora = () => { const n = calidadAuto(); return n === 'propia' ? { ...ajustesDe('baja'), ...(CFG.graf || {}) } : ajustesDe(n); };
 function cambiaAjuste(k, v) { const g = ajustesAhora(); g[k] = v; CFG.graf = g; const foco = document.activeElement?.id; ponCalidad('propia'); if (foco) $(foco)?.focus(); }
 function pintaGraficos() {
-  const n = calidadAuto(), g = ajustesAhora(); $('gNiv').innerHTML = [['auto', 'Automática'], ...Object.entries(NIVELES)].map(([k, t]) => `<button data-v="${k}" aria-pressed="${CFG.calidad === k}">${t}</button>`).join('');
+  const n = calidadAuto(), g = ajustesAhora(); $('gNiv').innerHTML = [['auto', 'Automática'], ...Object.entries(NIVELES).filter(([k]) => k !== 'maxima' || ABIERTA)].map(([k, t]) => `<button data-v="${k}" aria-pressed="${CFG.calidad === k}">${t}</button>`).join('');
   $('gQue').textContent = CFG.calidad === 'propia' ? 'Tus ajustes. Puedes partir de otra calidad: elígela arriba y cambia lo que quieras.' : CFG.calidad === 'auto' ? `Ahora equivale a ${NIVELES[n]}. Si cambias algo, pasa a Personalizada.` : `Así es la calidad ${NIVELES[n]}. Si cambias algo, pasa a Personalizada.`;
   const px = v => `${Math.round(innerWidth * (devicePixelRatio || 1) * v / 100)} × ${Math.round(innerHeight * (devicePixelRatio || 1) * v / 100)}`, el = $('gAj'); el.textContent = '';
   for (const [k, t, op, , ay] of AJUSTES) {
     const l = document.createElement('label'); l.className = 'gFila'; const s = document.createElement('span'); s.textContent = t; l.append(s);
-    if (Array.isArray(op)) { const e = document.createElement('select'); e.id = 'g-' + k; const c = op.reduce((a, b) => Math.abs(b[0] - g[k]) < Math.abs(a[0] - g[k]) ? b : a); e.innerHTML = op.map(([v, x]) => `<option value="${v}">${x}</option>`).join(''); e.value = c[0]; e.onchange = () => cambiaAjuste(k, +e.value); l.append(e); }
+    if (Array.isArray(op)) { const e = document.createElement('select'); e.id = 'g-' + k; const c = op.reduce((a, b) => Math.abs(b[0] - g[k]) < Math.abs(a[0] - g[k]) ? b : a); e.innerHTML = op.map(([v, x]) => `<option value="${v}">${x}</option>`).join(''); e.value = c[0]; if (k === 'tex' && !hdListo()) e.lastElementChild.disabled = true; e.onchange = () => cambiaAjuste(k, +e.value); l.append(e); }
     else { const e = document.createElement('input'), o = document.createElement('output'), tx = v => v + op.un + (k === 'res' ? ` · ${px(v)}` : ''); e.type = 'range'; e.id = 'g-' + k; e.min = op.min; e.max = op.max; e.step = op.paso; e.value = clamp(g[k], op.min, op.max); o.textContent = tx(e.value); e.oninput = () => { o.textContent = tx(e.value); }; e.onchange = () => cambiaAjuste(k, +e.value); l.classList.add('desl'); l.append(o, e); }
     if (ay) { const q = document.createElement('small'); q.textContent = ay; l.append(q); } el.append(l);
   }

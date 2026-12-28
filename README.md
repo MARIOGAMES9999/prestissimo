@@ -2,7 +2,7 @@
 
 Juego de carreras 3D para el navegador, en español: carrera de piloto, modo Mánager, 18 coches y una MotoGP, 58 circuitos reales con su entorno, escuela de pilotaje, boxes, límites de pista, pantalla partida para hasta cuatro personas y carreras en línea.
 
-No hay que instalar nada: se abre la página y se juega. Si quieres, puedes instalarlo desde el navegador para abrirlo con un icono, a pantalla completa y sin conexión. Hace falta un navegador reciente con WebGL 2 (Chrome, Edge, Firefox o Safari).
+No hay que instalar nada: se abre la página y se juega. Si quieres, el botón «Instalar el juego» del menú lo descarga entero (unos 65 MB) y lo deja con su icono, en su propia ventana, sin conexión y con la calidad Máxima. En Windows, Linux y Android va con Chrome o Edge; en Mac, también con Safari; en iPhone y iPad, desde Safari. Hace falta un navegador reciente con WebGL 2 (Chrome, Edge, Firefox o Safari).
 
 ## Jugar en línea
 
@@ -25,6 +25,7 @@ Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switc
 
 ## Versiones
 
+- V3.3 (28/12/2026): instalación desde el menú, con el juego entero descargado, sin conexión y con actualizaciones que solo bajan lo que cambia; calidad Máxima, con cielos y suelos en alta definición, para quien lo tenga descargado.
 - V3.2 (28/12/2026): en la sala se ve si alguien anda por el menú, el garaje o Mánager; avisos de mensajes en cualquier pantalla; mientras se está en una sala no se puede empezar otra carrera sin abandonarla; arreglado el cambio de modo al crear una segunda sala.
 - V3.1 (28/12/2026): arreglada la conexión en línea. Si dos redes no permiten la conexión directa, los datos pasan por una conexión de reserva; si la directa se corta en plena carrera, la reserva toma el relevo; y los avisos dicen qué ocurre de verdad, con un botón para actualizar el juego.
 - V3 (28/12/2026): MotoGP, con los 22 pilotos de 2026, caídas y temporada completa con carrera corta y larga; 13 circuitos nuevos, 58 en total, con calles, edificios, bosques y agua sacados de mapas reales; mucho menos trabajo de dibujo por fotograma; flechas de proximidad a izquierda, derecha y atrás; dirección girando el mando; escuela de pilotaje con doce lecciones; dificultad que se adapta; retos con tu fantasma en Contrarreloj.

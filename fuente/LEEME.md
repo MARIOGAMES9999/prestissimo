@@ -10,14 +10,14 @@ Hacen falta Python 3 y Node (solo para comprobar la sintaxis).
 python3 construir.py
 ```
 
-Genera tres ediciones: `index.html` (un solo archivo, para pruebas), `web/` (archivos sueltos y legibles) y `abierta/`, que es la que se copia a la raíz para GitHub Pages: `index.html`, `sw.js`, `manifest.webmanifest`, iconos, `datos/`, `videos/` y `son/`.
+Genera tres ediciones: `index.html` (un solo archivo, para pruebas), `web/` (archivos sueltos y legibles) y `abierta/`, que es la que se copia a la raíz para GitHub Pages: `index.html`, `sw.js`, `manifest.webmanifest`, iconos, `datos/`, `videos/`, `son/`, `hd/` y `capturas/`. El juego pide cada archivo con su huella, que se calcula al montar: si cambias uno, vuelve a montar.
 
 ## Carpetas
 
 - `src/`: el juego. JavaScript sin dependencias, que se une por orden alfabético, más los estilos y la plantilla. Al publicar una versión se añade su entrada en `09l_novedades.js`; el número de versión sale de ahí.
 - `recursos/`: texturas, cielos, circuitos, tipografías, modelos ya exportados (`mod_*.json`), bancos de sonido (`son_*`) y vídeos del menú.
 - `recursos/trystero/`: la conexión en línea de la edición abierta. Se edita `fuente.mjs` y se vuelve a montar con `npm install trystero @noble/secp256k1 esbuild` y `npx esbuild fuente.mjs --bundle --format=iife --outfile=conexion.js`.
-- `modelado/`: los coches y las personas, descritos con código y convertidos en malla con Blender como módulo de Python (`pip install bpy numpy scipy scikit-image`). `exporta.py f1|f2|v10|fe` para monoplazas, `turismo.py <coche>` para los demás, `moto.py` para la MotoGP y `persona.py` para pilotos y mecánicos.
+- `modelado/`: los coches y las personas, descritos con código y convertidos en malla con Blender como módulo de Python (`pip install bpy numpy scipy scikit-image`). `exporta.py f1|f2|v10|fe` para monoplazas, `turismo.py <coche>` para los demás, `moto.py` para la MotoGP y `persona.py` para pilotos y mecánicos. `alta_definicion.py` prepara los cielos y suelos de la calidad Máxima (`recursos/hd/`) a partir de los originales de Poly Haven.
 - `sonido/`: de la grabación al motor (`pip install numpy scipy soundfile pillow` y ffmpeg). `descarga.py` baja las 49 grabaciones originales (unos 97 MB), `construye.py` fabrica los motores, `efectos.py` los efectos y `simula.py` compara el resultado con la grabación real. `fuentes.py` dice qué tramo de cada grabación se usa y `equipos.json`, qué pasada le toca a cada escudería.
 - `entorno/`: de los mapas al decorado de cada circuito (`pip install numpy scipy pillow shapely mapbox-vector-tile`). `genera.py` baja edificios, bosques, agua, calles y color del terreno y deja un `.json` y un `.webp` por circuito en `recursos/entorno/`. Necesita `circ.pkl`, el archivo intermedio con los trazados que fabrican `circ.py` y `nuevos.py` a partir de los datos originales de OpenStreetMap; no está en el repositorio porque el resultado final ya viene en `recursos/`.
 - `pruebas/`: recorridos automáticos con Playwright. Por ejemplo, `node pruebas/garaje.mjs` después de montar.

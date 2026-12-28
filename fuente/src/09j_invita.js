@@ -1,6 +1,6 @@
 // ───────────────────────── Invitaciones: un enlace que lleva directamente a la sala ─────────────────────────
 const ABIERTA = !!globalThis.CONEXION; // edición para cualquier alojamiento web, con conexión directa entre navegadores
-const enlaceSala = cod => (ABIERTA ? location.href.split('#')[0] : 'https://claude.ai/artifact/NqBiukVjy2sZeGE58DibCh') + '#sala-' + cod.toLowerCase();
+const enlaceSala = cod => (ABIERTA ? location.href.split(/[?#]/)[0] : 'https://claude.ai/artifact/NqBiukVjy2sZeGE58DibCh') + '#sala-' + cod.toLowerCase();
 const textoInvita = () => { const S = RED.sala; return `Te reto a una carrera en Prestissimo. Entra en «${limpiaT(S.h ? S.nom : S.nomR, 24) || 'mi sala'}» (código ${S.cod}): ${enlaceSala(S.cod)}`; };
 function codigoEnlace() { const m = /^#sala-([a-z2-9]{5})$/i.exec(location.hash); return m ? m[1].toUpperCase() : ''; }
 async function atiendeEnlace() { // se ha abierto el juego con una invitación

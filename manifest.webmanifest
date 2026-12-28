@@ -1,9 +1,9 @@
 {
  "name": "Prestissimo",
  "short_name": "Prestissimo",
- "description": "Juego de carreras 3D: coches, circuitos reales, retos diarios y multijugador.",
+ "description": "Juego de carreras 3D: coches, motos, circuitos reales, retos diarios y multijugador.",
  "lang": "es",
- "start_url": "./",
+ "start_url": "./?app=1",
  "scope": "./",
  "id": "./",
  "display": "fullscreen",
@@ -34,6 +34,63 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Carrera rápida",
+   "url": "./?app=1#ir-carrera",
+   "icons": [
+    {
+     "src": "icono-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Multijugador",
+   "url": "./?app=1#ir-multi",
+   "icons": [
+    {
+     "src": "icono-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Contrarreloj",
+   "url": "./?app=1#ir-crono",
+   "icons": [
+    {
+     "src": "icono-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "capturas/nov_3.webp",
+   "sizes": "1280x640",
+   "type": "image/webp",
+   "label": "MotoGP",
+   "form_factor": "wide"
+  },
+  {
+   "src": "capturas/nov_3_1.webp",
+   "sizes": "1280x640",
+   "type": "image/webp",
+   "label": "Fórmula 1",
+   "form_factor": "wide"
+  },
+  {
+   "src": "capturas/nov_2_0.webp",
+   "sizes": "1280x640",
+   "type": "image/webp",
+   "label": "Carrera de piloto"
   }
  ]
 }

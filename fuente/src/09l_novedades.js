@@ -3,6 +3,12 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '3.3', fecha: '2026-12-28', img: 'nov_3_3', titulo: 'Instala el juego', lema: 'Entero en tu equipo, con su icono y en alta definición.', accion: ['Ver cómo se instala', () => { cierraNov(); abreInstala(); }], puntos: [
+    ['Desde el propio menú', 'Entra en «Instalar el juego» y tendrás Prestissimo aparte, en su ventana y con su icono.'],
+    ['Todo descargado', 'Baja una sola vez y ya no espera a internet: puedes jugar sin conexión. Las actualizaciones solo traen lo que cambia.'],
+    ['Calidad Máxima', 'Cielos y suelos en alta definición, sombras más finas y más árboles, hierba y detalle a lo lejos. Solo con el juego descargado.'],
+    ['Tú eliges la calidad', 'Al abrirlo instalado, escoges cómo se ve. Y una prueba te dice hasta dónde llega tu equipo.'],
+  ] },
   { v: '3.2', fecha: '2026-12-28', img: 'nov_3_2', titulo: 'La sala, contigo', lema: 'Pasea por el menú sin perderte nada de lo que pasa en tu sala.', accion: ['Jugar en línea', () => { cierraNov(); entraModo('multi'); vistaMulti('red'); }], puntos: [
     ['Sabes dónde anda cada uno', 'Si alguien se va al menú, al garaje o a Mánager, lo ves en su nombre, donde pone «Preparado» o «Aún no».'],
     ['Mensajes estés donde estés', 'Te llega un aviso con lo que te han escrito. Púlsalo y vuelves a la sala.'],
