@@ -14,7 +14,7 @@ VID = REC / 'videos'
 BAN = sorted(p.stem[4:] for p in REC.glob('son_*.mp3')) # bancos de sonido
 ENT = sorted((REC / 'entorno').glob('*.json')) # entorno real de cada circuito
 def entorno(d): (d / 'datos' / 'entorno').mkdir(parents=True, exist_ok=True); [shutil.copy(q, d / 'datos' / 'entorno' / q.name) for p in ENT for q in (p, p.with_suffix('.webp'))]
-def sonidos(d): (d / 'son').mkdir(exist_ok=True); [shutil.copy(REC / f'son_{k}.{x}', d / 'son' / f'{k}.{x}') for k in BAN for x in ('mp3', 'json')]
+def sonidos(d): (d / 'son').mkdir(exist_ok=True); [shutil.copy(REC / f'son_{k}.{x}', d / 'son' / f'{k}.{x}') for k in BAN for x in ('mp3', 'json')]; shutil.rmtree(d / 'mus', True); shutil.copytree(REC / 'mus', d / 'mus', ignore=shutil.ignore_patterns('*.md'))
 limpia = lambda s: re.sub(r"\bdata:(?=[A-Za-z_$][\w$.]*[,}\s])", 'data: ', s)
 tres = limpia((REC / 'three.js').read_text().replace('</script', '<\\/script')); js = limpia(leeJS()); css = (SRC / 'estilo.css').read_text() + (SRC / 'estilo2.css').read_text(); plant = (SRC / 'plantilla.html').read_text()
 
@@ -80,7 +80,7 @@ def instalable(a):
     for n in ('icono-192', 'icono-512', 'icono-180', 'icono-mascara'): shutil.copy(REC / f'{n}.png', ABI / f'{n}.png')
     shutil.rmtree(ABI / 'hd', True); shutil.copytree(REC / 'hd', ABI / 'hd'); shutil.rmtree(ABI / 'capturas', True); (ABI / 'capturas').mkdir()
     for n in ('nov_3', 'nov_2_0', 'nov_3_1'): shutil.copy(REC / f'{n}.webp', ABI / 'capturas' / f'{n}.webp')
-    F = {str(p.relative_to(ABI)): [huella(p.read_bytes()), p.stat().st_size] for d in ('datos', 'son', 'videos', 'hd') for p in sorted((ABI / d).rglob('*')) if p.is_file()}
+    F = {str(p.relative_to(ABI)): [huella(p.read_bytes()), p.stat().st_size] for d in ('datos', 'son', 'mus', 'videos', 'hd') for p in sorted((ABI / d).rglob('*')) if p.is_file()}
     H = {p.stem: f'hd/{p.name}' for p in sorted((ABI / 'hd').iterdir())}; hh = huella(json.dumps([F[x] for x in H.values()]).encode()); hg = huella((a + json.dumps(F)).encode())
     a = a.replace('<!--PAQUETE-->', '<script>Object.assign(DATOS,' + json.dumps({'huellas': F, 'hd': H, 'huellaHd': hh, 'huella': hg}, separators=(',', ':')) + ')</script>')
     ico = [{'src': 'icono-192.png', 'sizes': '192x192', 'type': 'image/png'}]

@@ -10,7 +10,7 @@ Hacen falta Python 3 y Node (solo para comprobar la sintaxis).
 python3 construir.py
 ```
 
-Genera tres ediciones: `index.html` (un solo archivo, para pruebas), `web/` (archivos sueltos y legibles) y `abierta/`, que es la que se copia a la raíz para GitHub Pages: `index.html`, `sw.js`, `manifest.webmanifest`, iconos, `datos/`, `videos/`, `son/`, `hd/` y `capturas/`. El juego pide cada archivo con su huella, que se calcula al montar: si cambias uno, vuelve a montar.
+Genera tres ediciones: `index.html` (un solo archivo, para pruebas), `web/` (archivos sueltos y legibles) y `abierta/`, que es la que se copia a la raíz para GitHub Pages: `index.html`, `sw.js`, `manifest.webmanifest`, iconos, `datos/`, `videos/`, `son/`, `mus/`, `hd/` y `capturas/`. El juego pide cada archivo con su huella, que se calcula al montar: si cambias uno, vuelve a montar.
 
 ## Carpetas
 

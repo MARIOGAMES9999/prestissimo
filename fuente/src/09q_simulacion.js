@@ -12,7 +12,7 @@ const AYUDAS = [['dir', 'Dirección asistida'], ['fre', 'Freno asistido al girar
 const PREAY = { todas: ['Todas', () => ({ dir: 1, fre: 1, gas: 1, abs: 1, tc: 1, esp: 1, ers: 1, drs: 1, auto: 1, box: 1 })], real: ['Como el coche real', id => ({ dir: 0, fre: 0, gas: 0, abs: REAL[id]?.abs ? 1 : 0, tc: REAL[id]?.tc ? 1 : 0, esp: REAL[id]?.esp ? 1 : 0, ers: 1, drs: 0, auto: 0, box: 0 })], nada: ['Ninguna', () => ({ dir: 0, fre: 0, gas: 0, abs: 0, tc: 0, esp: 0, ers: 0, drs: 0, auto: 0, box: 0 })] };
 CFG.ay = { ...AY0, ...(CFG.ay || {}) };
 const aysDe = id => CFG.ays.real ? { ...CFG.ays, ...PREAY.real[1](id) } : CFG.ays;
-const ayu = () => J.sim ? J.humanos ? { ...aysDe(J.yo?.e.id || CFG.coche), auto: 1, box: 1 } : aysDe(J.yo?.e.id || CFG.coche) : CFG.ay;
+const ayu = () => J.sim ? J.humanos ? { ...aysDe(J.yo?.e.id || CFG.coche), auto: 1, box: 1 } : aysDe(J.yo?.e.id || CFG.coche) : J.caos ? { ...CFG.ay, ers: 1, drs: 1 } : CFG.ay;
 // Lleva las ayudas elegidas al coche; también en plena carrera, desde la pausa
 function ayudaCoche(c) { const a = J.sim ? aysDe(c.e.id) : CFG.ay, o = c.guardaM || c, S = o.sim; o.abs = a.abs; o.tc = a.tc; o.esp = a.esp * .8; if (S) { S.dir = a.dir; S.rep = a.abs ? 0 : .035; } }
 function aplicaAyudas() { if (!J.coches || !J.T) return; for (const c of J.coches) if (c.yo && !c.remoto && !c.modoDer) ayudaCoche(c); J.linV = !!ayu().linea; if (J.W?.linea) J.W.linea.visible = J.linV; }

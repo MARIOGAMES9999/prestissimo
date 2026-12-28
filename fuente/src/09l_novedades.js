@@ -3,6 +3,18 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '3.6', fecha: '2026-12-28', img: 'nov_3_6', titulo: 'Se desata el caos', lema: 'Poderes en la pista, momentos de infarto y tu propio resumen de televisión.', accion: ['Jugar en modo Caos', () => { cierraNov(); entraModo('caos'); }], puntos: [
+    ['Modo Caos', 'Recoge cápsulas y usa nueve poderes: turbo, escudo, aceite, onda, cohete, apagón, fantasma, imán y barro. Tú solo, a pantalla partida o por internet.'],
+    ['Momentos', 'Quince situaciones límite ya montadas: la última vuelta en Monza, sin alerón en Silverstone, el diluvio en Interlagos… Tres estrellas en cada una.'],
+    ['El resumen de tu carrera', 'Al terminar, el juego monta solo los mejores momentos, con cámaras de televisión, cámara lenta y rótulos.'],
+    ['Guárdalo en vídeo', 'Con un botón, el resumen se convierte en un vídeo para guardar o compartir con quien quieras.'],
+  ] },
+  { v: '3.5', fecha: '2026-12-28', img: 'nov_3_5', titulo: 'Prestissimo ya tiene música', lema: 'Ocho temas para los menús, y tú decides si te acompañan en la pista.', accion: ['Elegir la música', () => { cierraNov(); abreMusica(); }], puntos: [
+    ['Música hasta el semáforo', 'Suena en el menú, el garaje, el Mánager y la parrilla. Ocho temas de sintetizador, baile, funk y guitarra, en orden aleatorio.'],
+    ['En carrera, a tu gusto', 'Cuando empieza la carrera, la música se quita y mandan los motores. Si la prefieres de fondo, puedes dejarla más baja.'],
+    ['Tú pinchas', 'Cambia de tema, ajusta su volumen aparte y desmarca los que no te gusten. Está en Música, en el menú y también en la pausa.'],
+    ['Con licencia libre', 'Son temas de Kevin MacLeod con licencia Creative Commons. Sus créditos están en la ventana de música y en Palmarés.'],
+  ] },
   { v: '3.4', fecha: '2026-12-28', img: 'nov_3_4', titulo: 'De igual a igual', lema: 'Mismo coche, misma aceleración. Y ahora también se adelanta en la recta.', accion: ['Correr una carrera', () => { cierraNov(); entraModo('carrera'); }], puntos: [
     ['La misma aceleración', 'Los rivales usaban la batería y el DRS solos, y en Simulación no cargaban con el combustible. Ahora todos corren con las mismas reglas.'],
     ['Batería y DRS automáticos', 'Se usan solos en las rectas, igual que hacen ellos. Si prefieres pulsar tú los botones, quítalos en Ayudas a la conducción.'],

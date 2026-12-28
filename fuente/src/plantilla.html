@@ -25,7 +25,7 @@
 
 <section id="inicio" hidden>
   <div id="inV" aria-hidden="true"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video><canvas id="inC"></canvas></div>
-  <nav id="inM" aria-label="Modos de juego"><b class="marca">Prestissimo</b><div id="inL"></div><div id="inF"><div id="inN"></div><button id="inIn" type="button">Instalar el juego</button><div class="inU"><button id="inAj" type="button">Ajustes</button><button id="inSo" type="button" aria-pressed="true">Sonido</button><button id="inPa" type="button" aria-label="Pantalla completa">Pantalla</button><button id="inNo" type="button">Novedades</button></div></div></nav>
+  <nav id="inM" aria-label="Modos de juego"><b class="marca">Prestissimo</b><div id="inL"></div><div id="inF"><div id="inN"></div><button id="inIn" type="button">Instalar el juego</button><div class="inU"><button id="inAj" type="button">Ajustes</button><button id="inSo" type="button" aria-pressed="true">Sonido</button><button id="inMu" type="button" aria-pressed="true" aria-haspopup="dialog">Música</button><button id="inPa" type="button" aria-label="Pantalla completa">Pantalla</button><button id="inNo" type="button">Novedades</button></div></div></nav>
   <div id="inT"></div><p id="inQ" role="status"></p>
 </section>
 <main id="menu" hidden>
@@ -40,7 +40,7 @@
       <button id="tab-multi" role="tab" aria-selected="false" aria-label="Multijugador" hidden>Multi<span>jugador</span></button>
       <button id="tab-palmares" role="tab" aria-selected="false" hidden>Palmarés</button>
     </nav>
-    <div class="util"><button id="btnNov" aria-label="Novedades del juego"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4.2L4.2 17h15.6L18 13.2V9a6 6 0 0 0-6-6zM9.6 19a2.5 2.5 0 0 0 4.8 0z" fill="currentColor"/></svg><span id="novV"></span><i id="novP" hidden></i></button><button id="btnCtl">Controles</button><button id="btnSon" aria-pressed="true">Sonido</button><button id="btnPant" aria-label="Pantalla completa">Pantalla<span> completa</span></button></div>
+    <div class="util"><button id="btnNov" aria-label="Novedades del juego"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4.2L4.2 17h15.6L18 13.2V9a6 6 0 0 0-6-6zM9.6 19a2.5 2.5 0 0 0 4.8 0z" fill="currentColor"/></svg><span id="novV"></span><i id="novP" hidden></i></button><button id="btnCtl">Controles</button><button id="btnSon" aria-pressed="true">Sonido</button><button id="btnMus" aria-pressed="true" aria-haspopup="dialog">Música</button><button id="btnPant" aria-label="Pantalla completa">Pantalla<span> completa</span></button></div>
   </header>
 
   <div class="hueco" id="hueco"></div>
@@ -238,6 +238,7 @@
       <p class="nota">¿Algo falla? <button id="datInf" class="enl">Copiar informe técnico</button></p>
       <h3>Créditos</h3>
       <p id="creditos">Juego de aficionado, sin relación con la Fórmula 1, la FIA, MotoGP, Dorna ni los equipos o pilotos que aparecen: sus nombres se usan solo para identificarlos, y su nivel y sus sueldos son estimaciones del juego · Trece coches, la moto, pilotos y mecánicos: modelos propios hechos con Blender · Coche base de los demás: Car Concept © DGG/Khronos, CC BY 4.0 · Cielos, texturas y árboles: Poly Haven, CC0 · Trazados: f1-circuits (MIT) y © colaboradores de OpenStreetMap, ODbL · Edificios, bosques, agua y calles: OpenStreetMap a través de OpenFreeMap · Color del terreno: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a>, de EOX IT Services GmbH (contiene datos modificados de Copernicus Sentinel de 2016 y 2017), CC BY 4.0 · Relieve: Terrain Tiles · three.js · Conexión directa de la edición abierta: Trystero (MIT). Las marcas de las vallas y los patrocinadores son inventados.</p>
+      <p id="credMus"></p>
       <details class="credS"><summary id="credN"></summary><p class="nota">Grabaciones de freesound.org con licencia Creative Commons, obtenidas del conjunto de datos abierto LAION. Están recortadas, limpiadas de ruido de fondo y convertidas en bucles por régimen de motor.</p><ul id="credSon"></ul></details>
     </aside>
   </section>
@@ -256,7 +257,7 @@
   <canvas id="hMapa" width="360" height="360"></canvas>
   <canvas id="hCuad" width="560" height="400"></canvas>
   <canvas id="hNeu" width="340" height="190"></canvas>
-  <canvas id="hRad" width="200" height="200"></canvas><div id="hCoach" hidden aria-live="off"><b></b><i></i></div><div id="hInc" hidden aria-hidden="true"><svg viewBox="-60 -62 120 74"><path d="M-52 0A52 52 0 0 1 52 0" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="5"/><g id="hIncM"><rect x="-4" y="-34" width="8" height="34" rx="4" fill="#f4f4f1"/><rect x="-11" y="-40" width="22" height="16" rx="7" fill="#d3121b"/><circle cx="0" cy="-47" r="7" fill="#f4f4f1"/></g></svg><b>0°</b></div><div id="hIzq" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div><div id="hDer" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div><div id="hAtr" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div>
+  <div id="hBarro" hidden aria-hidden="true"></div><canvas id="hRad" width="200" height="200"></canvas><div id="hCoach" hidden aria-live="off"><b></b><i></i></div><div id="hObj" hidden><span id="hObjE" aria-hidden="true"></span><b id="hObjT"></b></div><div id="hCaos" hidden><div id="hCa0"></div><div id="hCa1"></div><b id="hCaT"></b><kbd id="hCaK" hidden></kbd></div><div id="hInc" hidden aria-hidden="true"><svg viewBox="-60 -62 120 74"><path d="M-52 0A52 52 0 0 1 52 0" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="5"/><g id="hIncM"><rect x="-4" y="-34" width="8" height="34" rx="4" fill="#f4f4f1"/><rect x="-11" y="-40" width="22" height="16" rx="7" fill="#d3121b"/><circle cx="0" cy="-47" r="7" fill="#f4f4f1"/></g></svg><b>0°</b></div><div id="hIzq" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div><div id="hDer" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div><div id="hAtr" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div>
   <div id="hTop"><div id="hRadio" role="status"><b>Ingeniero</b><span></span></div><div id="hDir" role="status"><i></i><b></b><span></span></div><div id="hCentro" hidden><b></b><span></span></div></div>
   <div id="hReb" hidden><b>Rebobinando</b><span></span></div>
   <div id="hLogro"><b>Logro conseguido</b><strong></strong><span></span></div>
@@ -276,6 +277,18 @@
 <div id="enSala"><div id="avSala" role="status" aria-live="polite" hidden><button type="button" id="avSalaB"><b id="avSq"></b><span id="avSt"></span><em>Abrir la sala</em></button><button type="button" id="avSalaX" aria-label="Cerrar el aviso">×</button></div><button type="button" id="enSalaB" hidden><i></i><span id="enSalaT"></span><b id="enSalaN" hidden></b></button></div>
 <button type="button" id="verNueva" hidden></button>
 <section id="instala" class="velo" role="dialog" aria-modal="true" aria-label="Instalar el juego" hidden><div class="caja grande"><div id="insC"></div><button id="insX" class="sec">Cerrar</button></div></section>
+<button id="musAv" type="button" hidden aria-label="Suena ahora. Abrir la música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.200A3.500 3.500 0 1 0 11 17.500V7h7V3z" fill="currentColor"/></svg><span></span></button>
+<section id="musica" class="velo" role="dialog" aria-modal="true" aria-label="Música" hidden><div class="caja" id="mzCaja">
+  <h2>Música</h2>
+  <div class="mzS"><div><b id="mzT"></b><span id="mzA" role="status"></span></div><button id="mzAn" class="sec" type="button" aria-label="Tema anterior">‹</button><button id="mzSi" class="sec" type="button" aria-label="Tema siguiente">›</button></div>
+  <label class="desl">Volumen de la música<input type="range" id="mzV" min="5" max="100"></label>
+  <h3>Al empezar la carrera</h3><div class="seg" id="mzC" role="group" aria-label="Música al empezar la carrera"></div><p class="nota" id="mzN" role="status"></p>
+  <h3>Temas</h3><p class="nota">Pulsa uno para oírlo y desmarca los que no quieras.</p><div id="mzL"></div>
+  <p class="nota" id="mzCr"></p>
+  <div class="fila dos"><button id="mzOn" type="button"></button><button id="mzX" class="cta" type="button">Listo</button></div>
+</div></section>
+<section id="momentos" class="velo" role="dialog" aria-modal="true" aria-label="Momentos" hidden><div class="caja grande"><div id="momL"></div><button id="moX" class="sec">Cerrar</button></div></section>
+<section id="momFin" class="velo" role="dialog" aria-modal="true" aria-label="Resultado del momento" hidden><div class="caja" id="momC"></div></section>
 <section id="escuela" class="velo" role="dialog" aria-modal="true" aria-label="Escuela de pilotaje" hidden><div class="caja grande"><div id="escC"></div><button id="escX" class="sec">Cerrar</button></div></section>
 <section id="lecFin" class="velo" role="dialog" aria-modal="true" aria-label="Resultado de la lección" hidden><div class="caja" id="lecC"></div></section>
 <section id="retado" class="velo" role="dialog" aria-modal="true" aria-label="Te han retado" hidden><div class="caja" id="retadoC"></div></section>
@@ -298,6 +311,7 @@
     <label><input type="checkbox" id="z-cuenta"> Cuenta atrás al volver</label>
   </fieldset>
   <label class="desl">Volumen<input type="range" id="pVol" min="0" max="100"></label>
+  <button id="pMus" class="sec" type="button">Música</button>
   <button id="pSalir" class="sec">Volver al menú</button>
 </div></section>
 
@@ -306,6 +320,7 @@
   <div class="scroll"><table><thead><tr><th>Pos.</th><th class="name">Piloto</th><th>Coche</th><th id="fT4">Tiempo</th><th>Mejor</th><th>Paradas</th><th>Sanciones</th><th id="fPts">Puntos</th></tr></thead><tbody id="fTab"></tbody></table></div>
   <div class="scroll"><h3>Posición vuelta a vuelta</h3><svg id="fGraf"></svg></div>
   <div id="fCampC"><h3>Campeonato</h3><div id="fCamp" class="tcamp"></div></div>
+  <div id="fResF" class="fila dos" hidden><button id="fRes" class="cta">Ver el resumen de la carrera</button><button id="fVid" class="sec">Guardarlo en vídeo</button></div>
   <div class="fila cuatro"><button id="fRei" class="cta">Repetir</button><button id="fRep" class="sec">Ver la repetición</button><button id="fTele" class="sec">Telemetría</button><button id="fSalir" class="sec">Volver al menú</button></div>
 </div></section>
 
@@ -313,6 +328,7 @@
   <button id="rPlay" class="sec">Pausa</button><input type="range" id="rBarra" min="0" max="100" step="any" aria-label="Posición en la repetición">
   <button id="rVel" class="sec">x1</button><button id="rCam" class="sec">Cámara</button><button id="rAnt" class="sec" aria-label="Coche anterior">‹</button><b id="rNom"></b><button id="rSig" class="sec" aria-label="Coche siguiente">›</button><button id="rFoto" class="sec">Foto</button><button id="rSal" class="cta">Salir</button>
 </section>
+<section id="resumen" hidden><div id="rsCor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="rsPod" hidden></div><div id="rsRot" role="status"><b id="rsTx"></b><span id="rsVu"></span></div><span id="rsLen" hidden>Cámara lenta</span><span id="rsGr" hidden>Grabando el vídeo: déjalo a la vista hasta el final</span><div id="rsBot"><span id="rsN"></span><button id="rsSig" class="sec">Siguiente</button><button id="rsSal" class="sec">Salir</button></div></section>
 <section id="foto" hidden>
   <p>Arrastra para girar, rueda o flechas para acercarte.</p>
   <label class="desl">Zoom<input type="range" id="fFov" min="12" max="85"></label>

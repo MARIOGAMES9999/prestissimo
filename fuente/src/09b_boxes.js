@@ -24,6 +24,7 @@ function logicaBoxes(c, dt, corre) {
   if (ia.falla) { ia.falla = false; ia.pit = 1; }
   // ¿toca parar? se decide al pasar por el último tercio de la vuelta
   if (c.g?.mia && J.ev?.tipo === 'man') { if (c.mPit && ia.pit === 0 && !c.fin && !c.averia && J.fase === 'carrera') { const d = distEntrada(c); if (d > 240 && d < J.T.L * .75) ia.pit = 1; } return; }
+  if (J.momento && !(c.yo && J.pidePit)) return;
   if (ia.pit === 0 && !c.fin && J.fase === 'carrera' && !c.averia && (!c.yo || J.iaYo)) { ia.tE = (ia.tE || Math.random()) - dt; if (ia.tE < 0) { ia.tE = 1; const V = J.vTot, resta = V ? V - c.vuelta - (c.idx / J.T.N) : 99, d = distEntrada(c); if (d > 320 && d < J.T.L * .6 && (!V || resta > 1.02)) { const m = J.amb.mojado || 0, u = Math.max(...c.uso), seco = 'BMD'.includes(c.comp), pr = J.cl ? J.cl.r : m; const mal = seco && m > .3 + ia.audaz * .15 && pr > .1 || !seco && m < .1 + ia.audaz * .06 && pr < .05; if (c.plan.length && (c.vuelta + 1 >= c.plan[0] || J.vsc && !J.vsc.fin && c.plan[0] - c.vuelta <= 3) || u > .78 && resta > 1.3 || J.mult && vueltasComb(c) < 1.35 && resta > vueltasComb(c) - .2 || mal || c.alaRota || c.danos > .5 || c.yo && J.pidePit) ia.pit = 1; } } }
 }
 const compPrevisto = c => ordenIA({ ...c, plan: [...c.plan || []] }).comp; // lo que montaría, sin gastar su plan

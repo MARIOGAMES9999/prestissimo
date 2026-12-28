@@ -3,7 +3,7 @@ const LUGARES = { ini: 'En el menú principal', gar: 'En el garaje', cir: 'Miran
 function dondeEstoy() { // vacío si está mirando la sala o corriendo con ella
   if (J.red || !RED.sala || J.estado !== 'menu') return ''; if (CTL.on) return 'con'; if (!$('escuela').hidden) return 'esc'; if (HUB.on) return HUB.t === 'man' ? 'man' : 'pil'; if (ES.tab === 'multi') return J.multiV === 'red' ? '' : 'loc'; return { inicio: 'ini', coche: 'gar', circuito: 'cir', carrera: 'car', palmares: 'pal', hoy: 'ret', ajustes: 'aju' }[ES.tab] || 'ini';
 }
-const nomSala = S => limpiaT(S.h ? S.nom : S.nomR, 24) || 'Sala', cierraVelos = () => { if (CTL.on) cierraControles(); if (SON.demo) paraDemo(); document.querySelectorAll('.velo.dlg').forEach(e => e.remove()); for (const k of ['escuela', 'lecFin', 'retado', 'estreno', 'novedades', 'instala']) $(k).hidden = true; };
+const nomSala = S => limpiaT(S.h ? S.nom : S.nomR, 24) || 'Sala', cierraVelos = () => { if (CTL.on) cierraControles(); if (SON.demo) paraDemo(); document.querySelectorAll('.velo.dlg').forEach(e => e.remove()); for (const k of ['escuela', 'lecFin', 'retado', 'estreno', 'novedades', 'instala', 'momentos', 'momFin', 'musica']) $(k).hidden = true; };
 function vuelveASala() { cierraVelos(); ES.solo = ''; pestana('multi'); vistaMulti('red'); $('salaTx').focus({ preventScroll: true }); pintaEnSala(); }
 // ── Aviso de mensaje y recordatorio de que sigues en la sala ──
 let tAvS = 0, avSPend = null;

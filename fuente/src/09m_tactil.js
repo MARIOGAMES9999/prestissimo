@@ -48,7 +48,7 @@ const cajaTac = (k, p) => `left:${(p.x - p.w / 2).toFixed(1)}px;top:${(p.y - p.h
 function hazMando(k, p) { const e = document.createElement('div'); e.className = `tc tc-${MANDOS[k][2]}`; e.dataset.t = k; e.setAttribute('role', 'button'); e.setAttribute('aria-label', MANDOS[k][0]); e.style.cssText = cajaTac(k, p); e.innerHTML = k === 'vol' ? '<i></i>' : MANDOS[k][1]; return e; }
 function colocaTactil() {
   const el = $('hTouch'); if (!el) return; sueltaTodoTac(); J.tactil = conTactil(); document.body.classList.toggle('tactil', !!J.tactil && !!J.T); el.hidden = !J.tactil; el.textContent = ''; TACE.e = {}; for (const k in INDIC) $(INDIC[k][1]).removeAttribute('style'); if (!J.tactil) return; const P = disponeTac(); el.style.setProperty('--op', CFG.tac.opa / 100);
-  for (const k in MANDOS) { if (!P[k].vis || !ofrecido(k)) continue; if (k === 'drs' && J.yo && !J.yo.e.drs || k === 'ers' && J.yo && !J.yo.e.ersKw || (k === 'box' || k === 'lim') && J.T && !J.T.pit) continue; const e = hazMando(k, P[k]); TACE.e[k] = e; el.append(e); }
+  for (const k in MANDOS) { if (!P[k].vis || !ofrecido(k)) continue; if (k === 'drs' && J.yo && (!J.yo.e.drs || J.caos) || k === 'ers' && J.yo && !J.yo.e.ersKw && !J.caos || (k === 'box' || k === 'lim') && J.T && (!J.T.pit || J.caos)) continue; const e = hazMando(k, P[k]); TACE.e[k] = e; el.append(e); if (k === 'ers' && J.caos && J.yo) { e.lastElementChild.textContent = 'Usar'; e.setAttribute('aria-label', 'Usar el poder'); } }
   for (const k in INDIC) { const p = P[k], e = $(INDIC[k][1]); e.style.cssText = `left:${(p.x - p.w / 2).toFixed(1)}px;top:${(p.y - p.h / 2).toFixed(1)}px;right:auto;bottom:auto;margin:0;transform:none;width:${p.w.toFixed(1)}px;height:${(p.w / INDIC[k][2]).toFixed(1)}px${p.vis ? '' : ';display:none'}`; }
   TACE.giI = null; if (dirTac() === 'giro' && CFG.tac.cal.com.ver) { const g = nodo('div', 'giI'), i = nodo('i'); g.append(i); el.append(g); TACE.giI = i; }
   TACE.k = ''; pintaTactil();
@@ -56,7 +56,7 @@ function colocaTactil() {
 const TACE = { e: {}, k: '', p: new Map() }; // botones en pantalla y dedos apoyados
 // Estado de DRS y ERS, batería y ocultación con mando conectado
 function pintaTactil() {
-  const c = J.yo; if (!J.tactil || !c) return; const d = TACE.e.drs, r = TACE.e.ers, man = !!mandoActivo(), listo = drsPuede(c), b = Math.round(c.bateria * 20), k = [!!c.drs, listo, !!c.ers && c.bateria > 0, b, man, TAC.ers].join(); if (k === TACE.k) return; TACE.k = k;
+  const c = J.yo; if (!J.tactil || !c) return; if (J.caos) { const r = TACE.e.ers, l = !!c.ka?.it.length; if (r) { const a = c.ka, k0 = a?.it[0] || (a?.rul > 0 ? CLP[Math.floor(J.caos.t * 13) % CLP.length] : ''), k1 = a?.it[1] || '', q = k0 + k1 + l; if (r._q !== q) { r._q = q; r.classList.toggle('listo', l); r.classList.remove('on'); r.lastElementChild.innerHTML = k0 ? `<span style="color:${PODER[k0][1]};opacity:${l ? 1 : .55}">${svgP(k0, 30)}</span>${k1 ? `<span style="color:${PODER[k1][1]}">${svgP(k1, 17)}</span>` : ''}` : 'Poder'; r.setAttribute('aria-label', l ? `Usar ${PODER[k0][0]}` : 'Sin poder'); } } return; } const d = TACE.e.drs, r = TACE.e.ers, man = !!mandoActivo(), listo = drsPuede(c), b = Math.round(c.bateria * 20), k = [!!c.drs, listo, !!c.ers && c.bateria > 0, b, man, TAC.ers].join(); if (k === TACE.k) return; TACE.k = k;
   if (d) { d.classList.toggle('on', !!c.drs); d.classList.toggle('listo', !c.drs && !!listo); d.setAttribute('aria-pressed', !!c.drs); } if (r) { r.classList.toggle('on', !!TAC.ers || !!c.ers); r.classList.toggle('listo', b > 1); r.setAttribute('aria-pressed', !!TAC.ers); r.firstElementChild.style.height = b * 5 + '%'; } $('hTouch').classList.toggle('conmando', man);
 }
 const toque = (ms = 9) => { if (CFG.tac.vib) try { navigator.vibrate?.(ms); } catch { } };
@@ -64,7 +64,7 @@ const toque = (ms = 9) => { if (CFG.tac.vib) try { navigator.vibrate?.(ms); } ca
 const GRUPOS = [['gas', 'fre'], ['izq', 'der']];
 function aprietaTac(k, si, e) {
   if (k === 'gas') TAC.g = si ? fuerzaPedal(k, e) : 0; else if (k === 'fre') TAC.f = si ? fuerzaPedal(k, e) : 0; else if (k === 'izq') TAC.iz = +si; else if (k === 'der') TAC.de = +si; else if (k === 'mano') TAC.m = +si; else if (k === 'atras') TAC.at = +si;
-  else if (k === 'ers') { if (CFG.tac.ersT) { if (si) TAC.ers = TAC.ers ? 0 : 1; } else TAC.ers = +si; } else if (k === 'reb') { J.rebT = +si; si ? rebobina() : sueltaRebobina(); } else if (k === 'cen') { if (si) centraGiro(250); } else if (si) accion[k]?.();
+  else if (k === 'ers' && J.caos && !CTL.on) { if (si) usaPoder(J.yo); } else if (k === 'ers') { if (CFG.tac.ersT) { if (si) TAC.ers = TAC.ers ? 0 : 1; } else TAC.ers = +si; } else if (k === 'reb') { J.rebT = +si; si ? rebobina() : sueltaRebobina(); } else if (k === 'cen') { if (si) centraGiro(250); } else if (si) accion[k]?.();
   TACE.e[k]?.classList.toggle('pul', !!si); TACE.k = '';
 }
 function fuerzaPedal(k, e) { if (CFG.tac.ped !== 'prog' || !e || !TACE.e[k]) return 1; const r = TACE.e[k].getBoundingClientRect(); return clamp((r.bottom - e.clientY) / (r.height * .8), .12, 1); }
