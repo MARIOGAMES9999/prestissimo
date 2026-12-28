@@ -15,7 +15,7 @@ def cfg(k):
 EQUIPO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'equipos.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'equipos.json')) else {}
 C = {
  'jdm': dict(ral=900, max=8200, ruido=.4), 'tcr': dict(ral=1100, max=7400, ruido=.45), 'rally': dict(ral=1400, max=7900, ruido=.5), 'clasico': dict(ral=850, max=8000, ruido=.35), 'hyper': dict(ral=1050, max=8600, ruido=.4), 'gt3': dict(ral=1500, max=9000, ruido=.3),
- 'lmh': dict(ral=2400, max=9200, ruido=.35), 'muscle': dict(ral=700, max=7100, ruido=.45), 'suv': dict(ral=700, max=7000, ruido=.3), 'f67': dict(ral=1700, max=9600, ruido=.3), 'kart': dict(ral=2800, max=14500, ruido=.35), 'camion': dict(ral=650, max=3300, ruido=.75, paso=1.16), 'fe': dict(ral=1500, max=140000, paso=1.32, ruido=.3, fo=.15, dur=.8, solo=1),
+ 'lmh': dict(ral=2400, max=9200, ruido=.35), 'muscle': dict(ral=700, max=7100, ruido=.45), 'suv': dict(ral=700, max=7000, ruido=.3), 'f67': dict(ral=1700, max=9600, ruido=.3), 'kart': dict(ral=2800, max=14500, ruido=.35), 'motogp': dict(ral=4200, max=18600, ruido=.42, fo=.62, medio=6.5, mod=4, res=2, eq=[(240, 4, .9), (3600, 3, .8), (900, -2, .6)]), 'camion': dict(ral=650, max=3300, ruido=.75, paso=1.16), 'fe': dict(ral=1500, max=140000, paso=1.32, ruido=.3, fo=.15, dur=.8, solo=1),
  'super': dict(ral=900, max=9000, ruido=.35), 'f1v10': dict(ral=4500, max=19500, ruido=.28, fo=.5, propio=1), 'f2': dict(ral=2800, max=9400, ruido=.35, propio=1),
 }
 if 14830 in PAS:
@@ -59,7 +59,7 @@ def hace(k):
         for r in G:
             cc = c if c == 'on' or hayoff else 'on'; y, i = haz_bucle(S, r, cc, q, rg, q.get('dur', 1.0) * (1.4 if r < 1800 else 1))
             if q.get('medio'): # refuerza los medios órdenes (explosión irregular de la V a 90 grados)
-                Y = np.fft.rfft(y); h = np.arange(len(Y)) / i['M']; Y[(np.abs(h - np.round(h)) < .08) & (np.round(h) % 6 == 3)] *= 10 ** (q['medio'] / 20); y = np.fft.irfft(Y, len(y))
+                Y = np.fft.rfft(y); h = np.arange(len(Y)) / i['M']; Y[(np.abs(h - np.round(h)) < .08) & (np.round(h) % q.get('mod', 6) == q.get('res', 3))] *= 10 ** (q['medio'] / 20); y = np.fft.irfft(Y, len(y))
             y = ecualiza(y, q.get('eq'))
             if ref and i['de'] != S[0]['i'] or ref and i['r0'] != ref[1] and abs(np.log(i['r0'] / np.median(S[0]['r']))) > .02:
                 f, P = perfil(y); sh = (i['rpm'] / ref[1]) ** (1 - q.get('fo', .5)); T = envolvente(ref[0], f / sh, .5); g = np.clip(.8 * (T - envolvente((f, P), f, .5)), -16, 14); g -= g[(f > 200) & (f < 4000)].mean(); y = np.fft.irfft(np.fft.rfft(y) * 10 ** (g / 20), len(y))

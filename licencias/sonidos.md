@@ -24,6 +24,7 @@ Proceden de freesound.org, a través del conjunto de datos abierto LAION. Están
 | [SatoBar](https://freesound.org/s/14832/) | Heigh-hoo | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [turning the corner fn](https://freesound.org/s/17610/) | Heigh-hoo | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [air wrench](https://freesound.org/s/33191/) | Heigh-hoo | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Kawasaki Ninja Burnout](https://freesound.org/s/428191/) | Hurry_Joe33 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [BMWM3 01](https://freesound.org/s/415276/) | ikbenraar | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Lambo Start Up Sound](https://freesound.org/s/564373/) | JaimeLopes | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Electric Go-Karts-indoor](https://freesound.org/s/173931/) | JohnsonBrandEditing | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |

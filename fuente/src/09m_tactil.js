@@ -80,7 +80,7 @@ function enlazaTactil() {
 }
 // ── De los dedos a la entrada común de dirección y pedales ──
 function entradaTactil(en) {
-  const T = CFG.tac, d = dirTac(); if (d === 'barra' || CTL.on && TAC.v) { if (TAC.v) { en.v = curvaCtl(TAC.v, 0, CFG.ctl.tac.curva); en.anal = en.tac = true; } } else if (d === 'giro') { pasoGiro(); const g = giroAhora(); if (g) { en.v = curvaCtl(g, 0, CFG.ctl.tac.curva); en.anal = en.tac = true; } }
+  const T = CFG.tac, d = dirTac(); if (d === 'barra' || CTL.on && TAC.v) { if (TAC.v) { en.v = curvaCtl(TAC.v, 0, CFG.ctl.tac.curva); en.anal = en.tac = true; } } else if (d === 'giro' && !mandaMando()) { usaFuente('tac'); pasoGiro(); const g = giroAhora(); if (g) { en.v = curvaCtl(g, 0, CFG.ctl.tac.curva); en.anal = en.tac = true; } }
   if (d === 'flechas' || CTL.on) { const v = (TAC.iz ? 1 : 0) - (TAC.de ? 1 : 0); if (v) en.v = v; if (!en.anal) en.dig = true; } en.g = Math.max(en.g, TAC.g || 0); en.f = Math.max(en.f, TAC.f || 0); if (T.ped === 'prog' && (TAC.g || TAC.f)) en.pedal = true;
   if (T.auto && !en.f && !CTL.on && ['carrera', 'libre', 'quali'].includes(J.fase) && !J.pidePit) en.g = 1; if (TAC.m) en.mano = 1; if (TAC.at) en.atras = true; if (TAC.ers) { if (J.yo && J.yo.bateria <= .005) { if (T.ersT) TAC.ers = 0; } else en.ers = 1; }
 }

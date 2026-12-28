@@ -19,7 +19,7 @@
     <h1>Prestissimo</h1>
     <p id="cargaTxt">Calentando neumáticos…</p>
     <div class="piano" role="progressbar" aria-label="Carga"><i id="cargaBar"></i></div>
-    <p id="cargaPie">El tempo más rápido que existe, sobre los pianos de 45 circuitos.</p>
+    <p id="cargaPie">El tempo más rápido que existe, sobre los pianos de 58 circuitos.</p>
   </div>
 </section>
 
@@ -51,6 +51,7 @@
       <div id="hoySig" class="tHoy fuerte" hidden><b>Carrera a medias</b><strong id="hsT"></strong><span id="hsS"></span><div><button id="hsIr" class="cta">Seguir la carrera</button><button id="hsNo">Descartar</button></div></div>
       <div class="tHoy"><b>Carrera rápida</b><strong id="hrT"></strong><span id="hrS"></span><div><button id="hrO" class="sec">Otro circuito</button></div><div class="seg fisM" role="group" aria-label="Conducción"></div></div>
       <div class="tHoy"><b>Reto del día</b><strong id="retoT"></strong><span id="retoS"></span><div><button id="retoIr" class="sec">Correr el reto</button></div></div>
+      <div class="tHoy"><b>Reto de otra persona</b><span>¿Te han pasado un código o un enlace? Pégalo aquí. Para retar tú, haz una vuelta en Contrarreloj y pulsa «Retar a alguien» en la pausa.</span><label class="ocLab">Código o enlace<input id="retoCod" type="text" autocomplete="off" spellcheck="false" placeholder="Pega aquí el código"></label><span id="retoCodE" role="status"></span></div>
       <div class="tHoy"><b>Reto de la semana</b><strong id="hwT"></strong><span id="hwS"></span><div><button id="hwIr" class="sec">Correr contrarreloj</button></div></div>
       <h3>Objetivos de hoy</h3>
       <ul id="hoyObj"></ul>
@@ -133,7 +134,7 @@
       </div>
       <div class="fila dos soloCarrera">
         <label>Parrilla<select id="parrilla"><option value="igual">Mismo coche que yo</option><option value="clase">Coches parecidos</option><option value="todos">Mezcla total</option></select></label>
-        <label>Dificultad<select id="nivel"><option value="0">Fácil</option><option value="1">Media</option><option value="2">Difícil</option><option value="3">Leyenda</option></select></label>
+        <label>Dificultad<select id="nivel"><option value="0">Fácil</option><option value="1">Media</option><option value="2">Difícil</option><option value="3">Leyenda</option><option value="auto">Se adapta a ti</option></select></label>
       </div>
       <div class="fila dos soloCarrera conPit">
         <label>Neumáticos y combustible<select id="desgaste"><option value="no">Sin desgaste</option><option value="real">Desgaste real</option><option value="x4">Desgaste x4</option><option value="x10">Desgaste x10</option></select></label>
@@ -172,7 +173,7 @@
       <p class="nota" id="grafica"></p>
       <h3>Sonido</h3>
       <label class="desl">Volumen general<input type="range" id="ajVol" min="0" max="100"></label>
-      <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label></div>
+      <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-flechas"> Flechas de proximidad</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label></div>
       <h3>Tus datos</h3><p class="nota">Las copias de seguridad están en Palmarés.</p><button id="ajPal" class="sec">Ir a Palmarés</button>
     </aside>
   </section>
@@ -236,7 +237,7 @@
       <p id="datE" class="nota" role="status"></p>
       <p class="nota">¿Algo falla? <button id="datInf" class="enl">Copiar informe técnico</button></p>
       <h3>Créditos</h3>
-      <p id="creditos">Juego de aficionado, sin relación con la Fórmula 1, la FIA ni las escuderías o pilotos que aparecen: sus nombres se usan solo para identificarlos, y su nivel y sus sueldos son estimaciones del juego · Trece coches, pilotos y mecánicos: modelos propios hechos con Blender · Coche base de los demás: Car Concept © DGG/Khronos, CC BY 4.0 · Cielos, texturas y árboles: Poly Haven, CC0 · Trazados: f1-circuits (MIT) y © colaboradores de OpenStreetMap, ODbL · Relieve: Terrain Tiles · three.js · Conexión directa de la edición abierta: Trystero (MIT). Las marcas de las vallas y los patrocinadores son inventados.</p>
+      <p id="creditos">Juego de aficionado, sin relación con la Fórmula 1, la FIA, MotoGP, Dorna ni los equipos o pilotos que aparecen: sus nombres se usan solo para identificarlos, y su nivel y sus sueldos son estimaciones del juego · Trece coches, la moto, pilotos y mecánicos: modelos propios hechos con Blender · Coche base de los demás: Car Concept © DGG/Khronos, CC BY 4.0 · Cielos, texturas y árboles: Poly Haven, CC0 · Trazados: f1-circuits (MIT) y © colaboradores de OpenStreetMap, ODbL · Edificios, bosques, agua y calles: OpenStreetMap a través de OpenFreeMap · Color del terreno: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a>, de EOX IT Services GmbH (contiene datos modificados de Copernicus Sentinel de 2016 y 2017), CC BY 4.0 · Relieve: Terrain Tiles · three.js · Conexión directa de la edición abierta: Trystero (MIT). Las marcas de las vallas y los patrocinadores son inventados.</p>
       <details class="credS"><summary id="credN"></summary><p class="nota">Grabaciones de freesound.org con licencia Creative Commons, obtenidas del conjunto de datos abierto LAION. Están recortadas, limpiadas de ruido de fondo y convertidas en bucles por régimen de motor.</p><ul id="credSon"></ul></details>
     </aside>
   </section>
@@ -255,7 +256,7 @@
   <canvas id="hMapa" width="360" height="360"></canvas>
   <canvas id="hCuad" width="560" height="400"></canvas>
   <canvas id="hNeu" width="340" height="190"></canvas>
-  <canvas id="hRad" width="200" height="200"></canvas><div id="hIzq"></div><div id="hDer"></div>
+  <canvas id="hRad" width="200" height="200"></canvas><div id="hCoach" hidden aria-live="off"><b></b><i></i></div><div id="hInc" hidden aria-hidden="true"><svg viewBox="-60 -62 120 74"><path d="M-52 0A52 52 0 0 1 52 0" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="5"/><g id="hIncM"><rect x="-4" y="-34" width="8" height="34" rx="4" fill="#f4f4f1"/><rect x="-11" y="-40" width="22" height="16" rx="7" fill="#d3121b"/><circle cx="0" cy="-47" r="7" fill="#f4f4f1"/></g></svg><b>0°</b></div><div id="hIzq" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div><div id="hDer" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div><div id="hAtr" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div>
   <div id="hTop"><div id="hRadio" role="status"><b>Ingeniero</b><span></span></div><div id="hDir" role="status"><i></i><b></b><span></span></div><div id="hCentro" hidden><b></b><span></span></div></div>
   <div id="hReb" hidden><b>Rebobinando</b><span></span></div>
   <div id="hLogro"><b>Logro conseguido</b><strong></strong><span></span></div>
@@ -272,12 +273,16 @@
   <div id="hBot"><button id="bCam">Cámara</button><button id="bRep">Reponer</button><button id="bBox">Boxes</button><button id="bReb">Rebobinar</button><button id="bPau">Pausa</button></div>
 </section>
 
+<section id="escuela" class="velo" role="dialog" aria-modal="true" aria-label="Escuela de pilotaje" hidden><div class="caja grande"><div id="escC"></div><button id="escX" class="sec">Cerrar</button></div></section>
+<section id="lecFin" class="velo" role="dialog" aria-modal="true" aria-label="Resultado de la lección" hidden><div class="caja" id="lecC"></div></section>
+<section id="retado" class="velo" role="dialog" aria-modal="true" aria-label="Te han retado" hidden><div class="caja" id="retadoC"></div></section>
 <section id="calib" role="dialog" aria-modal="true" aria-labelledby="caT" hidden><div><p id="caN"></p><h2 id="caT"></h2><p id="caP"></p><canvas id="caG" width="560" height="330"></canvas><p id="caE" role="status"></p><div class="caB"><button id="caIr" class="cta"></button><button id="caRe" class="sec">Repetir</button><button id="caX" class="sec">Cancelar</button></div></div></section>
 <section id="pausa" class="velo" hidden><div class="caja">
   <h2 id="pausaT">En pausa</h2>
   <button id="pSeguir" class="cta">Seguir</button>
   <button id="pRei" class="sec">Reiniciar</button>
   <button id="pIA" class="sec">Que conduzca la IA</button>
+  <button id="fRetar" class="sec" hidden>Retar a alguien con mi vuelta</button><textarea id="retoTx" rows="3" readonly hidden aria-label="Enlace del reto"></textarea>
   <div class="fila dos"><button id="pRepl" class="sec">Repetición</button><button id="pFoto" class="sec">Modo foto</button><button id="pTele" class="sec">Telemetría</button><button id="pCtl" class="sec">Controles</button></div>
   <div id="pRed" hidden><h3>Mensaje rápido</h3><div class="chips" id="pRedF"></div><h3>Pilotos en la sala</h3><div id="pRedL"></div><button id="pFinT" class="sec" hidden>Terminar para todos y volver a la sala</button></div>
   <details class="ayP"><summary>Ayudas a la conducción</summary><div class="ayudas uno ayuS"></div></details>
@@ -285,6 +290,7 @@
     <label><input type="checkbox" id="z-blur"> Desenfoque de movimiento</label>
     <label><input type="checkbox" id="z-retro"> Retrovisor</label>
     <label><input type="checkbox" id="z-radio"> Radio del ingeniero</label>
+    <label><input type="checkbox" id="z-flechas"> Flechas de proximidad</label>
     <label><input type="checkbox" id="z-fps"> Ver fotogramas por segundo</label>
     <label><input type="checkbox" id="z-cuenta"> Cuenta atrás al volver</label>
   </fieldset>

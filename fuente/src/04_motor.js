@@ -60,7 +60,14 @@ function prepararMat(m) {
 }
 function iniciarMotor(canvas, calidad) {
   // lectura de sombras sin derivadas: mismo resultado, y la gráfica puede saltárselas donde no hay sombra
-  if (THREE.ShaderChunk) THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace('texture2D( depths, uv )', 'textureLod( depths, uv, 0. )');
+  if (THREE.ShaderChunk) {
+    // Filtro de sombras en dos tiempos: ocho lecturas dicen si el punto está entero al sol o entero a la sombra (casi siempre); solo en
+    // el borde se hacen las demás. Mismo resultado que el filtro completo con la mitad de trabajo.
+    const C = THREE.ShaderChunk.shadowmap_pars_fragment.replace('texture2D( depths, uv )', 'textureLod( depths, uv, 0. )'), i = C.indexOf('uv -= f * texelSize;'), a = C.indexOf('shadow = (', i), b = C.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', i), L = (x, y) => `texture2DCompare( shadowMap, uv + vec2( ${x}, ${y} ) * texelSize, shadowCoord.z )`;
+    if (i > 0 && a > 0 && b > a) THREE.ShaderChunk.shadowmap_pars_fragment = C.slice(0, a) + `float s0 = ${L('0.', '0.')}, s1 = ${L('1.', '0.')}, s2 = ${L('0.', '1.')}, s3 = ${L('1.', '1.')}, e0 = ${L('-1.', '-1.')}, e1 = ${L('2.', '-1.')}, e2 = ${L('-1.', '2.')}, e3 = ${L('2.', '2.')}; float q = s0 + s1 + s2 + s3 + e0 + e1 + e2 + e3;
+      if ( q < .5 ) shadow = 0.; else if ( q > 7.5 ) shadow = 1.; else shadow = ( s0 + s1 + s2 + s3 + mix( ${L('-1.', '0.')}, ${L('2.', '0.')}, f.x ) + mix( ${L('-1.', '1.')}, ${L('2.', '1.')}, f.x ) + mix( ${L('0.', '-1.')}, ${L('0.', '2.')}, f.y ) + mix( ${L('1.', '-1.')}, ${L('1.', '2.')}, f.y ) + mix( mix( e0, e1, f.x ), mix( e2, e3, f.x ), f.y ) ) / 9.;
+      ` + C.slice(b);
+  }
   const r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }); r.outputColorSpace = THREE.LinearSRGBColorSpace; r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.info.autoReset = false;
   M3.r = r; M3.mats = new Set(); M3.cal = calidadDe(calidad); M3.r11 = pruebaR11(r); M3.calidad = calidad; M3.escala = 1; M3.cam = new THREE.PerspectiveCamera(62, 1, .12, 42000); M3.cielos = {}; M3.caps = r.capabilities; M3.post = crearPost(); M3.pmrem = new THREE.PMREMGenerator(r); const nada = new THREE.Scene(); crearLuces(nada, AMBIENTES.dia, { sol: new THREE.Vector3(.4, .8, .3).normalize(), amb: [1, 1, 1] });
   M3.ancho = 1; M3.alto = 1;

@@ -3,6 +3,15 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '3', fecha: '2026-12-28', img: 'nov_3', titulo: 'Llega MotoGP', lema: 'Y los circuitos se levantan como son: con sus calles, sus bosques y sus edificios.', accion: ['Correr en MotoGP', () => { cierraNov(); CFG.coche = 'motogp'; guarda(); ponModelo(); entraModo('carrera'); }], puntos: [
+    ['MotoGP al completo', 'Los 22 pilotos de 2026 con sus dorsales, motos que se tumban de verdad, caídas, caballitos y la temporada entera, con carrera corta y larga. Y trece circuitos nuevos.'],
+    ['Los circuitos, como en la vida real', 'Edificios, bosques, lagos, puertos y calles sacados de mapas reales en los 58 trazados. Con la esfera de Las Vegas, Marina Bay, la noria de Suzuka o el óvalo viejo de Monza.'],
+    ['Más detalle y más fluido', 'Se ve mucho más y se dibuja mucho menos: una carrera llena en Mónaco dibuja menos de la tercera parte de triángulos que antes.'],
+    ['Flechas de proximidad', 'A izquierda, derecha y atrás. Casi transparentes si el rival está lejos, rojo pleno si estás a punto de tocarlo.'],
+    ['Conduce girando el mando', 'En la web del juego, con mandos de PlayStation y Switch y un ordenador con Chrome, Edge u Opera. El juego detecta si el tuyo tiene sensor y te ayuda a calibrarlo.'],
+    ['Escuela de pilotaje', 'Doce lecciones con un instructor que te avisa en directo y, al acabar, te dice qué hiciste distinto.'],
+    ['Rivales a tu medida y retos entre amigos', 'La dificultad puede adaptarse a ti carrera a carrera. Y en Contrarreloj puedes retar a quien quieras con tu fantasma.'],
+  ] },
   { v: '2.3', fecha: '2026-12-28', img: 'nov_2_3', titulo: 'Seis maneras de picarse', lema: 'Elegid modo en el multijugador, en la misma pantalla o por internet.', accion: ['Jugar con amigos', () => { cierraNov(); entraModo('multi'); }], puntos: [
     ['Elige a qué jugáis', 'Carrera, campeonato, eliminación, contrarreloj, derrape o conducción libre. Hasta cuatro en casa y ocho por internet.'],
     ['Campeonatos con amigos', 'Tres, cinco u ocho circuitos al azar, o una de las copas. Los puntos se guardan carrera a carrera hasta que hay campeón.'],

@@ -1,0 +1,7 @@
+// un rival se separa 600 veces por cada lado; ¿cuántas veces queda encendida la flecha cuando ya está a 100 m?
+import {abre} from './juego.mjs'; const {b,p,err}=await abre({W:640,H:360,cfg:{calidad:'minima',son:0,radio:0,circuito:'es-ascari',coche:'gt3',modo:'carrera',rivales:1,vueltas:9}}); p.setDefaultTimeout(60000); await p.waitForFunction(()=>J.estado==='menu'); await p.evaluate(()=>{window.pintaCarrera=()=>{};aPista()}); await p.waitForFunction(()=>J.estado==='carrera');
+console.log(await p.evaluate(()=>{J.estado='x';const c=J.yo,o=J.coches.find(q=>q!==c),s=Math.sin(c.psi),q=Math.cos(c.psi),A=(c.e.ancho+o.e.ancho)/2,L=(c.e.largo+o.e.largo)/2,R={};o.y=c.y;o.psi=c.psi;
+ const pon=(f,l)=>{o.x=c.x+f*s+l*q;o.z=c.z+f*q-l*s};
+ const casos={'se abre a la izquierda':t=>[0,A+.2+t],'se abre a la derecha':t=>[0,-A-.2-t],'se adelanta por la derecha':t=>[L*.5+t*3,-A-.8],'se queda atrás por la derecha':t=>[-t*3,-A-1.6],'se queda atrás justo detrás':t=>[-L-.6-t*4,0]};
+ for(const k in casos){const v={hIzq:0,hDer:0,hAtr:0};const op=new Set;for(let n=0;n<600;n++){const vel=.25+Math.random()*2.5;for(let t=Math.random()*.1;t<6;t+=vel*.0667){pon(...casos[k](t));radar()}for(let z=0;z<20;z++){pon(300,0);radar()}for(const id in v){const w=+$(id).style.opacity;if(w>0){v[id]++;op.add(w.toFixed(3))}}for(const id in v){$(id)._n=undefined}radar()}R[k]=Object.entries(v).map(([i,x])=>i+' '+(x/6).toFixed(1)+'%').join(' ')+' · opacidad '+[...op].slice(0,3)}
+ return JSON.stringify(R,null,1)})); console.log('errores',err.filter(e=>!/Fetch/.test(e)).length); await b.close();

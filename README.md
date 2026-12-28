@@ -1,6 +1,6 @@
 # Prestissimo
 
-Juego de carreras 3D para el navegador, en español: carrera de piloto, modo Mánager, 18 coches, 45 circuitos reales, boxes, límites de pista, pantalla partida para hasta cuatro personas y carreras en línea.
+Juego de carreras 3D para el navegador, en español: carrera de piloto, modo Mánager, 18 coches y una MotoGP, 58 circuitos reales con su entorno, escuela de pilotaje, boxes, límites de pista, pantalla partida para hasta cuatro personas y carreras en línea.
 
 No hay que instalar nada: se abre la página y se juega. Si quieres, puedes instalarlo desde el navegador para abrirlo con un icono, a pantalla completa y sin conexión. Hace falta un navegador reciente con WebGL 2 (Chrome, Edge, Firefox o Safari).
 
@@ -18,8 +18,13 @@ Los navegadores se conectan directamente entre sí (WebRTC). Eso significa dos c
 - Quienes comparten el juego en línea pueden llegar a ver la dirección IP de los demás.
 - Algunas redes de empresa o de móvil bloquean este tipo de conexión, y desde ellas no se puede entrar.
 
+## Conducir girando el mando
+
+Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switch, en un ordenador con Chrome, Edge u Opera. En Controles, pestaña del mando, el juego comprueba si el tuyo tiene sensor y te guía para calibrarlo.
+
 ## Versiones
 
+- V3 (28/12/2026): MotoGP, con los 22 pilotos de 2026, caídas y temporada completa con carrera corta y larga; 13 circuitos nuevos, 58 en total, con calles, edificios, bosques y agua sacados de mapas reales; mucho menos trabajo de dibujo por fotograma; flechas de proximidad a izquierda, derecha y atrás; dirección girando el mando; escuela de pilotaje con doce lecciones; dificultad que se adapta; retos con tu fantasma en Contrarreloj.
 - V2.3 (28/12/2026): seis modos en el multijugador, en pantalla partida y en línea (carrera, campeonato, eliminación, contrarreloj, derrape y libre); los 45 circuitos revisados para que nada del decorado pise la pista.
 - V2.2 (28/12/2026): los rivales se adelantan entre ellos; el color de cada neumático corresponde a su compuesto; en línea, quien lleva la sala puede expulsar, bloquear, cerrar la puerta o ceder el mando, y hay mensajes, votación de circuito, puntos y salida automática; calibración guiada para conducir inclinando el móvil.
 - V2.1 (28/12/2026): todos los coches suenan con grabaciones de motores reales, con una voz para cada escudería de Fórmula 1; efectos reales de neumáticos, golpes, boxes y público; botón para escuchar cada motor en el garaje.
@@ -35,14 +40,16 @@ La carpeta [fuente/](fuente/LEEME.md) contiene el código sin montar, los modelo
 
 ## Créditos y licencias
 
-- Trece coches, pilotos y mecánicos: modelos propios hechos con Blender.
+- Trece coches, la moto, pilotos y mecánicos: modelos propios hechos con Blender.
 - Coche base de los demás: Car Concept, © DGG/Khronos, CC BY 4.0 (modificado).
-- Sonido: 48 grabaciones reales con licencia Creative Commons; la autoría de cada una está en [licencias/sonidos.md](licencias/sonidos.md) y en los créditos del juego.
+- Sonido: 49 grabaciones reales con licencia Creative Commons; la autoría de cada una está en [licencias/sonidos.md](licencias/sonidos.md) y en los créditos del juego.
 - Cielos, texturas y árboles: Poly Haven, CC0.
 - Trazados: f1-circuits (MIT) y © colaboradores de OpenStreetMap, ODbL.
+- Edificios, bosques, agua y calles: © colaboradores de OpenStreetMap, ODbL, a través de OpenFreeMap.
+- Color del terreno: [EOxCloudless](https://cloudless.eox.at), de EOX IT Services GmbH (contiene datos modificados de Copernicus Sentinel de 2016 y 2017), CC BY 4.0.
 - Relieve: Terrain Tiles.
 - Motor gráfico: three.js, MIT.
 - Conexión directa: Trystero, © Dan Motzenbecker, MIT.
 - Tipografías: Barlow y Barlow Condensed, SIL Open Font License 1.1.
 
-Es un juego de aficionado, sin relación con la FIA, la Fórmula 1, los circuitos que recrea ni las escuderías y pilotos que aparecen. Sus nombres se usan solo para identificarlos; su nivel y sus sueldos son estimaciones del juego. No incluye logotipos, y las marcas de las vallas y los patrocinadores son inventados.
+Es un juego de aficionado, sin relación con la FIA, la Fórmula 1, MotoGP, Dorna, los circuitos que recrea ni las escuderías y pilotos que aparecen. Sus nombres se usan solo para identificarlos; su nivel y sus sueldos son estimaciones del juego. No incluye logotipos, y las marcas de las vallas y los patrocinadores son inventados.

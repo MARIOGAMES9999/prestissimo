@@ -13,5 +13,5 @@ function carroceriaTaller(id, e, cf, lod, o) {
   o.escape = (I.esc || [[.5, .3]]).map(([x, y]) => V3(x, y, I.zr - .05)); o.zf = I.zf; o.zt = I.zr; o.ojos = V3(xa, yc + .015, zc + .1); o.capo = id === 'camion' ? V3(0, 1.62, I.zf + .06) : V3(0, I.cint + .3, e.a * .62); return g;
 }
 // Modelos que necesita un conjunto de coches: se descargan solo cuando hacen falta
-const mallaDe = id => estMono(id) || (['super', 'muscle', 'clasico', 'jdm', 'rally', 'tcr', 'suv', 'lmh', 'camion'].includes(id) ? id : '');
+const mallaDe = id => esMoto(id) ? 'moto' : estMono(id) || (['super', 'muscle', 'clasico', 'jdm', 'rally', 'tcr', 'suv', 'lmh', 'camion'].includes(id) ? id : '');
 const preparaMallas = ids => Promise.all([...new Set(ids.map(mallaDe).filter(Boolean))].map(k => cargaMallas(k).catch(e => apuntaFallo(e, 'al descargar el modelo ' + k))));

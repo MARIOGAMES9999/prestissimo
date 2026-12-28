@@ -47,7 +47,7 @@ function crearLotes(E, coches) {
 }
 const _lt = { m: null }; 
 function actLotes() { // coloca cada pieza agrupada en su coche, justo antes de dibujar
-  const L = J.lotes; if (!L) return; const M = _lt.m ??= new THREE.Matrix4(), I = _lt.i ??= new THREE.Matrix4(), f = _lt.f ??= new THREE.Vector3(), cam = M3.cam, recorta = !M3.cal.env && !CFG.retro, som = M3.cal.farS + 25, topeS = M3.cal.det || J.coches.length < 12 ? 99 : 7, F = _lt.fr ??= new THREE.Frustum(), B = _lt.b ??= new THREE.Sphere(); cam.updateMatrixWorld(); F.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+  actLigeros(M3.cam); const L = J.lotes; if (!L) return; const M = _lt.m ??= new THREE.Matrix4(), I = _lt.i ??= new THREE.Matrix4(), f = _lt.f ??= new THREE.Vector3(), cam = M3.cam, recorta = !M3.cal.env && !CFG.retro, som = M3.cal.farS + 25, topeS = M3.cal.det || J.coches.length < 12 ? 99 : 7, F = _lt.fr ??= new THREE.Frustum(), B = _lt.b ??= new THREE.Sphere(); cam.updateMatrixWorld(); F.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); actCintas(cam, F);
   // primero los coches que pueden dar sombra a la vista; detrás, los que solo se ven a lo lejos (en el mapa de sombras no se dibujan)
   for (const c of J.coches) for (const o of [c.mod, c.mod.hi]) { const z = o?.raiz; if (!z) continue; const p = z.position; z._di = f.copy(p).sub(cam.position).length(); z._ve = z.visible && (!recorta || z._di < som || F.intersectsSphere(B.set(p, 5))); if (z._ve) z.updateMatrixWorld(true); }
   for (const { n, D, aro, propio } of L) {
@@ -65,21 +65,38 @@ const matUnionM = lado => mat({ color: 0xffffff, roughness: 1, metalness: 1, ver
   s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aRM; varying vec2 vRM;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRM=aRM;');
   s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vRM;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor=vRM.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vRM.y;');
 });
+// Todo lo que comparte material se une en una sola «cinta» ordenada a lo largo de la pista. En cada fotograma se dibujan únicamente los
+// tramos que se ven, juntando los contiguos, así que cientos de piezas cuestan unas pocas órdenes.
+const VENTANAS = 4;
 function agrupaMundo(W, fijos) {
-  const g0 = W.grupo, C = 260, G = new Map(), un = {}; g0.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(g0.matrixWorld).invert(), c = new THREE.Vector3(), fuera = new Set([W.linea, W.agua, ...fijos]);
+  const g0 = W.grupo, T = J.T, G = new Map(), un = {}; g0.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(g0.matrixWorld).invert(), c = new THREE.Vector3(), fuera = new Set([W.linea, W.agua, ...fijos]); W.cintas = [];
+  const enPista = (x, z) => { let m = 1e18, i = 0; for (let k = 0; k < T.N; k += 12) { const d = (T.px[k] - x) ** 2 + (T.pz[k] - z) ** 2; if (d < m) { m = d; i = k; } } return i; };
   g0.traverse(m => {
-    if (!m.isMesh || m.isInstancedMesh || fuera.has(m) || !m.frustumCulled || Array.isArray(m.material) || m.children.length || m.onBeforeRender !== THREE.Object3D.prototype.onBeforeRender) return; for (let q = m; q && q !== g0; q = q.parent) if (!q.visible || fuera.has(q)) return;
+    if (!m.isMesh || m.isInstancedMesh || fuera.has(m) || !m.frustumCulled || !m.visible || Array.isArray(m.material) || m.children.length || m.onBeforeRender !== THREE.Object3D.prototype.onBeforeRender || m.geometry.isInstancedBufferGeometry) return; for (let q = m; q && q !== g0; q = q.parent) if (!q.visible || fuera.has(q)) return;
     const a = m.material, r = new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld), id = identidad(r); if (!id && (a.userData.gancho || a.isShaderMaterial)) return; const g = m.geometry, at = g.attributes; if (!at.position || Object.values(at).some(x => x.isInterleavedBufferAttribute || x.isInstancedBufferAttribute) || g.morphAttributes?.position || g.groups.length > 1 || g.drawRange.count !== Infinity) return;
-    if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius * r.getMaxScaleOnAxis() > C * .8) return; c.copy(g.boundingSphere.center).applyMatrix4(r); const lisa = esLisaM(a) && at.normal;
-    const k = [Math.round(c.x / C), Math.round(c.z / C), lisa ? 'u' + a.side : a.uuid, +m.castShadow, +m.receiveShadow, m.renderOrder, lisa ? '' : Object.keys(at).sort().map(x => x + at[x].itemSize + at[x].array.constructor.name)].join('|'); let q = G.get(k); if (!q) G.set(k, q = { lisa, L: [] }); q.L.push({ m, r });
+    if (!g.boundingSphere) g.computeBoundingSphere(); c.copy(g.boundingSphere.center).applyMatrix4(r); const rad = g.boundingSphere.radius * r.getMaxScaleOnAxis(), lisa = esLisaM(a) && at.normal;
+    const k = [lisa ? 'u' + a.side : a.uuid, +m.castShadow, +m.receiveShadow, m.renderOrder, m.customDepthMaterial?.uuid || '', lisa ? '' : Object.keys(at).sort().map(x => x + at[x].itemSize + at[x].array.constructor.name)].join('|'); let q = G.get(k); if (!q) G.set(k, q = { lisa, L: [] }); q.L.push({ m, r, x: c.x, y: c.y, z: c.z, rad, i: enPista(c.x, c.z) });
   });
-  for (const { lisa, L } of G.values()) {
-    if (L.length < 2) continue; const m0 = L[0].m, geo = unePiezas(L, lisa); if (!geo) continue; const n = new THREE.Mesh(geo, lisa ? un[m0.material.side] ??= matUnionM(m0.material.side) : m0.material); n.castShadow = m0.castShadow; n.receiveShadow = m0.receiveShadow; n.renderOrder = m0.renderOrder;
-    const orden = new Set(L.map(x => x.m.geometry)); L.forEach(({ m }) => m.parent.remove(m)); g0.add(n); orden.forEach(g => g.dispose());
+  const viejas = new Set(); for (const { lisa, L } of G.values()) {
+    L.sort((a, b) => a.i - b.i); const m0 = L[0].m, geo = unePiezas(L, lisa); if (!geo) continue; const R = []; let ini = 0; for (const p of L) { const n = p.m.geometry.index ? p.m.geometry.index.count : p.m.geometry.attributes.position.count, u = R[R.length - 1]; if (u && p.rad < 30 && u.rad < 55 && (u.x - p.x) ** 2 + (u.z - p.z) ** 2 < 55 ** 2) { const d = Math.hypot(u.x - p.x, u.y - p.y, u.z - p.z) + p.rad; u.rad = Math.max(u.rad, d); u.n += n; u.gr = Math.max(u.gr, p.rad); } else R.push({ x: p.x, y: p.y, z: p.z, rad: p.rad, gr: p.rad, ini, n }); ini += n; }
+    for (const q of R) q.lej = q.gr < 1.2 ? 170 : q.gr < 3 ? 330 : q.gr < 8 ? 800 : 1e9; const mat1 = lisa ? un[m0.material.side] ??= matUnionM(m0.material.side) : m0.material;
+    const vent = (sombra) => { const g = new THREE.BufferGeometry(); g.index = geo.index; for (const k in geo.attributes) g.setAttribute(k, geo.attributes[k]); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6); g.setDrawRange(0, 0); const n = new THREE.Mesh(g, mat1); n.frustumCulled = false; n.matrixAutoUpdate = false; n.castShadow = !!sombra; n.receiveShadow = m0.receiveShadow; n.renderOrder = m0.renderOrder; if (m0.customDepthMaterial) n.customDepthMaterial = m0.customDepthMaterial; n.visible = false; g0.add(n); return n; };
+    const V = Array.from({ length: Math.min(VENTANAS, R.length) }, () => vent()), S = m0.castShadow ? Array.from({ length: Math.min(2, R.length) }, () => { const n = vent(1); n.hay = 0; n.onBeforeShadow = () => { n.geometry.drawRange.count = n.hay; }; n.onAfterShadow = () => { n.geometry.drawRange.count = 0; }; return n; }) : []; W.cintas.push({ R, V, S });
+    L.forEach(({ m }) => { m.parent.remove(m); viejas.add(m.geometry); });
   }
-  const vacios = []; g0.traverse(m => { if (m.type === 'Group' && !m.children.length && m !== g0) vacios.push(m); }); vacios.forEach(m => m.parent.remove(m));
+  viejas.forEach(g => g.dispose()); const vacios = []; g0.traverse(m => { if (m.type === 'Group' && !m.children.length && m !== g0) vacios.push(m); }); vacios.forEach(m => m.parent.remove(m));
   // el decorado no se mueve: sus posiciones se calculan una sola vez
   g0.updateMatrixWorld(true); g0.traverse(m => { if (m.isMesh) m.matrixAutoUpdate = false; });
+}
+// Reparte los tramos visibles en unas pocas ventanas contiguas; si hay más huecos que ventanas, se tapan los más pequeños
+function reparte(R, V, ve) {
+  const S = _lt.tr ??= []; S.length = 0; for (let k = 0; k < R.length; k++) { if (!ve(R[k])) continue; const q = R[k], u = S[S.length - 1]; if (u && u[1] === q.ini) u[1] = q.ini + q.n; else S.push([q.ini, q.ini + q.n]); }
+  while (S.length > V.length) { let m = 1e12, j = 0; for (let k = 1; k < S.length; k++) { const h = S[k][0] - S[k - 1][1]; if (h < m) { m = h; j = k; } } S[j - 1][1] = S[j][1]; S.splice(j, 1); } return S;
+}
+function actCintas(cam, F, alc = 1e9) { // F: lo que abarca la cámara; sin F, todo lo que haya a menos de «alc» metros
+  const W = J.W; if (!W?.cintas) return; const x = cam.position.x, y = cam.position.y, z = cam.position.z, B = _lt.bc ??= new THREE.Sphere(), fs = M3.cal.farS + 30, zoom = Math.max(1, 50 / (cam.fov || 50));
+  const ve = q => { const d = Math.sqrt((q.x - x) ** 2 + (q.y - y) ** 2 + (q.z - z) ** 2) - q.rad; if (d > alc || d > q.lej * zoom) return false; if (!F) return true; B.center.set(q.x, q.y, q.z); B.radius = q.rad; return F.intersectsSphere(B); }, so = q => (q.x - x) ** 2 + (q.z - z) ** 2 < (fs + q.rad) ** 2;
+  for (const { R, V, S } of W.cintas) { let t = reparte(R, V, ve); V.forEach((n, k) => { const q = t[k]; n.visible = !!q; if (q) n.geometry.setDrawRange(q[0], q[1] - q[0]); }); if (!S.length) continue; t = reparte(R, S, so); S.forEach((n, k) => { const q = t[k]; n.visible = !!q; n.hay = 0; if (q) { n.geometry.setDrawRange(q[0], 0); n.hay = q[1] - q[0]; } }); }
 }
 
 // Durante la pantalla de carga se compila y se sube a la gráfica todo lo que puede llegar a verse, para que no haya parones en carrera

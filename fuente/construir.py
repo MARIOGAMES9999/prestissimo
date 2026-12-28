@@ -12,6 +12,8 @@ leeJS = lambda: '\n'.join(f'// ═════════ {p.name} ════
 MODS = sorted(p.stem for p in REC.glob('mod_*.json'))
 VID = REC / 'videos'
 BAN = sorted(p.stem[4:] for p in REC.glob('son_*.mp3')) # bancos de sonido
+ENT = sorted((REC / 'entorno').glob('*.json')) # entorno real de cada circuito
+def entorno(d): (d / 'datos' / 'entorno').mkdir(parents=True, exist_ok=True); [shutil.copy(q, d / 'datos' / 'entorno' / q.name) for p in ENT for q in (p, p.with_suffix('.webp'))]
 def sonidos(d): (d / 'son').mkdir(exist_ok=True); [shutil.copy(REC / f'son_{k}.{x}', d / 'son' / f'{k}.{x}') for k in BAN for x in ('mp3', 'json')]
 limpia = lambda s: re.sub(r"\bdata:(?=[A-Za-z_$][\w$.]*[,}\s])", 'data: ', s)
 tres = limpia((REC / 'three.js').read_text().replace('</script', '<\\/script')); js = limpia(leeJS()); css = (SRC / 'estilo.css').read_text() + (SRC / 'estilo2.css').read_text(); plant = (SRC / 'plantilla.html').read_text()
@@ -19,6 +21,7 @@ tres = limpia((REC / 'three.js').read_text().replace('</script', '<\\/script'));
 def incrustado(red='', mods=True):
     d = [f"DATOS[{json.dumps(p.stem)}]='data:image/{'webp' if p.suffix == '.webp' else 'jpeg'};base64,{b64(p)}';" for p in IMG]
     d += [f"DATOS.trees_img=DATOS.trees;DATOS.trees={(REC / 'trees.json').read_text()};"] + [f"DATOS.{n}={(REC / (n + '.json')).read_text()};" for n in ('sky', 'car', 'circuitos', *(MODS if mods else []))]
+    if mods: d += [f"DATOS['ent_{p.stem}']={p.read_text()};DATOS['sat_{p.stem}']='data:image/webp;base64,{b64(p.with_suffix('.webp'))}';" for p in ENT]
     if mods: d += [f"DATOS['son_{k}']={(REC / f'son_{k}.json').read_text()};DATOS['sonm_{k}']='{b64(REC / f'son_{k}.mp3')}';" for k in BAN]
     fu = ''.join(f"@font-face{{font-family:'{f}';font-weight:{w};font-style:{st};font-display:swap;src:url(data:font/woff2;base64,{b64(REC / (a + '.woff2'))}) format('woff2')}}\n" for f, w, st, a in [('Barlow Condensed', 600, 'normal', 'barlow-condensed-latin-600-normal'), ('Barlow Condensed', 800, 'italic', 'barlow-condensed-latin-800-italic'), ('Barlow', 500, 'normal', 'barlow-latin-500-normal'), ('Barlow', 700, 'normal', 'barlow-latin-700-normal')])
     return plant.replace('/*FUENTES*/', fu).replace('/*ESTILO*/', css).replace('<!--MOTOR-->', '<script>' + tres + '</script>').replace('<!--DATOS-->', '<script>const DATOS={};\n' + '\n'.join(d) + '</script>' + red).replace('/*JUEGO*/', js)
@@ -67,7 +70,7 @@ INSTALABLE = """<link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Prestissimo">
-<meta name="description" content="Juego de carreras 3D gratis en el navegador: 18 coches, 45 circuitos reales, retos diarios y multijugador.">"""
+<meta name="description" content="Juego de carreras 3D gratis en el navegador: 18 coches, MotoGP, 58 circuitos reales, retos diarios y multijugador.">"""
 
 def instalable():
     """Lo que necesita la edición web para instalarse y funcionar sin conexión"""
@@ -101,7 +104,7 @@ def web():
     h = re.sub(r'<style>.*?</style>', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@500;700&display=swap">\n<link rel="stylesheet" href="estilo.css">', plant, flags=re.S)
     h = h.replace('<!--MOTOR-->', '<script src="three.js"></script>').replace('<!--DATOS-->', '<script>const DATOS = ' + json.dumps(D, indent=1) + ';</script>').replace('<script>\n/*JUEGO*/\n</script>', '<script src="juego.js"></script>'); h = h.replace('<!--INSTALABLE-->\n', ''); (WEB / 'index.html').write_text(h)
     if VID.exists(): shutil.copytree(VID, WEB / 'videos', dirs_exist_ok=True)
-    sonidos(WEB)
+    sonidos(WEB); entorno(WEB)
     F = [p for p in WEB.rglob('*') if p.is_file()]; print('web/', len(F), 'archivos,', round(sum(p.stat().st_size for p in F) / 1e6, 2), 'MB; mayor:', max(F, key=lambda p: p.stat().st_size).name, round(max(p.stat().st_size for p in F) / 1e6, 2), 'MB')
 
 import subprocess, sys, tempfile
@@ -115,4 +118,4 @@ _n = re.findall(r'^(?:async )?(?:function|const|let) ([A-Za-z0-9_]+)', js, re.M)
 if _d: sys.exit('Nombres repetidos: ' + ', '.join(_d))
 h = incrustado(); (R / 'index.html').write_text(h); print('index.html', round(len(h.encode()) / 1e6, 2), 'MB'); web()
 if (REC / 'trystero' / 'conexion.js').exists():
-    ABI.mkdir(exist_ok=True); a = incrustado('<script>' + (REC / 'trystero' / 'conexion.js').read_text().replace('</script', '<\\/script') + '</script>', False); shutil.rmtree(ABI / 'datos', True); (ABI / 'datos').mkdir(); [shutil.copy(REC / f'{m}.json', ABI / 'datos' / f"{m.replace('_', '-')}.json") for m in MODS]; VID.exists() and shutil.copytree(VID, ABI / 'videos', dirs_exist_ok=True); shutil.rmtree(ABI / 'son', True); sonidos(ABI); a = a.replace('<!--INSTALABLE-->', INSTALABLE); instalable(); (ABI / 'index.html').write_text(a); print('abierta/index.html', round(len(a.encode()) / 1e6, 2), 'MB')
+    ABI.mkdir(exist_ok=True); a = incrustado('<script>' + (REC / 'trystero' / 'conexion.js').read_text().replace('</script', '<\\/script') + '</script>', False); shutil.rmtree(ABI / 'datos', True); (ABI / 'datos').mkdir(); [shutil.copy(REC / f'{m}.json', ABI / 'datos' / f"{m.replace('_', '-')}.json") for m in MODS]; VID.exists() and shutil.copytree(VID, ABI / 'videos', dirs_exist_ok=True); shutil.rmtree(ABI / 'son', True); sonidos(ABI); entorno(ABI); a = a.replace('<!--INSTALABLE-->', INSTALABLE); instalable(); (ABI / 'index.html').write_text(a); print('abierta/index.html', round(len(a.encode()) / 1e6, 2), 'MB')
