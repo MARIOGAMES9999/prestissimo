@@ -25,6 +25,7 @@ Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switc
 
 ## Versiones
 
+- V3.4 (28/12/2026): los rivales y tú aceleráis igual con el mismo coche (batería, DRS, combustible, turbo y rebufo con las mismas reglas); batería y DRS automáticos, que se pueden quitar en las ayudas; los rivales más rápidos se abren y adelantan en recta.
 - V3.3 (28/12/2026): instalación desde el menú, con el juego entero descargado, sin conexión y con actualizaciones que solo bajan lo que cambia; calidad Máxima, con cielos y suelos en alta definición, para quien lo tenga descargado.
 - V3.2 (28/12/2026): en la sala se ve si alguien anda por el menú, el garaje o Mánager; avisos de mensajes en cualquier pantalla; mientras se está en una sala no se puede empezar otra carrera sin abandonarla; arreglado el cambio de modo al crear una segunda sala.
 - V3.1 (28/12/2026): arreglada la conexión en línea. Si dos redes no permiten la conexión directa, los datos pasan por una conexión de reserva; si la directa se corta en plena carrera, la reserva toma el relevo; y los avisos dicen qué ocurre de verdad, con un botón para actualizar el juego.

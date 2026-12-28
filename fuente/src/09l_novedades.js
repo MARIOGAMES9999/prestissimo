@@ -3,6 +3,11 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '3.4', fecha: '2026-12-28', img: 'nov_3_4', titulo: 'De igual a igual', lema: 'Mismo coche, misma aceleración. Y ahora también se adelanta en la recta.', accion: ['Correr una carrera', () => { cierraNov(); entraModo('carrera'); }], puntos: [
+    ['La misma aceleración', 'Los rivales usaban la batería y el DRS solos, y en Simulación no cargaban con el combustible. Ahora todos corren con las mismas reglas.'],
+    ['Batería y DRS automáticos', 'Se usan solos en las rectas, igual que hacen ellos. Si prefieres pulsar tú los botones, quítalos en Ayudas a la conducción.'],
+    ['Te adelantan en la recta', 'Si un rival llega más rápido, se abre a un lado y te pasa sin levantar el pie, en vez de quedarse detrás hasta la frenada.'],
+  ] },
   { v: '3.3', fecha: '2026-12-28', img: 'nov_3_3', titulo: 'Instala el juego', lema: 'Entero en tu equipo, con su icono y en alta definición.', accion: ['Ver cómo se instala', () => { cierraNov(); abreInstala(); }], puntos: [
     ['Desde el propio menú', 'Entra en «Instalar el juego» y tendrás Prestissimo aparte, en su ventana y con su icono.'],
     ['Todo descargado', 'Baja una sola vez y ya no espera a internet: puedes jugar sin conexión. Las actualizaciones solo traen lo que cambia.'],
