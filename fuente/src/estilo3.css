@@ -197,3 +197,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{touch-action:manip
 .conmandoUI .tira .mf,.conmandoUI #circuitos .mf{outline:4px solid #fff!important;outline-offset:-4px;box-shadow:inset 0 0 0 7px var(--ac)!important}.conmandoUI .tira .mf{background:linear-gradient(#5d6671,#343b43);color:#fff}
 @media(max-height:780px) and (min-width:901px){.conmandoUI #oyeQ{display:none}}
 .conmandoUI .tiF.mf,.conmandoUI .tiF.mf:focus-visible{position:absolute;z-index:4;outline-offset:-3px;box-shadow:none!important;background:var(--ac);color:var(--acT)}
+/* boxes con el mando */
+#hBot [data-b]{display:grid;justify-items:center;align-content:center;gap:3px;padding-block:5px;line-height:1}#hBot [data-b][hidden]{display:none}#hBot [data-b]::before{content:attr(data-b);display:grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#f6f6f3;color:#14161a;font:700 14px/1 var(--fc)}
+#hPit.man #pitComp u,.tactil #pitComp u{display:none}#pitComp u{text-decoration:none}#hPit.pleg #pitComp,#hPit.pleg .fila{display:none}#hPit #pitAyu{justify-content:center;flex-wrap:wrap;gap:4px 14px;font-size:16px;color:#d5d7d8;align-items:center}#hPit #pitAyu[hidden]{display:none}#pitAyu b{font-weight:600;color:#fff}#pitAyu i{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-right:6px;padding:0 6px;border-radius:12px;background:#f6f6f3;color:#14161a;font:700 15px/1 var(--fc)}
+#hPit .pf{position:relative;z-index:1;outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px #0c0e11,0 0 0 9px var(--ac)}#hPit.man{gap:12px}#hPit.man.pleg{gap:7px}
+#hPit #pitComp [aria-pressed=true] i{box-shadow:0 0 0 2px #16181b}
+@media(min-width:901px){body:has(#muro:not([hidden])) #mnB{left:14px;right:auto;bottom:70px;transform:none}}

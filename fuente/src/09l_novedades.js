@@ -8,7 +8,8 @@ const NOVEDADES = [
     ['Lo que señalas es lo que eliges', 'Con la cruceta, el coche y el circuito cambian al momento. Pulsa A y pasas al siguiente paso.'],
     ['Siempre sabes dónde estás', 'Al cambiar de pestaña desaparecía el recuadro que marca la opción elegida. Ya no.'],
     ['Menos pasos', 'Las vueltas y los rivales se eligen en una cuadrícula, y la fila de coches tiene flechas a los lados, también para el ratón de siempre.'],
-    ['El minijuego de boxes', 'El botón Apretar del Mánager no respondía a la A del mando. Ahora sí.'],
+    ['Boxes con la cruceta', 'Arriba pide la parada y abre el panel. Eliges neumáticos, combustible y reparación con la cruceta, A marca y B lo cierra. También puedes pedirla desde la pausa, y funciona a pantalla partida.'],
+    ['El mando no se duerme', 'Ahora responde mientras el coche entra solo en boxes, durante la parada y con la IA al volante. Y también en el minijuego de boxes del Mánager.'],
   ] },
   { v: '4', fecha: '2026-12-29', img: 'nov_4', titulo: 'Al podio', lema: 'Rivales con ideas propias, un torneo cada domingo, tu escudería en cualquier carrera y el juego entero con otra cara.', accion: ['Ver el torneo del domingo', () => { cierraNov(); entraModo('torneo'); }], puntos: [
     ['Rivales imprevisibles', 'Ya no van sobre raíles: cada piloto apura, se abre, cierra la puerta o busca otra trazada, y de vez en cuando se pasa de frenada.'],
