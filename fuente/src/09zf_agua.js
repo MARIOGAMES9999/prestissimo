@@ -28,9 +28,13 @@ function iniciaClima() {
   const r0 = a.plan?.r0 || 0; J.cl = { r: r0, m: a.mojado, k: r0 ? 1 : 0, kE: -1, tE: 0, ob: r0, ev, aviso: 0, base: { ...(a.base || AMBIENTES.cambiante) }, lluvia: AMBIENTES.lluvia }; a.r = r0; aplicaClima(J.cl, 0);
 }
 function clima(dt, corre) {
-  const L = J.cl; if (!L || !corre || J.q?.tipo === 1) return; const t = J.tCar; let ob = 0, nub = 0; const cae = s => L.ev.reduce((v, [i, f, q]) => s > i && s < f ? q : v, 0);
+  const L = J.cl; if (!L || !corre || J.q?.tipo === 1) return; if (J.red?.gT) { /* en línea, a pasos iguales y con la hora de la salida: todos tienen la misma agua aunque un equipo vaya a tirones */ const t = (ahora() - J.red.gT) / 1000; let n = 0; L.tc ??= 0; while (L.tc + .1 <= t && n++ < 900) { L.tc += .1; pasoCielo(L, .1, L.tc); } } else pasoCielo(L, dt, J.tCar);
+  if (L.m > .3) logroPend.lluvia = 1; aplicaClima(L, dt); if ((L.tG = (L.tG || 0) - dt) < 0) { L.tG = 1; cadaJ(avisaGoma); }
+}
+function pasoCielo(L, dt, t) {
+  let ob = 0, nub = 0; const cae = s => L.ev.reduce((v, [i, f, q]) => s > i && s < f ? q : v, 0);
   for (const [i, f, q] of L.ev) { if (t > i && t < f) ob = q; if (t > i - 38 && t < f + 12) nub = 1; if (i > 0 && !L['v' + i]) { const an = cae(i - 1); if (!an && t > i - 40 || an && t > i) { L['v' + i] = 1; radio(an ? esFloja(q) ? 'La lluvia afloja. Pronto bastarán los intermedios.' : 'La lluvia aprieta. Harán falta los de lluvia extrema.' : esFloja(q) ? 'Se acerca una lluvia floja, en menos de un minuto. Con intermedios bastará.' : 'Se acerca una lluvia fuerte, en menos de un minuto. Hará falta lluvia extrema.'); } } if (!L['s' + i] && t > f && !cae(f + 1)) { L['s' + i] = 1; radio('Deja de llover. La pista se irá secando.'); } }
-  L.ob = ob; L.r += clamp(ob - L.r, -dt / 16, dt / 18); L.k += clamp(nub - L.k, -dt / 26, dt / 26); pasoAgua(L, dt); if (L.m > .3) logroPend.lluvia = 1; aplicaClima(L, dt); if ((L.tG = (L.tG || 0) - dt) < 0) { L.tG = 1; cadaJ(avisaGoma); }
+  L.ob = ob; L.r += clamp(ob - L.r, -dt / 16, dt / 18); L.k += clamp(nub - L.k, -dt / 26, dt / 26); pasoAgua(L, dt);
 }
 function aplicaClima(L, dt) { // del estado del cielo a lo que se ve y se pisa
   const a = J.amb; a.mojado = L.m; a.r = L.r; a.lluvia = L.r > .12 || L.m > .5 ? 1 : 0; UNI.uMojado.value = smooth(0, .85, L.m); J.luces = a.noche || L.r > .2 || L.k > .8 ? 1 : 0; if (J.faros?.[0]) J.faros[0].visible = !!J.luces; J.F.lluviaM.visible = L.r > .02; J.F.lluvia.uI.value = L.r;

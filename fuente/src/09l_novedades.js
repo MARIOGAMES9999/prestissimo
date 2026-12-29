@@ -7,10 +7,10 @@ const NOVEDADES = [
     ['La pista, en porcentaje', 'Bajo el mapa verás «100 % seca» o «Mojada 35 %», si sube o baja, y el neumático que toca. El agarre cae a la vez que sube el agua, sin sustos.'],
     ['Lluvia floja y lluvia fuerte', 'Hasta el 20 % aguantan los de seco. Entre el 20 y el 64 %, intermedios. Por encima, lluvia extrema. Al secarse, al revés.'],
     ['Tiempo aleatorio', 'Puede empezar seco o lloviendo, cambiar varias veces o no cambiar nunca. Tus rivales tampoco lo saben seguro.'],
-    ['Antes de salir, con tu equipo', 'Unos segundos para ver la previsión y elegir neumáticos, estrategia, combustible y reglajes.'],
+    ['Antes de salir, con tu equipo', 'Unos segundos para ver la previsión y elegir neumáticos, estrategia, combustible y reglajes. También en línea, donde se sale cuando todos están listos, y a pantalla partida, cada uno con su mando.'],
     ['Frenadas que se adaptan', 'La línea de frenada se recalcula con la lluvia, el tipo de neumático, su desgaste y los daños. Y el desgaste ahora quita más agarre.'],
     ['Tu box, bien señalado', 'Flechas en el suelo hasta tu plaza. Si te pasas, mantén el freno para dar marcha atrás: la cámara sube para que lo veas todo.'],
-    ['Mapa que te sigue', 'Elige entre el circuito entero o un mapa ampliado que gira contigo, con las zonas de frenada en rojo. Tócalo, o usa la K o la cruceta izquierda.'],
+    ['Mapa que te sigue', 'Ahora va ampliado, gira contigo y marca en rojo las zonas de frenada. Si prefieres el circuito completo, ponlo en los ajustes; también cambia al tocarlo, con la K o con la cruceta izquierda.'],
     ['Música de carrera', 'En la pista solo suenan temas con ritmo. La clásica se queda para el menú, salvo que la pongas tú.'],
   ] },
   { v: '4.1', fecha: '2026-12-29', img: 'nov_4_1', titulo: 'Un ratón en tu mando', lema: 'Elegir coche, circuito y ajustes con el mando es ahora mucho más fácil.', accion: ['Probarlo en el garaje', () => { cierraNov(); entraModo('carrera'); pestana('coche'); }], puntos: [

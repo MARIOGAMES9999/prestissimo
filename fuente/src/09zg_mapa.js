@@ -1,6 +1,6 @@
 // ───────────────────────── Mapa: entero, o ampliado alrededor de tu coche y girando contigo ─────────────────────────
 // Debajo lleva siempre el estado de la pista: seca, mojada y qué neumático pide
-CFG.mapa = CFG.mapa === 'cerca' ? 'cerca' : 'todo'; CFG.mapaF ??= 1; const ALTM = 424; // ancho 360: mapa cuadrado y, debajo, la banda del estado de la pista
+if (!CFG.mapaS) { CFG.mapaS = 1; CFG.mapa = 'cerca'; } CFG.mapa = CFG.mapa === 'todo' ? 'todo' : 'cerca'; CFG.mapaF ??= 1; /* de serie, el que te sigue */ const ALTM = 424; // ancho 360: mapa cuadrado y, debajo, la banda del estado de la pista
 function cambiaMapa(v) { CFG.mapa = typeof v === 'string' ? v : CFG.mapa === 'cerca' ? 'todo' : 'cerca'; guarda(); pintaAjMapa(); if (J.T && ['carrera', 'pausa'].includes(J.estado)) { J.mAng = null; minimapa(); if (J.estado === 'carrera' && nJug() < 2) mensaje('', CFG.mapa === 'cerca' ? 'Mapa ampliado' : 'Mapa completo', .9); } }
 function pintaAjMapa() { for (const k of ['z', 'z2']) { const s = $(k + '-mapa'), f = $(k + '-mapaF'); if (s) s.value = CFG.mapa; if (f) f.checked = !!CFG.mapaF; } }
 function trazosMapa(T) {
@@ -9,8 +9,9 @@ function trazosMapa(T) {
   if (T.pit) { const P = T.pit; for (let o = 0; o <= P.n; o += 4) { const g = P.pt(o, o < P.tA || o > P.tB ? T.hw : P.wo + 4), r = P.pt(o, lineaPit(P, T.hw, o, -1, T.ds) * P.sg); o ? pp.lineTo(X(g[0]), Z(g[2])) : pp.moveTo(X(g[0]), Z(g[2])); o ? pw.lineTo(r[0], r[2]) : pw.moveTo(r[0], r[2]); } } return { X, Z, p, w, pp, pw, zn: -1 };
 }
 function frenosMapa(M, T) { const X = J.lin; if (!CFG.mapaF || !X) return null; if (M.zn !== X.n || M.zx !== X) { M.zn = X.n; M.zx = X; const w = new Path2D(), p = new Path2D(), q = Math.max(1, Math.round(4 / T.ds)); for (const [i0, n] of X.z) for (let k = 0; k <= n + q; k += q) { const i = mod(i0 + Math.min(k, n), T.N), x = T.px[i], z = T.pz[i]; if (k) { w.lineTo(x, z); p.lineTo(M.X(x), M.Z(z)); } else { w.moveTo(x, z); p.moveTo(M.X(x), M.Z(z)); } } M.fw = w; M.fp = p; } return M; }
-function minimapa() {
-  const cv = $('hMapa'), g = cv.getContext('2d'), T = J.T, M = J.mapa ??= trazosMapa(T); g.clearRect(0, 0, 360, ALTM); g.lineJoin = 'round'; g.lineCap = 'butt'; if (CFG.mapa === 'cerca' && J.yo) mapaCerca(g, M, T); else mapaTodo(g, M, T); bandaPista(g, cv);
+const mapaSigue = () => CFG.mapa === 'cerca' && !J.q?.gar; // en el garaje interesa ver a todos
+function minimapa(entero) {
+  const cv = $('hMapa'), g = cv.getContext('2d'), T = J.T, M = J.mapa ??= trazosMapa(T); g.clearRect(0, 0, 360, ALTM); g.lineJoin = 'round'; g.lineCap = 'butt'; if (entero !== 1 && mapaSigue() && J.yo) mapaCerca(g, M, T); else mapaTodo(g, M, T); bandaPista(g, cv);
 }
 function mapaTodo(g, M, T) {
   const { X, Z, p } = M, yo = J.yo; g.lineWidth = 13; g.strokeStyle = 'rgba(20,22,25,.72)'; g.stroke(p); g.lineWidth = 6; g.strokeStyle = J.vsc ? '#ffb21d' : '#f4f4f1'; g.stroke(p); if (frenosMapa(M, T)) { g.strokeStyle = '#ff4a3d'; g.lineWidth = 6; g.stroke(M.fp); }
