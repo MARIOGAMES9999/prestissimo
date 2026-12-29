@@ -3,6 +3,12 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '3.7', fecha: '2026-12-29', img: 'nov_3_7', titulo: 'La pole se gana', lema: 'Clasificación nueva de principio a fin, y más de dos horas y media de música.', accion: ['Probar la clasificación', () => { cierraNov(); CFG.clasif = CFG.clasif || 2; guarda(); pintaClasif(); entraModo('carrera'); }], puntos: [
+    ['Q1, Q2 y Q3 de verdad', 'Los 22 coches salen, calientan, lanzan su vuelta y vuelven a boxes. Hay tráfico, banderas, pista que mejora y seis eliminados en cada corte.'],
+    ['O una vuelta lanzada', 'Una sola oportunidad contra el fantasma de quien va primero en cada momento. Puede cambiar de coche varias veces en la misma vuelta.'],
+    ['Tu garaje', 'Elige neumáticos y cuándo salir, mira a los rivales por televisión y acelera el reloj. También puedes rebobinar, y tú decides si eso anula la vuelta.'],
+    ['52 temas de música', 'Sintetizadores, rock, funk, latina, cine y hasta clásica a toda prisa. Elige tus estilos en Música, que ahora también se abre bien desde la pausa.'],
+  ] },
   { v: '3.6', fecha: '2026-12-28', img: 'nov_3_6', titulo: 'Se desata el caos', lema: 'Poderes en la pista, momentos de infarto y tu propio resumen de televisión.', accion: ['Jugar en modo Caos', () => { cierraNov(); entraModo('caos'); }], puntos: [
     ['Modo Caos', 'Recoge cápsulas y usa nueve poderes: turbo, escudo, aceite, onda, cohete, apagón, fantasma, imán y barro. Tú solo, a pantalla partida o por internet.'],
     ['Momentos', 'Quince situaciones límite ya montadas: la última vuelta en Monza, sin alerón en Silverstone, el diluvio en Interlagos… Tres estrellas en cada una.'],

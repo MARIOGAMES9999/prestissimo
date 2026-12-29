@@ -140,8 +140,9 @@
         <label>Neumáticos y combustible<select id="desgaste"><option value="no">Sin desgaste</option><option value="real">Desgaste real</option><option value="x4">Desgaste x4</option><option value="x10">Desgaste x10</option></select></label>
         <label>Salgo con<select id="comp"><option value="auto">Lo que diga el equipo</option><option value="B">Blandos</option><option value="M">Medios</option><option value="D">Duros</option><option value="I">Intermedios</option><option value="L">Lluvia</option></select></label>
       </div>
+      <fieldset class="soloCarrera clF"><legend>Clasificación</legend><div class="seg" id="clS" role="group" aria-label="Clasificación"></div><p class="nota" id="clN"></p>
+        <div id="clO" class="fila dos"><label id="clDL">Duración de cada tanda<select id="clDur"><option value="corta">Corta: lo justo para un intento o dos</option><option value="media">Media: la mitad de la oficial</option><option value="real">Oficial: 18, 15 y 13 minutos</option></select></label><label class="clFa"><input type="checkbox" id="clFan"> Fantasma de quien va primero</label><label class="clFa"><input type="checkbox" id="clReb"> Rebobinar anula la vuelta</label></div></fieldset>
       <fieldset class="ayudas soloCarrera conPit"><legend>Reglas de carrera</legend>
-        <label><input type="checkbox" id="x-clasif"> Clasificación previa</label>
         <label><input type="checkbox" id="x-obligatoria"> Parada obligatoria</label>
         <label><input type="checkbox" id="x-dano"> Daños</label>
         <label><input type="checkbox" id="x-averias"> Averías y coche de seguridad virtual</label>
@@ -238,7 +239,7 @@
       <p class="nota">¿Algo falla? <button id="datInf" class="enl">Copiar informe técnico</button></p>
       <h3>Créditos</h3>
       <p id="creditos">Juego de aficionado, sin relación con la Fórmula 1, la FIA, MotoGP, Dorna ni los equipos o pilotos que aparecen: sus nombres se usan solo para identificarlos, y su nivel y sus sueldos son estimaciones del juego · Trece coches, la moto, pilotos y mecánicos: modelos propios hechos con Blender · Coche base de los demás: Car Concept © DGG/Khronos, CC BY 4.0 · Cielos, texturas y árboles: Poly Haven, CC0 · Trazados: f1-circuits (MIT) y © colaboradores de OpenStreetMap, ODbL · Edificios, bosques, agua y calles: OpenStreetMap a través de OpenFreeMap · Color del terreno: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a>, de EOX IT Services GmbH (contiene datos modificados de Copernicus Sentinel de 2016 y 2017), CC BY 4.0 · Relieve: Terrain Tiles · three.js · Conexión directa de la edición abierta: Trystero (MIT). Las marcas de las vallas y los patrocinadores son inventados.</p>
-      <p id="credMus"></p>
+      <details class="credS" id="credMus"></details>
       <details class="credS"><summary id="credN"></summary><p class="nota">Grabaciones de freesound.org con licencia Creative Commons, obtenidas del conjunto de datos abierto LAION. Están recortadas, limpiadas de ruido de fondo y convertidas en bucles por régimen de motor.</p><ul id="credSon"></ul></details>
     </aside>
   </section>
@@ -252,7 +253,7 @@
   <div id="hProg" hidden></div><div id="hNom" hidden></div><div id="hRed" hidden></div>
   <div id="hChat" hidden><b>Mientras cargan los demás</b><div id="hChL"></div><form id="hChF"><input type="text" id="hChI" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="Escribe un mensaje" aria-label="Mensaje para la sala"><button>Enviar</button></form></div>
   <div id="hPos"><b id="hP">1</b><span id="hPt"></span><b id="hV"></b><span id="hVt"></span><p id="hAvi" hidden>Límites<i></i><i></i><i></i></p></div>
-  <ol id="hTabla"></ol>
+  <ol id="hTabla"></ol><ol id="qTor" hidden aria-label="Tiempos"></ol>
   <div id="hTiempos"><span>Vuelta</span><b id="hAct">0:00,000</b><span>Última</span><b id="hUlt">–</b><span>Mejor</span><b id="hMej">–</b><em id="hDel"></em><p id="hSec"><i></i><i></i><i></i></p></div>
   <canvas id="hMapa" width="360" height="360"></canvas>
   <canvas id="hCuad" width="560" height="400"></canvas>
@@ -278,12 +279,22 @@
 <button type="button" id="verNueva" hidden></button>
 <section id="instala" class="velo" role="dialog" aria-modal="true" aria-label="Instalar el juego" hidden><div class="caja grande"><div id="insC"></div><button id="insX" class="sec">Cerrar</button></div></section>
 <button id="musAv" type="button" hidden aria-label="Suena ahora. Abrir la música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.200A3.500 3.500 0 1 0 11 17.500V7h7V3z" fill="currentColor"/></svg><span></span></button>
+<div id="qFan" hidden aria-hidden="true"></div>
+<section id="qGar" hidden aria-label="Garaje">
+  <header><b id="qgN"></b><strong id="qgR"></strong><span id="qgS"></span><div class="seg" id="qgV" role="group" aria-label="Velocidad del reloj"></div><button type="button" id="qgX" class="sec">Pausa</button></header>
+  <ol id="qgT" aria-label="Tiempos"></ol>
+  <div id="qgC"><b id="qgF"></b><div class="seg" id="qgK" role="group" aria-label="Cámara"></div><div class="seg"><button type="button" id="qgA">Realización</button><button type="button" id="qgB">Tu garaje</button></div></div>
+  <div id="qgM" role="log" aria-label="Lo último"></div>
+  <aside id="qgP" aria-label="Tu coche"></aside>
+</section>
+<section id="qRes" class="velo" role="dialog" aria-modal="true" aria-label="Clasificación" hidden><div class="caja grande" id="qrC"></div></section>
 <section id="musica" class="velo" role="dialog" aria-modal="true" aria-label="Música" hidden><div class="caja" id="mzCaja">
   <h2>Música</h2>
   <div class="mzS"><div><b id="mzT"></b><span id="mzA" role="status"></span></div><button id="mzAn" class="sec" type="button" aria-label="Tema anterior">‹</button><button id="mzSi" class="sec" type="button" aria-label="Tema siguiente">›</button></div>
   <label class="desl">Volumen de la música<input type="range" id="mzV" min="5" max="100"></label>
   <h3>Al empezar la carrera</h3><div class="seg" id="mzC" role="group" aria-label="Música al empezar la carrera"></div><p class="nota" id="mzN" role="status"></p>
-  <h3>Temas</h3><p class="nota">Pulsa uno para oírlo y desmarca los que no quieras.</p><div id="mzL"></div>
+  <h3>Estilos</h3><div id="mzE" role="group" aria-label="Estilos de música"></div>
+  <details id="mzD"><summary id="mzQ"></summary><p class="nota">Pulsa uno para oírlo y desmarca los que no quieras.</p><div id="mzL"></div></details>
   <p class="nota" id="mzCr"></p>
   <div class="fila dos"><button id="mzOn" type="button"></button><button id="mzX" class="cta" type="button">Listo</button></div>
 </div></section>
@@ -297,6 +308,7 @@
   <h2 id="pausaT">En pausa</h2>
   <button id="pSeguir" class="cta">Seguir</button>
   <button id="pRei" class="sec">Reiniciar</button>
+  <button id="pQ" class="sec" hidden>Volver al garaje</button>
   <button id="pIA" class="sec">Que conduzca la IA</button>
   <button id="fRetar" class="sec" hidden>Retar a alguien con mi vuelta</button><textarea id="retoTx" rows="3" readonly hidden aria-label="Enlace del reto"></textarea>
   <div class="fila dos"><button id="pRepl" class="sec">Repetición</button><button id="pFoto" class="sec">Modo foto</button><button id="pTele" class="sec">Telemetría</button><button id="pCtl" class="sec">Controles</button></div>

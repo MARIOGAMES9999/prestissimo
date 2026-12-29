@@ -18,13 +18,13 @@ const distEntrada = c => { const P = J.T.pit, o = P.of[c.idx]; return o >= 0 && 
 // Lógica común a todos los coches, 60 veces por segundo
 function logicaBoxes(c, dt, corre) {
   const P = J.T.pit; if (c.golpe > (c.gP || 0) && c.golpe > 2.2) { dana(c, c.golpe, c.golpeF !== false); danoSim(c, c.golpe); } c.gP = c.golpe; if (!P || !corre) return; const o = P.of[c.idx];
-  if (c.parada) return pasoParada(c, dt);
+  if (c.parada) return c.parada.q ? 0 : pasoParada(c, dt);
   if (c.yo && !J.iaYo) return boxesJugador(c, dt, o);
   const ia = c.ia; if (!ia) return; if (ia.pit === 3 && ia.llega) { ia.llega = false; const pide = c.yo && J.pidePit; if (c.yo) { J.pidePit = false; actPitUI(); } iniciaParada(c, pide ? ordenJugador(c) : c.mPit ? ordenMuro(c) : ordenIA(c)); return; }
   if (ia.falla) { ia.falla = false; ia.pit = 1; }
   // ¿toca parar? se decide al pasar por el último tercio de la vuelta
   if (c.g?.mia && J.ev?.tipo === 'man') { if (c.mPit && ia.pit === 0 && !c.fin && !c.averia && J.fase === 'carrera') { const d = distEntrada(c); if (d > 240 && d < J.T.L * .75) ia.pit = 1; } return; }
-  if (J.momento && !(c.yo && J.pidePit)) return;
+  if (J.q || J.momento && !(c.yo && J.pidePit)) return;
   if (ia.pit === 0 && !c.fin && J.fase === 'carrera' && !c.averia && (!c.yo || J.iaYo)) { ia.tE = (ia.tE || Math.random()) - dt; if (ia.tE < 0) { ia.tE = 1; const V = J.vTot, resta = V ? V - c.vuelta - (c.idx / J.T.N) : 99, d = distEntrada(c); if (d > 320 && d < J.T.L * .6 && (!V || resta > 1.02)) { const m = J.amb.mojado || 0, u = Math.max(...c.uso), seco = 'BMD'.includes(c.comp), pr = J.cl ? J.cl.r : m; const mal = seco && m > .3 + ia.audaz * .15 && pr > .1 || !seco && m < .1 + ia.audaz * .06 && pr < .05; if (c.plan.length && (c.vuelta + 1 >= c.plan[0] || J.vsc && !J.vsc.fin && c.plan[0] - c.vuelta <= 3) || u > .78 && resta > 1.3 || J.mult && vueltasComb(c) < 1.35 && resta > vueltasComb(c) - .2 || mal || c.alaRota || c.danos > .5 || c.yo && J.pidePit) ia.pit = 1; } } }
 }
 const compPrevisto = c => ordenIA({ ...c, plan: [...c.plan || []] }).comp; // lo que montaría, sin gastar su plan
@@ -32,6 +32,7 @@ function ordenIA(c) { const V = J.vTot, resta = V ? Math.max(1, V - c.vuelta - .
 function ordenJugador(c) { const o = J.orden, i = ordenIA({ ...c, plan: [] }); return { comp: o.comp === 'auto' ? i.comp : o.comp === 'no' ? null : o.comp, comb: J.mult ? (o.comb === 1 ? i.comb : o.comb === 2 ? 1 : c.comb) : 1, rep: !!o.rep }; }
 const DUR = { f1: [2.3, 7], lmh: [6, 11], gt3: [6.4, 12], f67: [9, 12], kart: [5, 5], camion: [11, 16] };
 function iniciaParada(c, ord) {
+  if (J.q) return llegaGarajeQ(c);
   const P = J.T.pit, [dN, dC] = DUR[c.ficha.forma] || [8, 12], dc = Math.max(0, ord.comb - c.comb), gol = Math.max(0, (Math.random() - .86) * 14); const durN = ord.comp ? dN + (c.fBox || 0) + Math.random() * .7 + (gol > .5 ? gol : 0) : 0, durC = J.mult && dc > .02 ? .8 + dc * dC : 0, durR = ord.rep && (c.danos > .04 || c.alaRota) ? 2.5 + c.danos * 9 + (c.alaRota ? 4 : 0) : 0; c.parada = { t: 0, ord, durN, durC, durR, dur: Math.max(.6, durN, durC, durR), c0: c.comb, x0: c.x, z0: c.z, psi0: c.psi, gol: gol > .5, tp: 0 }; if (c.pen > 0) { c.parada.t = -c.pen; c.parada.pen = c.pen; c.penCum = (c.penCum || 0) + c.pen; c.pen = 0; if (c.yo) radio(`Cumplimos los ${c.parada.pen} segundos de sanción. Nadie toca el coche todavía.`); } c.u = c.v = c.r = c.ax = c.ay = 0; c.w = [0, 0, 0, 0]; c.paradas++; c.limitador = P.lim; c.marcha = 0; c.gas = 0; c.freno = 1;
   if (c.yo) { logro('box'); radio(ord.comp ? `Montamos ${COMP[ord.comp].n.toLowerCase()}.` : 'Sin cambio de neumáticos.'); CFG.est ??= {}; CFG.est.paradas = (CFG.est.paradas || 0) + 1; }
 }
@@ -46,16 +47,16 @@ function pasoParada(c, dt) {
 }
 // ── Jugador: con ayuda, el coche entra, para y sale solo; sin ayuda hay limitador, sanción y parada manual ──
 function boxesJugador(c, dt, o) {
-  const P = J.T.pit, T = J.T, dentro = o >= 0 && c.d * P.sg > T.hw + .6; if (!P || J.fase === 'quali' || CFG.modo === 'derrape' || CFG.modo === 'elim') { if (c.enPit && !J.iaPit) entregaIA(c, 2, -1); if (J.iaPit && c.ia && c.ia.pit === 0) devuelve(c); return; }
+  const P = J.T.pit, T = J.T, dentro = o >= 0 && c.d * P.sg > T.hw + .6; if (!P || CFG.modo === 'derrape' || CFG.modo === 'elim') { if (c.enPit && !J.iaPit) entregaIA(c, 2, -1); if (J.iaPit && c.ia && c.ia.pit === 0) devuelve(c); return; }
   if (J.iaPit) { const ia = c.ia; if (ia.pit === 3 && ia.llega) { ia.llega = false; iniciaParada(c, ordenJugador(c)); return; } if (ia.falla) { ia.falla = false; devuelve(c); mensaje('Entrada fallida', 'Lo intentamos en la próxima vuelta', 2.2); return; } if (ia.pit === 0) { J.pidePit = false; devuelve(c, true); } return; }
   if (ayu().box) { const d = distEntrada(c); if (J.pidePit && d < 230 && d > -P.tA * T.ds * .5 && c.u > 3) entregaIA(c, 1, c.box); else if (dentro && o > 6 && o < P.i1 - 10) entregaIA(c, 2, o * T.ds < P.box[c.box] * T.ds - 14 ? c.box : -1); return; }
   // manual
   if (c.enPit && o >= P.i0 && o <= P.i1) { if (!c.limitador && c.u > P.lim + 1.2 && !J.avisos.vel) { J.avisos.vel = 1; sanciona(c, 5, 'Exceso de velocidad en boxes'); } const x = (P.box[c.box] - o - c.f) * T.ds, l = c.d * P.sg - P.db; J.guia = { x, l }; if (Math.abs(x) < 1.4 && Math.abs(l) < 1.5 && Math.abs(c.u) < .35 && J.boxHecho !== c.vuelta) { J.boxHecho = c.vuelta; J.pidePit = false; iniciaParada(c, ordenJugador(c)); } } else { J.guia = null; if (c.limitador && o < 0) c.limitador = 0; J.avisos.vel = 0; }
 }
-function entregaIA(c, fase, box) { const ia = nuevaIA(c, perfilIAyo(), .9, rng(9), J.perfilYoM); ia.off = c.d - J.T.linea[c.idx]; ia.pit = fase; ia.box = box; mandoIA(c, true); J.iaPit = c.ia = ia; if (c.marcha < 1) c.marcha = 1; c.mano = 0; c.ers = 0; c.drs = 0; c.esp = .8; if (box >= 0) { mensaje('A boxes', 'El coche entra solo: relájate', 1.8); } actPitUI(); }
+function entregaIA(c, fase, box) { const ia = nuevaIA(c, perfilIAyo(), .9, rng(9), J.perfilYoM); ia.off = c.d - J.T.linea[c.idx]; ia.pit = fase; ia.box = box; mandoIA(c, true); J.iaPit = c.ia = ia; if (c.marcha < 1) c.marcha = 1; c.mano = 0; c.ers = 0; c.drs = 0; c.esp = .8; if (box >= 0 && fase < 4) { mensaje('A boxes', 'El coche entra solo: relájate', 1.8); } actPitUI(); }
 function devuelve(c, ok) { J.iaPit = null; if (!J.iaYo) c.ia = null; c.limitador = 0; mandoIA(c, false); J.volante = 0; J.pg = 1; J.pf = 0; J.corte = false; if (ok) mensaje('Tuyo', 'Ya conduces tú', 1.3); actPitUI(); }
 function limitadorManual() { const c = J.yo; c.limitador = c.limitador ? 0 : J.T.pit.lim; }
-function pidePit() { if (!J.T?.pit || J.iaPit || !['carrera', 'libre'].includes(J.fase) || ['elim', 'derrape'].includes(CFG.modo)) return; J.pidePit = !J.pidePit; J.panelPit = J.pidePit; if (J.pidePit) radio(ayu().box ? 'Recibido. Entramos en boxes al final de esta vuelta.' : `Recibido. Tu box es el ${J.yo.box + 1}.`); else radio('Cancelado, seguimos en pista.'); actPitUI(); }
+function pidePit() { if (J.q) { if (J.q.gar || J.q.tipo === 1) return; if (J.pidePit || !J.T?.pit) return volverYa(); } if (!J.T?.pit || J.iaPit || !['carrera', 'libre', 'quali'].includes(J.fase) || ['elim', 'derrape'].includes(CFG.modo)) return; J.pidePit = !J.pidePit; J.panelPit = J.pidePit && !J.q; if (J.q) { if (J.pidePit) mensaje('A boxes', 'Pulsa Boxes otra vez para volver al garaje ya', 2.6); } else if (J.pidePit) radio(ayu().box ? 'Recibido. Entramos en boxes al final de esta vuelta.' : `Recibido. Tu box es el ${J.yo.box + 1}.`); else radio('Cancelado, seguimos en pista.'); actPitUI(); }
 function ordenPit(k) { const o = J.orden; if (k <= 5) { const q = 'BMDIL'[k - 1]; o.comp = o.comp === q ? 'auto' : q; } else if (k === 6) o.comb = (o.comb + 1) % 3; else o.rep ^= 1; actPitUI(); }
 
 // ── Cuadrilla de mecánicos: atiende la parada más cercana (la tuya tiene prioridad) ──
