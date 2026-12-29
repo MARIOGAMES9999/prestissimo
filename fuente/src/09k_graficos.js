@@ -9,9 +9,9 @@ const AJUSTES = [
   ['env', 'Reflejos del coche', [[0, 'Fijos'], [1, 'En vivo'], [2, 'En vivo y nítidos']], 3],
   ['blur', 'Desenfoque de movimiento', [[0, 'No'], [6, 'Suave'], [8, 'Normal'], [12, 'Fino']], 2],
   ['hierba', 'Hierba', [[0, 'No'], [.4, 'Poca'], [1, 'Normal'], [1.6, 'Mucha'], [2, 'Muchísima']], 2],
-  ['publico', 'Público', [[0, 'Escaso'], [.35, 'Poco'], [.5, 'Medio'], [1, 'Lleno']], 1],
-  ['lod', 'Detalle de los rivales', [[30, 'Básico'], [45, 'Medio'], [70, 'Alto'], [110, 'Muy alto'], [180, 'Máximo']], 2],
-  ['det', 'Detalle del circuito', [[0, 'Básico'], [1, 'Medio'], [2, 'Completo']], 1],
+  ['publico', 'Público', [[0, 'Escaso'], [.35, 'Poco'], [.5, 'Medio§'], [1, 'Lleno']], 1],
+  ['lod', 'Detalle de los rivales', [[30, 'Básico'], [45, 'Medio§'], [70, 'Alto'], [110, 'Muy alto'], [180, 'Máximo']], 2],
+  ['det', 'Detalle del circuito', [[0, 'Básico'], [1, 'Medio§'], [2, 'Completo']], 1],
   ['tex', 'Texturas del terreno', [[512, 'Normales'], [1024, 'Finas'], [2048, 'Alta definición']], 1, 'La alta definición incluye los cielos y necesita el juego descargado.'],
   ['aniso', 'Nitidez del suelo a lo lejos', [[1, 'Mínima'], [2, 'Baja'], [4, 'Media'], [8, 'Alta'], [16, 'Máxima']], 1],
   ['bloom', 'Resplandor de las luces', [[0, 'No'], [1, 'Sí']], 1],
@@ -73,7 +73,7 @@ async function correPrueba(L) { if (enOtraSala(() => correPrueba(L))) return;
     for (let i = 0; i < L.length; i++) { const q = L[i], r = await pruebaUna(q, i + 1, L.length); if (!r) break; if (q === 'propia') r.g = JSON.stringify(copia.graf); res[q] = r; if (todas && (r.v === 'justa' || r.v === 'no')) { for (const k of L.slice(i + 1)) res[k] = { salta: 1 }; break; } }
   } catch (e) { console.error(e); PRU.msg = 'La prueba ha fallado: ' + e.message; }
   PRU.toma = null; J.vuelveA = 'carrera'; J.iaYo = null; for (const k of Object.keys(CFG)) if (!(k in copia)) delete CFG[k]; Object.assign(CFG, copia); await alMenu(); J.prueba = 0; SON.on = son; if (SON.master) SON.master.gain.value = son ? SON.vol : 0;
-  if (Object.values(res).some(x => x.m) && !(PRU.para && todas)) LS.pon('prueba', { r: res, mejor: mejorDe(res), hz: PRU.hz, c: circuitoDe(CFG.circuito).name, n: CFG.rivales, d: new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }), gpu: M3.gpu === 'ninguna' ? '' : M3.gpu || '' });
+  if (Object.values(res).some(x => x.m) && !(PRU.para && todas)) LS.pon('prueba', { r: res, mejor: mejorDe(res), hz: PRU.hz, c: circuitoDe(CFG.circuito).name, n: CFG.rivales, d: new Date().toLocaleDateString(LOC, { day: '2-digit', month: '2-digit', year: 'numeric' }), gpu: M3.gpu === 'ninguna' ? '' : M3.gpu || '' });
   recalidad(); $('prueba').hidden = true; abreGraficos(); if (PRU.para || PRU.msg) $('gVer').textContent = PRU.msg || 'Prueba cancelada. No se ha guardado nada.';
 }
 function paraPrueba(m) { if (!J.prueba) return; PRU.para = 1; PRU.msg = m || ''; $('pruT').textContent = 'Cancelando…'; }

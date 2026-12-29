@@ -3,6 +3,17 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '4.3', fecha: '2026-12-29', img: 'nov_4_3', titulo: 'Mejor con amigos', lema: 'Añádelos por su nombre de usuario, chatea, enséñales lo tuyo y llámalos a tu sala con un toque. Y ahora, en tres idiomas.', accion: ['Abrir amigos', () => { cierraNov(); abreAmigos(); }], puntos: [
+    ['Tu nombre de usuario', 'Único y solo tuyo: con él te añaden. Aparte va tu nombre en el juego, el que se ve en pista. Sin correo ni contraseña.'],
+    ['Un chat que espera', 'Va cifrado y llega aunque tu amigo no esté jugando. Verás si lo ha recibido y si lo ha leído, y podrás responder a un mensaje concreto o reaccionar.'],
+    ['Enséñaselo', 'Tu coche o tu escudería del Mánager, con foto y en 3D, tus estadísticas, tus logros, un resultado o un tiempo para que corra contra tu fantasma.'],
+    ['Vente a mi sala', 'Pulsa «Invitar a correr» y a tu amigo le sale un aviso con el botón Entrar, esté donde esté. Si ves que ya está en una sala, únete tú.'],
+    ['Tus circuitos salen de casa', 'Tú decides: solo verlo, usarlo en salas o uso libre. Los de uso libre se pueden publicar en Comunidad para que corra en ellos cualquiera.'],
+    ['Entre vosotros', 'Perfil de cada amigo comparado con el tuyo, cara a cara en línea y clasificación con los tiempos de todos en cada circuito.'],
+    ['Español, inglés y francés', 'Cambia el idioma en el menú principal o en Ajustes. También la radio del ingeniero.'],
+    ['Posiciones en el móvil', 'En carrera ya ves quién va delante y detrás y a cuántos segundos. Toca la lista para desplegarla entera.'],
+    ['Boxes sin tapar la pista', 'En el móvil, el panel de boxes es ahora una tira fina. Tócala para cambiar neumáticos, combustible o reparación, y se recoge sola.'],
+  ] },
   { v: '4.2', fecha: '2026-12-29', img: 'nov_4_2', titulo: 'Mira al cielo', lema: 'La lluvia llega poco a poco, se mide en porcentaje y cada nivel de agua pide su neumático.', accion: ['Correr con tiempo aleatorio', () => { cierraNov(); entraModo('carrera'); CFG.ambiente = 'aleatorio'; guarda(); $('ambiente').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === 'aleatorio')); pestana('carrera'); }], puntos: [
     ['La pista, en porcentaje', 'Bajo el mapa verás «100 % seca» o «Mojada 35 %», si sube o baja, y el neumático que toca. El agarre cae a la vez que sube el agua, sin sustos.'],
     ['Lluvia floja y lluvia fuerte', 'Hasta el 20 % aguantan los de seco. Entre el 20 y el 64 %, intermedios. Por encima, lluvia extrema. Al secarse, al revés.'],

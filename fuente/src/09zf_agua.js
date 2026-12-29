@@ -2,7 +2,7 @@
 // m va de 0 (seca) a 1 (empapada). Cada lluvia tiene su nivel: una floja deja la pista a medias (intermedios) y una fuerte la llena (lluvia extrema).
 const HUME = { hum: .06, seco: .2, inter: .64 };
 const gomaAgua = m => m < HUME.seco ? 'S' : m < HUME.inter ? 'I' : 'L', eqAgua = r => clamp(r * 1.05, 0, 1), esFloja = q => q < .6;
-const txPista = m => m < HUME.hum ? `${Math.round(100 * (1 - m / HUME.hum))} % seca` : `Mojada ${Math.round(m * 100)} %`, NOMG = { S: 'de seco', I: 'intermedios', L: 'de lluvia extrema' };
+const txPista = m => m < HUME.hum ? `${Math.round(100 * (1 - m / HUME.hum))} % seca` : `Mojada ${Math.round(m * 100)} %`, frasePista = m => m < HUME.hum ? `Pista seca al ${Math.round(100 * (1 - m / HUME.hum))} %` : `Pista mojada al ${Math.round(m * 100)} %`, NOMG = { S: 'de seco', I: 'intermedios', L: 'de lluvia extrema' };
 // Sube deprisa al principio y se frena al llegar a su nivel; al parar de llover baja poco a poco, antes si hace calor
 function pasoAgua(L, dt) { const eq = eqAgua(L.r); if (L.m < eq) L.m = Math.min(eq, L.m + L.r * dt / 62 * Math.min(1, .2 + (eq - L.m) / .14)); else L.m = Math.max(eq, L.m - dt / 130 * (.75 + (J.amb.temp ?? 22) / 60) * (1 - .6 * L.r)); }
 // Agua que habrá dentro de s segundos si el cielo sigue como ahora: es lo que mira el equipo

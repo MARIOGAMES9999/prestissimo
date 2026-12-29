@@ -1,7 +1,8 @@
 // Prestissimo sin conexión. La página tiene una caja por versión; los demás archivos van en un paquete aparte y se piden con su huella (?h=)
-const CAJA = 'prestissimo-4.2-e5d53b2fa6', PAQ = 'paquete-prestissimo', FIJOS = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
+const CAJA = 'prestissimo-4.3-ddb4f416e0', PAQ = 'paquete-prestissimo', FIJOS = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CAJA).then(c => c.addAll(FIJOS.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k.startsWith('prestissimo-') && k !== CAJA).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(L => L[0] ? L[0].focus() : clients.openWindow('./'))); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || e.request.headers.has('x-paquete')) return;
   if (e.request.mode === 'navigate') {

@@ -10,7 +10,7 @@ let tAvS = 0, avSPend = null;
 function avisaMensaje(e) { if (document.hidden) { avSPend = e; return; } avSPend = null; $('avSq').textContent = e.q; $('avSq').style.setProperty('--k', e.k); $('avSt').textContent = e.t; $('avSala').hidden = false; clearTimeout(tAvS); tAvS = setTimeout(() => { $('avSala').hidden = true; }, 7000); pintaEnSala(); }
 function pintaEnSala() {
   const S = RED.sala, n = S?.sinLeer || 0, ve = !!S && !document.hidden && J.estado === 'menu' && !salaVisible(), b = $('enSalaB'), t = S ? `En «${nomSala(S)}» · ${S.P.size + 1} ${S.P.size ? 'personas' : 'persona'}` : ''; if (b.hidden === ve) b.hidden = !ve; if (ve && b._t !== t + n) { b._t = t + n; $('enSalaT').textContent = t; $('enSalaN').hidden = !n; $('enSalaN').textContent = n > 9 ? '9+' : n; b.setAttribute('aria-label', `${t}${n ? `, ${n} sin leer` : ''}. Volver a la sala`); }
-  if ((!S || salaVisible()) && !$('avSala').hidden) $('avSala').hidden = true; const ti = (n ? `(${n}) ` : '') + 'Prestissimo'; if (document.title !== ti) document.title = ti;
+  if ((!S || salaVisible()) && !$('avSala').hidden) $('avSala').hidden = true; const nT = n + sinLeerA(), ti = (nT ? `(${nT}) ` : '') + 'Prestissimo'; if (document.title !== ti) document.title = ti;
 }
 // ── En una sala no se puede empezar otra carrera: hay que volver o salir ──
 function enOtraSala(sigue, deshace) {

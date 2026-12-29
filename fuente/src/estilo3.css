@@ -216,3 +216,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{touch-action:manip
 .ambS{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pvG[aria-pressed=true] i,.pvE [aria-checked=true] .pvK i{box-shadow:0 0 0 2px #16181b}
 @media(max-height:690px) and (min-width:901px){#hMapa{width:158px}}
+
+/* Clasificación reducida: móvil y ventanas pequeñas */
+#hTabla.min{--an:114px;padding:0;margin:0;--al:22px;left:10px;top:90px;width:calc(var(--an)*var(--col,1));display:grid;grid-template-rows:repeat(var(--fil,5),var(--al));grid-auto-flow:column;grid-auto-columns:var(--an);pointer-events:auto;cursor:pointer;background:rgba(20,22,25,.6);font-size:calc(var(--al)*.7);line-height:1}
+#hTabla.min li{grid-template-columns:1.15em .28em minmax(0,1fr) auto;gap:.32em;padding:0 .4em;height:var(--al)}#hTabla.min i{height:.86em}#hTabla.min span:first-child{text-align:right;font-variant-numeric:tabular-nums}#hTabla.min span:nth-child(3){text-overflow:clip}#hTabla.min span:last-child{font-size:.94em}#hTabla.min em{margin-left:.25em;font-size:.86em}
+#hTabla.min.toda{background:rgba(20,22,25,.86);z-index:4}

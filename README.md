@@ -1,6 +1,6 @@
 # Prestissimo
 
-Juego de carreras 3D para el navegador, en español: carrera de piloto, modo Mánager, 18 coches y una MotoGP, 58 circuitos reales con su entorno, escuela de pilotaje, boxes, límites de pista, pantalla partida para hasta cuatro personas y carreras en línea.
+Juego de carreras 3D para el navegador, en español, inglés y francés: carrera de piloto, modo Mánager, 18 coches y una MotoGP, 58 circuitos reales con su entorno, escuela de pilotaje, boxes, límites de pista, pantalla partida para hasta cuatro personas, carreras en línea y amigos con chat e invitaciones.
 
 No hay que instalar nada: se abre la página y se juega. Si quieres, el botón «Instalar el juego» del menú lo descarga entero (unos 65 MB) y lo deja con su icono, en su propia ventana, sin conexión y con la calidad Máxima. En Windows, Linux y Android va con Chrome o Edge; en Mac, también con Safari; en iPhone y iPad, desde Safari. Hace falta un navegador reciente con WebGL 2 (Chrome, Edge, Firefox o Safari).
 
@@ -19,12 +19,31 @@ Los navegadores se conectan directamente entre sí (WebRTC). Si alguna red no lo
 - Por la reserva, los datos van cifrados con una clave que sale del código de la sala: quien tenga el código puede leerlos. No escribas datos personales en el chat.
 - La reserva tiene algo más de retardo. En la lista de pilotos aparece como «conexión de reserva».
 
+## Amigos
+
+En el menú, «Amigos». Se elige un nombre de usuario único, con el que te añaden, y un nombre en el juego, el que se ve en pista. No pide correo ni contraseña. Con tus amigos puedes chatear, enseñarles tu coche o tu escudería del Mánager, tus estadísticas, logros, circuitos y tiempos, ver su perfil y qué están haciendo, e invitarlos a tu sala: les sale un aviso y entran con un botón.
+
+Los circuitos que dibujas llevan permiso: solo verlo, usarlo en salas o uso libre. Los de uso libre se pueden publicar en Comunidad para que los encuentre cualquiera.
+
+Conviene saber:
+
+- No hay servidor propio. La cuenta es un par de claves que solo está en tus dispositivos. El código de cuenta sirve para abrirla en otro y para recuperarla: sin él no se puede recuperar. No se lo des a nadie.
+- Los mensajes van cifrados de extremo a extremo y esperan en repetidores públicos de la red nostr hasta que la otra persona abre el juego. Los repetidores ven la dirección IP de quien se conecta y qué clave recibe algo, pero no quién lo manda ni qué dice. Suelen guardarlo semanas, no para siempre.
+- El nombre de usuario, el nombre en el juego, el casco, la frase y el nivel los puede ver cualquiera que te busque. El perfil completo y si estás conectado, solo tus amigos.
+- El nombre de usuario es del primero que lo reserva, y todos los navegadores lo comprueban con su firma. Al no haber una autoridad central, alguien que modificara el juego podría intentar saltárselo, pero no hacerse pasar por un amigo que ya tengas: se reconocen por su clave.
+- Los avisos llegan con el juego abierto, aunque sea en otra pestaña. Con el juego cerrado, esperan a que lo abras.
+
+## Idiomas
+
+Español de serie, inglés y francés. Se cambia en el menú principal o en Ajustes. Los textos están en [fuente/idiomas](fuente/idiomas): añadir otro idioma es añadir un archivo.
+
 ## Conducir girando el mando
 
 Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switch, en un ordenador con Chrome, Edge u Opera. En Controles, pestaña del mando, el juego comprueba si el tuyo tiene sensor y te guía para calibrarlo.
 
 ## Versiones
 
+- V4.3 (29/12/2026): amigos con nombre de usuario único, solicitudes, chat cifrado que espera a que el otro abra el juego, perfil, clasificación entre amigos, cara a cara, y diseños, estadísticas, logros, circuitos, resultados y retos para enseñar; invitación a la sala con un aviso y un botón, también en plena carrera; circuitos dibujados con permiso (solo ver, salas o uso libre), utilizables en salas y publicables en Comunidad; juego en español, inglés y francés; lista de pilotos con diferencias en segundos en el móvil, y panel de boxes del móvil en una tira fina que deja ver la pista.
 - V4.2 (29/12/2026): la pista se moja y se seca poco a poco y se mide en porcentaje, con lluvia floja (intermedios) y fuerte (lluvia extrema); tiempo aleatorio; preparación con el equipo antes de salir (previsión, neumáticos, estrategia, combustible y reglajes), también en línea y a pantalla partida; línea de frenada recalculada con el agua, el neumático, el desgaste y los daños; flechas en el suelo hasta tu box y marcha atrás con cámara de maniobra; mapa ampliado de serie, que te sigue y gira, con zonas de frenada (el completo se elige en los ajustes), y solo música con ritmo en la pista.
 - V4.1 (29/12/2026): ratón virtual con el mando (Y o △ lo enciende, la palanca izquierda lo mueve y A pulsa o arrastra); el coche y el circuito cambian según los señalas con la cruceta; el recuadro de la opción elegida ya no se pierde al cambiar de pestaña; vueltas y rivales en cuadrícula; flechas en la fila de coches, y el minijuego de boxes responde a la A; en carrera, la parada se pide y se elige (neumáticos, combustible y reparación) con la cruceta y A, también a pantalla partida, y el mando responde mientras el coche entra solo, en la parada y con la IA al volante.
 - V4 (29/12/2026): rivales menos previsibles (cada piloto elige cómo toma cada curva), podio con trofeos y champán al acabar, torneo en línea todos los domingos, tu escudería del Mánager en carrera rápida y modos libres, diferencias en segundos medidas por puntos de paso como en la F1, menús nuevos con color y cartel para cada modo, pantallas propias para el móvil en vertical y en horizontal, y todo el juego manejable solo con mando.
@@ -62,6 +81,7 @@ La carpeta [fuente/](fuente/LEEME.md) contiene el código sin montar, los modelo
 - Relieve: Terrain Tiles.
 - Motor gráfico: three.js, MIT.
 - Conexión directa: Trystero, © Dan Motzenbecker, MIT.
+- Firmas y claves de los amigos: noble-secp256k1, © Paul Miller, MIT. Para preparar las traducciones se usa acorn, © Marijn Haverbeke y otros, MIT.
 - Tipografías: Barlow y Barlow Condensed, SIL Open Font License 1.1.
 
 Es un juego de aficionado, sin relación con la FIA, la Fórmula 1, MotoGP, Dorna, los circuitos que recrea ni las escuderías y pilotos que aparecen. Sus nombres se usan solo para identificarlos; su nivel y sus sueldos son estimaciones del juego. No incluye logotipos, y las marcas de las vallas y los patrocinadores son inventados.

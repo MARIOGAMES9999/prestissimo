@@ -28,7 +28,7 @@ const AG = { [SUP.ASF]: 1, [SUP.PIANO]: .95, [SUP.HIERBA]: .46, [SUP.GRAVA]: .55
 const RESIST = { [SUP.ASF]: .012, [SUP.PIANO]: .016, [SUP.HIERBA]: .075, [SUP.GRAVA]: .3, [SUP.ESCAPE]: .013 };
 const _P = [0, 0, 0, 0];
 // ───────────────────────── Neumáticos, combustible y daños ─────────────────────────
-const COMP = { B: { n: 'Blando', col: '#e0201b', g: 1.035, vida: 85 }, M: { n: 'Medio', col: '#f2c21a', g: 1, vida: 140 }, D: { n: 'Duro', col: '#f1f1ee', g: .972, vida: 215 }, I: { n: 'Intermedio', col: '#1fa24a', g: .92, vida: 130 }, L: { n: 'Lluvia', col: '#1d6fd6', g: .86, vida: 130 } };
+const COMP = { B: { n: 'Blando', col: '#e0201b', g: 1.035, vida: 85 }, M: { n: 'Medio', col: '#f2c21a', g: 1, vida: 140 }, D: { n: 'Duro', col: '#f1f1ee', g: .972, vida: 215 }, I: { n: 'Intermedio', c: 'Interm.', col: '#1fa24a', g: .92, vida: 130 }, L: { n: 'Lluvia', col: '#1d6fd6', g: .86, vida: 130 } };
 // Adherencia relativa de cada compuesto según lo mojada que esté la pista (0 seca, 1 empapada)
 // Los de seco pierden siempre al mismo ritmo que sube el agua, sin escalones: con la pista al 30 % queda un 89 %, al 50 % un 79 % y empapada la mitad
 function agarreComp(k, m) { const c = COMP[k] || COMP.M; if (k === 'I') return c.g + .02 * smooth(0, .3, m) - .2 * smooth(.4, 1, m); if (k === 'L') return c.g + .01 * smooth(.1, .6, m) - .02 * smooth(.8, 1, m); return c.g * (1 - .5 * Math.max(0, m) ** 1.25); }

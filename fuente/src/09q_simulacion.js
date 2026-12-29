@@ -29,8 +29,8 @@ function pintaAyudas() {
 const REGLAS = ['limites', 'dano', 'desgaste', 'averias'];
 // Cada modo recuerda sus propias reglas
 function eligeFis(v) { if (v === CFG.fis) return; const R = CFG.reglas ??= {}; R[CFG.fis] = Object.fromEntries(REGLAS.map(k => [k, CFG[k]])); CFG.fis = v; Object.assign(CFG, R[v] || (v === 'sim' ? { desgaste: 'real' } : {})); guarda(); for (const k of ['desgaste']) $(k).value = CFG[k]; for (const k of ['dano', 'averias']) $('x-' + k).checked = !!CFG[k]; $('limites').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === CFG.limites)); pintaFis(); resumen(); }
-const cifra = (v, d = 1) => v.toFixed(d).replace('.', ',');
-function ayudasReales(id) { const r = REAL[id], L = [r?.abs && 'ABS', r?.tc && 'control de tracción', r?.esp && 'control de estabilidad'].filter(Boolean); return L.length ? `De serie, este coche lleva ${L.length > 1 ? L.slice(0, -1).join(', ') + ' y ' + L[L.length - 1] : L[0]}.` : 'De serie, este coche no lleva ninguna ayuda electrónica.'; }
+const cifra = (v, d = 1) => v.toFixed(d).replace('.', COMA);
+function ayudasReales(id) { const r = REAL[id], L = [r?.abs && 'ABS', r?.tc && 'control de tracción', r?.esp && 'control de estabilidad'].filter(Boolean); return L.length ? `De serie, este coche lleva ${juntaY(L)}.` : 'De serie, este coche no lleva ninguna ayuda electrónica.'; }
 function pintaFis() {
   for (const el of document.querySelectorAll('.fisS')) { el.textContent = ''; for (const k in FIS) { const b = document.createElement('button'), t = document.createElement('b'), s = document.createElement('span'); b.type = 'button'; b.className = 'tFis'; b.setAttribute('aria-pressed', CFG.fis === k); t.textContent = FIS[k][0]; s.textContent = FIS[k][1]; b.append(t, s); b.onclick = () => eligeFis(k); el.append(b); } }
   for (const el of document.querySelectorAll('.fisM')) { el.textContent = ''; for (const k in FIS) { const b = document.createElement('button'); b.type = 'button'; b.textContent = FIS[k][0]; b.setAttribute('aria-pressed', CFG.fis === k); b.onclick = () => { eligeFis(k); if (ES.tab === 'hoy') pintaHoy(); }; el.append(b); } }

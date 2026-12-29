@@ -16,7 +16,7 @@ function difSeg(a, b) {
   const T = J.T, V = J.perfilYo?.V; let s = 0; for (let x = 0; x < Math.min(d, 900); x += 12) s += 12 / Math.max(14, V ? V[(b.idx + Math.round(x / T.ds)) % T.N] * .9 : 40); return d > 900 ? s * d / 900 : s;
 }
 // Texto para una fila de la tabla, visto desde el coche c. Se refresca unas tres veces por segundo para que se pueda leer
-const difTx = (c, q) => { const dp = c.prog - q.prog, L = J.T.L; if (Math.abs(dp) > L * 1.02) return `${dp < 0 ? '−' : '+'}${Math.floor(Math.abs(dp) / L)} v`; const s = Math.abs(difSeg(q, c)); return `${dp > 0 ? '+' : '−'}${s < 100 ? s.toFixed(1).replace('.', ',') : tiempo(s).slice(0, -4)}`; };
+const difTx = (c, q) => { const dp = c.prog - q.prog, L = J.T.L; if (Math.abs(dp) > L * 1.02) return `${dp < 0 ? '−' : '+'}${Math.floor(Math.abs(dp) / L)} v`; const s = Math.abs(difSeg(q, c)); return `${dp > 0 ? '+' : '−'}${s < 100 ? s.toFixed(1).replace('.', COMA) : tiempo(s).slice(0, -4)}`; };
 function filaDif(c, q) { const h = Math.floor(J.t * 3), k = c.rid + '|' + h; if (q.dK !== k) { q.dK = k; q.dTx = difTx(c, q); } return q.dTx; }
 // Hace cuánto pasó un coche por el punto que ha dejado d metros atrás, aunque vaya con vueltas de más o de menos
 const haceDe = (o, d) => { if (!o.dif) return null; const t = pasoPor(o, Math.round((o.prog - d) / PDIF)); return isNaN(t) ? null : J.tCar - t; };

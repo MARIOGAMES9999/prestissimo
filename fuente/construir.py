@@ -16,7 +16,16 @@ ENT = sorted((REC / 'entorno').glob('*.json')) # entorno real de cada circuito
 def entorno(d): (d / 'datos' / 'entorno').mkdir(parents=True, exist_ok=True); [shutil.copy(q, d / 'datos' / 'entorno' / q.name) for p in ENT for q in (p, p.with_suffix('.webp'))]
 def sonidos(d): (d / 'son').mkdir(exist_ok=True); [shutil.copy(REC / f'son_{k}.{x}', d / 'son' / f'{k}.{x}') for k in BAN for x in ('mp3', 'json')]; shutil.rmtree(d / 'mus', True); shutil.copytree(REC / 'mus', d / 'mus', ignore=shutil.ignore_patterns('*.md'))
 limpia = lambda s: re.sub(r"\bdata:(?=[A-Za-z_$][\w$.]*[,}\s])", 'data: ', s)
-tres = limpia((REC / 'three.js').read_text().replace('</script', '<\\/script')); js = limpia(leeJS()); css = (SRC / 'estilo.css').read_text() + (SRC / 'estilo2.css').read_text() + (SRC / 'estilo3.css').read_text(); plant = (SRC / 'plantilla.html').read_text()
+import subprocess, sys, tempfile
+IDI = R / 'idiomas'; TMP = pathlib.Path(tempfile.mkdtemp())
+def idiomas(js):
+    """Envuelve con tr$ los textos que tienen traducción y avisa de los que aún no la tienen"""
+    ini = js.index('// ═════════ 01_'); (TMP / 'j.js').write_text(js[ini:]); en, fr = (json.loads((IDI / f).read_text()) for f in ('en.json', 'fr.json')); (TMP / 'k.json').write_text(json.dumps(list(en), ensure_ascii=False)); n = lambda *a: subprocess.run(['node', str(IDI / 'textos.mjs'), *a], capture_output=True, text=True)
+    r = n('pone', str(TMP / 'j.js'), str(TMP / 'k.json')); sys.exit('Idiomas: ' + r.stderr[:900]) if r.returncode or not r.stdout else 0; q = {x['k']: x for x in json.loads(n('saca', str(TMP / 'j.js'), str(SRC / 'plantilla.html')).stdout)}; sin = set(json.loads((IDI / 'sin.json').read_text())); falta = [x for x in q if x not in en and x not in sin]
+    (IDI / 'pendientes.json').write_text(json.dumps([{'es': x, 'ctx': q[x]['c'][:1]} for x in falta], ensure_ascii=False, indent=0)); print('idiomas:', len(en), 'textos;', len(falta), 'sin traducir' + (': ' + ' | '.join(x[:40] for x in falta[:4]) if falta else '')); mini2 = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return js[:ini] + r.stdout, 'DATOS.idiomas={en:' + mini2(en) + ',\nfr:' + mini2(fr) + '};'
+LLAV = (REC / 'amigos' / 'llaves.js').read_text().replace('</script', '<\\/script')
+tres = limpia((REC / 'three.js').read_text().replace('</script', '<\\/script')); js, DICC = idiomas(leeJS()); js = limpia(js); css = (SRC / 'estilo.css').read_text() + (SRC / 'estilo2.css').read_text() + (SRC / 'estilo3.css').read_text() + (SRC / 'estilo4.css').read_text(); plant = (SRC / 'plantilla.html').read_text()
 
 def incrustado(red='', mods=True):
     d = [f"DATOS[{json.dumps(p.stem)}]='data:image/{'webp' if p.suffix == '.webp' else 'jpeg'};base64,{b64(p)}';" for p in IMG]
@@ -24,7 +33,7 @@ def incrustado(red='', mods=True):
     if mods: d += [f"DATOS['ent_{p.stem}']={p.read_text()};DATOS['sat_{p.stem}']='data:image/webp;base64,{b64(p.with_suffix('.webp'))}';" for p in ENT]
     if mods: d += [f"DATOS['son_{k}']={(REC / f'son_{k}.json').read_text()};DATOS['sonm_{k}']='{b64(REC / f'son_{k}.mp3')}';" for k in BAN]
     fu = ''.join(f"@font-face{{font-family:'{f}';font-weight:{w};font-style:{st};font-display:swap;src:url(data:font/woff2;base64,{b64(REC / (a + '.woff2'))}) format('woff2')}}\n" for f, w, st, a in [('Barlow Condensed', 600, 'normal', 'barlow-condensed-latin-600-normal'), ('Barlow Condensed', 800, 'italic', 'barlow-condensed-latin-800-italic'), ('Barlow', 500, 'normal', 'barlow-latin-500-normal'), ('Barlow', 700, 'normal', 'barlow-latin-700-normal')])
-    return plant.replace('/*FUENTES*/', fu).replace('/*ESTILO*/', css).replace('<!--MOTOR-->', '<script>' + tres + '</script>').replace('<!--DATOS-->', '<script>const DATOS={};\n' + '\n'.join(d) + '</script>' + red).replace('/*JUEGO*/', js)
+    return plant.replace('/*FUENTES*/', fu).replace('/*ESTILO*/', css).replace('<!--MOTOR-->', '<script>' + tres + '</script>').replace('<!--DATOS-->', '<script>const DATOS={};\n' + '\n'.join(d) + '\n' + DICC + '</script><script>' + LLAV + '</script>' + red).replace('/*JUEGO*/', js)
 
 def infla(s):
     b = base64.b64decode(s)
@@ -93,6 +102,7 @@ def instalable(a):
 const CAJA = 'prestissimo-%s-%s', PAQ = 'paquete-prestissimo', FIJOS = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CAJA).then(c => c.addAll(FIJOS.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k.startsWith('prestissimo-') && k !== CAJA).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(L => L[0] ? L[0].focus() : clients.openWindow('./'))); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || e.request.headers.has('x-paquete')) return;
   if (e.request.mode === 'navigate') {
@@ -113,14 +123,13 @@ def web():
     (WEB / 'img').mkdir(parents=True); D = {}
     for p in IMG: shutil.copy(p, WEB / 'img' / p.name); D['trees_img' if p.stem == 'trees' else p.stem] = f'img/{p.name}'
     circuitos(); coche(); shutil.copy(REC / 'sky.json', WEB / 'datos/cielos.json'); shutil.copy(REC / 'trees.json', WEB / 'datos/arboles.json')
-    (WEB / 'three.js').write_text(tres); (WEB / 'juego.js').write_text(js); (WEB / 'estilo.css').write_text(css)
+    (WEB / 'three.js').write_text(tres); (WEB / 'juego.js').write_text(js); (WEB / 'estilo.css').write_text(css); (WEB / 'idiomas.js').write_text(DICC); (WEB / 'llaves.js').write_text(LLAV)
     h = re.sub(r'<style>.*?</style>', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@500;700&display=swap">\n<link rel="stylesheet" href="estilo.css">', plant, flags=re.S)
-    h = h.replace('<!--MOTOR-->', '<script src="three.js"></script>').replace('<!--DATOS-->', '<script>const DATOS = ' + json.dumps(D, indent=1) + ';</script>').replace('<script>\n/*JUEGO*/\n</script>', '<script src="juego.js"></script>'); h = h.replace('<!--INSTALABLE-->\n', ''); (WEB / 'index.html').write_text(h)
+    h = h.replace('<!--MOTOR-->', '<script src="three.js"></script>').replace('<!--DATOS-->', '<script>const DATOS = ' + json.dumps(D, indent=1) + ';</script>\n<script src="idiomas.js"></script><script src="llaves.js"></script>').replace('<script>\n/*JUEGO*/\n</script>', '<script src="juego.js"></script>'); h = h.replace('<!--INSTALABLE-->\n', '<link rel="artifact-thumbnail" href="thumb.jpg">\n'); shutil.copy(REC / 'miniatura' / 'thumb.jpg', WEB / 'thumb.jpg'); (WEB / 'index.html').write_text(h)
     if VID.exists(): shutil.copytree(VID, WEB / 'videos', dirs_exist_ok=True)
     sonidos(WEB); entorno(WEB)
     F = [p for p in WEB.rglob('*') if p.is_file()]; print('web/', len(F), 'archivos,', round(sum(p.stat().st_size for p in F) / 1e6, 2), 'MB; mayor:', max(F, key=lambda p: p.stat().st_size).name, round(max(p.stat().st_size for p in F) / 1e6, 2), 'MB')
 
-import subprocess, sys, tempfile
 _t = pathlib.Path(tempfile.mkdtemp()) / 'juego.js'; _t.write_text(js); _r = subprocess.run(['node', '--check', str(_t)], capture_output=True, text=True)
 if _r.returncode: sys.exit('Error de sintaxis, no se construye nada:\n' + _r.stderr[:900])
 for _f in sorted(SRC.glob('*.js')): # un comentario a mitad de línea puede anular código sin avisar

@@ -81,7 +81,6 @@ fieldset{border:0;margin:0;padding:0}legend{font:600 21px/1.1 var(--fc);padding:
 #hMsg{left:50%;top:27%;transform:translateX(-50%);font:italic 800 clamp(34px,5.5vw,66px)/1 var(--fc);text-align:center;transition:opacity .25s;opacity:0;white-space:nowrap}#hMsg.ver{opacity:1}#hMsg small{display:block;font:600 24px/1.2 var(--fc)}
 #hCurva{left:50%;bottom:26px;transform:translateX(-50%);font-size:24px;opacity:0;transition:opacity .4s}#hCurva.ver{opacity:.95}
 #hBot{left:22px;bottom:20px;display:flex;gap:6px}#hBot button{pointer-events:auto;background:rgba(20,22,25,.55);color:#fff;font-size:16px}
-.tactil #hTabla{display:none}
 /* velos */
 .velo{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(18,20,23,.55);overflow:auto}
 .velo .caja{display:grid;gap:12px;width:min(360px,100%);padding:26px;background:var(--pap);border-radius:8px;max-height:100%;overflow:auto}
@@ -116,7 +115,7 @@ table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:ta
   .panel,.ficha,#p-circuito .ficha,#p-carrera .ficha,.tira{position:static;width:auto;max-width:none;padding-left:0;padding-right:0;background:none;overflow:visible}
   #p-coche,#p-circuito:not([hidden]),#p-carrera:not([hidden]){display:flex;flex-direction:column;gap:14px}#p-coche .tira{order:-1;overflow-x:auto;padding:0 0 4px;flex:none}.ficha h2{font-size:34px}.tira button{flex-basis:136px;height:100px;background:var(--b1)}.tira img{height:66px}
   #p-circuito .ficha{order:-1}.lista{display:flex;flex-direction:column}#btnIr{position:fixed;left:16px;right:16px;bottom:14px}
-#hTabla{display:none}#hMapa{width:112px;height:auto;top:150px;right:12px}#hPos{left:10px;top:10px;padding:6px 11px}#hPos b{font-size:32px}#hV{font-size:22px!important}#hTiempos{right:10px;top:10px;padding:7px 11px;gap:2px 9px;font-size:16px}#hTiempos b{font-size:17px}#hAct{font-size:22px!important}#hTiempos span{font-size:14px}#hTiempos em{font-size:20px;min-height:20px}#hCuad{width:210px;height:150px}#hBot{left:10px;bottom:10px}#hBot button{padding:0 10px}
+#hMapa{width:112px;height:auto;top:150px;right:12px}#hPos{left:10px;top:10px;padding:6px 11px}#hPos b{font-size:32px}#hV{font-size:22px!important}#hTiempos{right:10px;top:10px;padding:7px 11px;gap:2px 9px;font-size:16px}#hTiempos b{font-size:17px}#hAct{font-size:22px!important}#hTiempos span{font-size:14px}#hTiempos em{font-size:20px;min-height:20px}#hCuad{width:210px;height:150px}#hBot{left:10px;bottom:10px}#hBot button{padding:0 10px}
   #hTop,.conretro #hTop{top:148px;left:10px;transform:none;max-width:calc(100vw - 146px);align-items:flex-start}#hRadio{font-size:15px}#hDir b{font-size:20px}#hDir span{font-size:14px}#hNeu{left:10px;bottom:64px;width:130px;height:73px}#hPit{width:min(400px,94vw);bottom:64px}#hCentro{padding:6px 14px}#hCentro b{font-size:30px}#hLogro{bottom:300px}.tcamp{columns:1}#hFps{top:88px;left:10px}
   .velo .editor{grid-template-columns:1fr;grid-template-rows:minmax(240px,44vh) auto;height:auto;max-height:100%;overflow:auto}
 }

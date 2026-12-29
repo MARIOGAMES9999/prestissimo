@@ -11,7 +11,7 @@ const MANDOS = {
   baja: ['Bajar marcha', '−', 'mar', () => !ayu().auto], sube: ['Subir marcha', '+', 'mar', () => !ayu().auto], lim: ['Limitador de boxes', 'Limit.', 'sec2', () => !ayu().box], cen: ['Centrar la dirección', 'Centrar', 'pil', () => CFG.tac.dir === 'giro'],
   cam: ['Cámara', 'Cámara', 'pil'], rep: ['Volver a la pista', 'Reponer', 'pil'], box: ['Boxes', 'Boxes', 'pil'], reb: ['Rebobinar', 'Rebobinar', 'pil', () => CFG.rebob !== 'no'], atras: ['Mirar atrás', 'Atrás', 'pil'], pausa: ['Pausa', 'Pausa', 'pil'],
 };
-const INDIC = { cua: ['Cuentavueltas', 'hCuad', 177 / 126], neu: ['Neumáticos', 'hNeu', 340 / 190], map: ['Mapa', 'hMapa', 360 / 424], rad: ['Radar', 'hRad', 1] };
+const INDIC = { cua: ['Cuentavueltas', 'hCuad', 177 / 126], neu: ['Neumáticos', 'hNeu', 340 / 190], map: ['Mapa', 'hMapa', 360 / 424], rad: ['Radar', 'hRad', 1], tab: ['Clasificación§tabla', 'hTabla', 1] };
 const LATERAL = new Set(['vol', 'izq', 'der', 'gas', 'fre', 'drs', 'ers', 'mano', 'baja', 'sube', 'lim', 'cen']); // lo que cambia de lado para zurdos
 const cambiaLado = (k, vert) => LATERAL.has(k) || vert && ['cua', 'neu', 'rad'].includes(k); // en vertical, los indicadores que rozan los pedales también
 const BASES = {
@@ -21,7 +21,7 @@ const BASES = {
 // centro x, centro y, ancho, alto, visible
 function serieTac(base, vert) {
   if (vert) {
-    const c = { cam: [44, 814, 72, 40, 1], rep: [122, 814, 76, 40, 1], box: [196, 814, 62, 40, 1], reb: [272, 814, 82, 40, 1], pausa: [350, 814, 66, 40, 1], atras: [44, 768, 72, 36, 0], cua: [270, 520, 210, 150, 1], neu: [75, 612, 130, 73, 1], rad: [52, 526, 84, 84, 1], map: [322, 216, 112, 132, 1], baja: [42, 440, 64, 52, 1], sube: [116, 440, 64, 52, 1], lim: [190, 440, 64, 52, 1], mano: [168, 640, 58, 44, 1], cen: [104, 690, 88, 40, 1], vol: [104, 726, 172, 84, 1], izq: [58, 722, 98, 100, 1], der: [164, 722, 98, 100, 1] };
+    const c = { cam: [44, 814, 72, 40, 1], rep: [122, 814, 76, 40, 1], box: [196, 814, 62, 40, 1], reb: [272, 814, 82, 40, 1], pausa: [350, 814, 66, 40, 1], atras: [44, 768, 72, 36, 0], cua: [270, 520, 210, 150, 1], neu: [75, 612, 130, 73, 1], rad: [52, 526, 84, 84, 1], map: [322, 216, 112, 132, 1], tab: [67, 175, 114, 154, 1], baja: [42, 440, 64, 52, 1], sube: [116, 440, 64, 52, 1], lim: [190, 440, 64, 52, 1], mano: [168, 640, 58, 44, 1], cen: [104, 690, 88, 40, 1], vol: [104, 726, 172, 84, 1], izq: [58, 722, 98, 100, 1], der: [164, 722, 98, 100, 1] };
     const juntos = { fre: [236, 720, 84, 108, 1], gas: [330, 720, 84, 108, 1], ers: [236, 634, 84, 46, 1], drs: [330, 634, 84, 46, 1] };
     if (base === 'flechas') return { ...c, gas: [305, 690, 152, 62, 1], fre: [305, 758, 152, 62, 1], ers: [266, 628, 72, 46, 1], drs: [344, 628, 72, 46, 1] };
     if (base === 'giro') return { ...c, fre: [70, 726, 120, 108, 1], gas: [320, 726, 120, 108, 1], ers: [195, 750, 84, 48, 1], drs: [195, 694, 84, 48, 1], cen: [195, 640, 88, 40, 1], mano: [268, 640, 50, 44, 0] };
@@ -29,7 +29,7 @@ function serieTac(base, vert) {
     if (base === 'lado') return { ...c, ...juntos, izq: [50, 722, 86, 100, 1], der: [143, 722, 86, 100, 1] };
     return { ...c, ...juntos };
   }
-  const c = { cam: [256, 25, 66, 34, 1], rep: [330, 25, 74, 34, 1], box: [401, 25, 60, 34, 1], reb: [475, 25, 80, 34, 1], pausa: [554, 25, 68, 34, 1], atras: [626, 25, 66, 34, 0], cua: [422, 325, 177, 126, 1], neu: [574, 349, 124, 70, 1], rad: [714, 84, 70, 70, 1], map: [168, 54, 78, 92, 1], baja: [52, 216, 72, 48, 1], sube: [132, 216, 72, 48, 1], lim: [212, 216, 72, 48, 1], mano: [570, 284, 58, 44, 1], cen: [300, 360, 84, 40, 1], vol: [145, 318, 254, 96, 1], izq: [70, 318, 108, 112, 1], der: [188, 318, 108, 112, 1] };
+  const c = { cam: [256, 25, 66, 34, 1], rep: [330, 25, 74, 34, 1], box: [401, 25, 60, 34, 1], reb: [475, 25, 80, 34, 1], pausa: [554, 25, 68, 34, 1], atras: [626, 25, 66, 34, 0], cua: [422, 325, 177, 126, 1], neu: [574, 349, 124, 70, 1], rad: [714, 84, 70, 70, 1], map: [168, 54, 78, 92, 1], tab: [67, 145, 114, 110, 1], baja: [52, 216, 72, 48, 1], sube: [132, 216, 72, 48, 1], lim: [212, 216, 72, 48, 1], mano: [570, 284, 58, 44, 1], cen: [300, 360, 84, 40, 1], vol: [145, 318, 254, 96, 1], izq: [70, 318, 108, 112, 1], der: [188, 318, 108, 112, 1] };
   const juntos = { fre: [690, 318, 90, 118, 1], gas: [790, 318, 90, 118, 1], ers: [690, 230, 90, 46, 1], drs: [790, 230, 90, 46, 1] };
   if (base === 'flechas') return { ...c, gas: [757, 254, 154, 84, 1], fre: [757, 344, 154, 76, 1], ers: [636, 270, 72, 50, 1], drs: [636, 214, 72, 50, 1], mano: [562, 284, 56, 44, 1] };
   if (base === 'giro') return { ...c, fre: [82, 312, 130, 130, 1], gas: [762, 312, 130, 130, 1], ers: [82, 214, 100, 48, 1], drs: [762, 214, 100, 48, 1], cen: [206, 360, 84, 40, 1], mano: [206, 306, 64, 46, 1] };
@@ -53,6 +53,7 @@ function disponeTac(vert = esVert(), W = 0, H = 0, T = CFG.tac, sinMios = false)
   if (vert && !M.rad) out.rad.y = Math.min(out.rad.y, out.neu.y - out.neu.h / 2 - out.rad.h / 2 - 3);
   if (vert && !M.cua) { // en pantallas cortas, el cuentavueltas se encoge para caber entre el mapa y los pedales
     const a = out.map, b = out.cua, y0 = a.vis ? a.y + a.h / 2 + 4 : 0, y1 = Math.min(...['ers', 'drs', 'cen', 'mano'].filter(k => out[k].vis && ofrecido(k) && Math.abs(out[k].x - b.x) < (out[k].w + b.w) / 2).map(k => out[k].y - out[k].h / 2), out.gas.y - out.gas.h / 2) - 4, q = clamp((y1 - y0) / b.h, .55, 1); b.w *= q; b.h *= q; b.y = clamp(b.y, y0 + b.h / 2, Math.max(y0 + b.h / 2, y1 - b.h / 2)); }
+  if (!M.tab) sitioTabla(out, vert, W, H);
   return out;
 }
 const conTactil = () => CFG.tac.ver === 'si' || CFG.tac.ver !== 'no' && matchMedia('(pointer:coarse)').matches;
@@ -61,7 +62,7 @@ function hazMando(k, p) { const e = document.createElement('div'); e.className =
 function colocaTactil() {
   const el = $('hTouch'); if (!el) return; sueltaTodoTac(); J.tactil = conTactil(); document.body.classList.toggle('tactil', !!J.tactil && !!J.T); el.hidden = !J.tactil; el.textContent = ''; TACE.e = {}; for (const k in INDIC) $(INDIC[k][1]).removeAttribute('style'); if (!J.tactil) return; const P = disponeTac(); el.style.setProperty('--op', CFG.tac.opa / 100);
   for (const k in MANDOS) { if (!P[k].vis || !ofrecido(k)) continue; if (k === 'drs' && J.yo && (!J.yo.e.drs || J.caos) || k === 'ers' && J.yo && !J.yo.e.ersKw && !J.caos || (k === 'box' || k === 'lim') && J.T && (!J.T.pit || J.caos)) continue; const e = hazMando(k, P[k]); TACE.e[k] = e; el.append(e); if (k === 'ers' && J.caos && J.yo) { e.lastElementChild.textContent = 'Usar'; e.setAttribute('aria-label', 'Usar el poder'); } }
-  for (const k in INDIC) { const p = P[k], e = $(INDIC[k][1]); e.style.cssText = `left:${(p.x - p.w / 2).toFixed(1)}px;top:${(p.y - p.h / 2).toFixed(1)}px;right:auto;bottom:auto;margin:0;transform:none;width:${p.w.toFixed(1)}px;height:${(p.w / INDIC[k][2]).toFixed(1)}px${p.vis ? '' : ';display:none'}`; }
+  colocaTabla(P.tab); for (const k in INDIC) { if (k === 'tab') continue; const p = P[k], e = $(INDIC[k][1]); e.style.cssText = `left:${(p.x - p.w / 2).toFixed(1)}px;top:${(p.y - p.h / 2).toFixed(1)}px;right:auto;bottom:auto;margin:0;transform:none;width:${p.w.toFixed(1)}px;height:${(p.w / INDIC[k][2]).toFixed(1)}px${p.vis ? '' : ';display:none'}`; }
   TACE.giI = null; if (dirTac() === 'giro' && CFG.tac.cal.com.ver) { const g = nodo('div', 'giI'), i = nodo('i'); g.append(i); el.append(g); TACE.giI = i; }
   TACE.k = ''; pintaTactil();
 }

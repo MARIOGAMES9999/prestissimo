@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Prestissimo</title>
-<meta name="claude:search" content="Juego de carreras 3D en el navegador, en español. Modo carrera de piloto, de la cantera a la Fórmula 1, y modo Mánager con desarrollo del monoplaza, fichajes y carreras en directo desde el muro. Parrilla de Fórmula 1 y Fórmula 2 con sus escuderías y pilotos. Se elige y personaliza uno de los 18 coches y se corre en 45 circuitos reales con su relieve o en uno dibujado por ti: carrera, campeonato, eliminación, contrarreloj, derrape o libre. Multijugador de hasta cuatro personas a pantalla partida y en línea, con salas públicas o privadas por código. Boxes, reglamento FIA, clima, rebobinado, telemetría, repetición y modo foto. Aspecto fotorrealista, estilo simulador tipo Fórmula 1, Gran Turismo o Forza Horizon.">
+<meta name="claude:search" content="Juego de carreras 3D en el navegador, en español, inglés y francés. Modo carrera de piloto, de la cantera a la Fórmula 1, y modo Mánager con desarrollo del monoplaza, fichajes y carreras en directo desde el muro. Parrilla de Fórmula 1 y Fórmula 2 con sus escuderías y pilotos. Se elige y personaliza uno de los 18 coches y se corre en 45 circuitos reales con su relieve o en uno dibujado por ti: carrera, campeonato, eliminación, contrarreloj, derrape o libre. Multijugador de hasta cuatro personas a pantalla partida y en línea, con salas públicas o privadas por código, amigos con chat e invitaciones. Boxes, reglamento FIA, clima, rebobinado, telemetría, repetición y modo foto. Aspecto fotorrealista, estilo simulador tipo Fórmula 1, Gran Turismo o Forza Horizon.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--INSTALABLE-->
 <style>
@@ -18,14 +18,14 @@
   <div class="caja">
     <h1>Prestissimo</h1>
     <p id="cargaTxt">Calentando neumáticos…</p>
-    <div class="piano" role="progressbar" aria-label="Carga"><i id="cargaBar"></i></div>
+    <div class="piano" role="progressbar" aria-label="Cargando"><i id="cargaBar"></i></div>
     <p id="cargaPie">El tempo más rápido que existe, sobre los pianos de 58 circuitos.</p>
   </div>
 </section>
 
 <section id="inicio" hidden>
   <div id="inV" aria-hidden="true"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video><canvas id="inC"></canvas></div>
-  <nav id="inM" aria-label="Modos de juego"><b class="marca">Prestissimo</b><div id="inL"></div><div id="inF"><div id="inN"></div><button id="inIn" type="button">Instalar el juego</button><div class="inU"><button id="inAj" type="button">Ajustes</button><button id="inSo" type="button" aria-pressed="true">Sonido</button><button id="inMu" type="button" aria-pressed="true" aria-haspopup="dialog">Música</button><button id="inPa" type="button" aria-label="Pantalla completa">Pantalla</button><button id="inNo" type="button">Novedades</button></div></div></nav>
+  <nav id="inM" aria-label="Modos de juego"><b class="marca">Prestissimo</b><div id="inL"></div><div id="inF"><button id="inOf" type="button" hidden></button><div id="inN"></div><button id="inIn" type="button">Instalar el juego</button><div class="inU"><button id="inAm" type="button">Amigos</button><button id="inId" type="button" aria-label="Idioma, language, langue"></button><button id="inAj" type="button">Ajustes</button><button id="inSo" type="button" aria-pressed="true">Sonido</button><button id="inMu" type="button" aria-pressed="true" aria-haspopup="dialog">Música</button><button id="inPa" type="button" aria-label="Pantalla completa">Pantalla</button><button id="inNo" type="button">Novedades</button></div></div></nav>
   <div id="inT"></div><p id="inQ" role="status"></p>
 </section>
 <main id="menu" hidden>
@@ -40,7 +40,7 @@
       <button id="tab-multi" role="tab" aria-selected="false" aria-label="Multijugador" hidden>Multi<span>jugador</span></button>
       <button id="tab-palmares" role="tab" aria-selected="false" hidden>Palmarés</button>
     </nav>
-    <div class="util"><button id="btnNov" aria-label="Novedades del juego"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4.2L4.2 17h15.6L18 13.2V9a6 6 0 0 0-6-6zM9.6 19a2.5 2.5 0 0 0 4.8 0z" fill="currentColor"/></svg><span id="novV"></span><i id="novP" hidden></i></button><button id="btnCtl">Controles</button><button id="btnSon" aria-pressed="true">Sonido</button><button id="btnMus" aria-pressed="true" aria-haspopup="dialog">Música</button><button id="btnPant" aria-label="Pantalla completa">Pantalla<span> completa</span></button></div>
+    <div class="util"><button id="btnAmi" aria-label="Amigos"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM1.500 19.500C1.500 16 5 14 9 14s7.500 2 7.500 5.500V21h-15zM16.200 4.400a3.800 3.800 0 0 1 0 7.200 6 6 0 0 0 0-7.200zM18 14.300c2.700.6 4.500 2.300 4.500 5V21h-4v-1.500c0-2-.2-3.700-.5-5.200z" fill="currentColor"/></svg></button><button id="btnNov" aria-label="Novedades del juego"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4.2L4.2 17h15.6L18 13.2V9a6 6 0 0 0-6-6zM9.6 19a2.5 2.5 0 0 0 4.8 0z" fill="currentColor"/></svg><span id="novV"></span><i id="novP" hidden></i></button><button id="btnCtl">Controles</button><button id="btnSon" aria-pressed="true">Sonido</button><button id="btnMus" aria-pressed="true" aria-haspopup="dialog">Música</button><button id="btnPant" aria-label="Pantalla completa">Pantalla<span> completa</span></button></div>
   </header>
 
   <div class="hueco" id="hueco"></div>
@@ -115,6 +115,7 @@
       <dl id="kDatos"></dl>
       <svg id="kPerfil" viewBox="0 0 600 90" preserveAspectRatio="none" role="img" aria-label="Perfil de elevación"></svg>
       <p id="kNota"></p>
+      <button id="btnCompC" class="sec" hidden>Compartir este circuito</button>
       <button id="btnBorraC" class="sec" hidden>Eliminar este circuito</button>
     </div>
   </section>
@@ -176,6 +177,7 @@
   </section>
   <section id="p-ajustes" class="paneles" hidden>
     <aside class="panel ancho" aria-label="Ajustes">
+      <h3>Idioma</h3><div class="seg" id="ajId" role="group" aria-label="Idioma, language, langue"></div>
       <h3>Tu piloto y la imagen</h3>
       <button id="btnCtl2" class="sec">Controles y sensibilidad</button>
       <div class="fila dos">
@@ -188,6 +190,7 @@
       <label class="desl">Volumen general<input type="range" id="ajVol" min="0" max="100"></label>
       <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-flechas"> Flechas de proximidad</label><label><input type="checkbox" id="z2-mapaF"> Zonas de frenada en el mapa</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label></div>
       <label>Mapa<select id="z2-mapa"><option value="cerca">Ampliado: te sigue y gira contigo</option><option value="todo">Circuito completo</option></select></label>
+      <h3>Amigos</h3><button id="ajAmi" class="sec">Tu cuenta y quién te ve</button>
       <h3>Tus datos</h3><p class="nota">Las copias de seguridad están en Palmarés.</p><button id="ajPal" class="sec">Ir a Palmarés</button>
     </aside>
   </section>
@@ -215,7 +218,7 @@
         </div>
         <div id="redSala" hidden>
           <div class="salaCab"><div><h2 id="salaT"></h2><p id="salaP" class="nota"></p></div><div class="cod"><span>Código</span><b id="salaC"></b></div></div>
-          <div class="inv"><button id="salaInv" class="cta">Copiar invitación</button><a id="salaWa" class="bot" target="_blank" rel="noopener">Enviar por WhatsApp</a><p id="salaNI" class="nota"></p><textarea id="salaEn" readonly rows="2" hidden aria-label="Texto de la invitación"></textarea></div>
+          <div class="inv"><button id="salaAm" class="cta">Invitar amigos</button><button id="salaInv" class="sec">Copiar invitación</button><a id="salaWa" class="bot" target="_blank" rel="noopener">Enviar por WhatsApp</a><p id="salaNI" class="nota"></p><textarea id="salaEn" readonly rows="2" hidden aria-label="Texto de la invitación"></textarea></div>
           <div class="salaDos">
             <div><h3>Pilotos</h3><div id="salaJ"></div><div id="salaIdos" hidden></div><div class="fila redMio"><label>Tu coche<select id="salaCo"></select></label><label>Color<input type="color" id="salaK"></label></div>
               <h3>¿Dónde corremos?</h3><label>Mi voto<select id="salaV"></select></label><div id="salaVo"></div></div>
@@ -251,7 +254,7 @@
       <p id="datE" class="nota" role="status"></p>
       <p class="nota">¿Algo falla? <button id="datInf" class="enl">Copiar informe técnico</button></p>
       <h3>Créditos</h3>
-      <p id="creditos">Juego de aficionado, sin relación con la Fórmula 1, la FIA, MotoGP, Dorna ni los equipos o pilotos que aparecen: sus nombres se usan solo para identificarlos, y su nivel y sus sueldos son estimaciones del juego · Trece coches, la moto, pilotos y mecánicos: modelos propios hechos con Blender · Coche base de los demás: Car Concept © DGG/Khronos, CC BY 4.0 · Cielos, texturas y árboles: Poly Haven, CC0 · Trazados: f1-circuits (MIT) y © colaboradores de OpenStreetMap, ODbL · Edificios, bosques, agua y calles: OpenStreetMap a través de OpenFreeMap · Color del terreno: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a>, de EOX IT Services GmbH (contiene datos modificados de Copernicus Sentinel de 2016 y 2017), CC BY 4.0 · Relieve: Terrain Tiles · three.js · Conexión directa de la edición abierta: Trystero (MIT). Las marcas de las vallas y los patrocinadores son inventados.</p>
+      <p id="creditos">Juego de aficionado, sin relación con la Fórmula 1, la FIA, MotoGP, Dorna ni los equipos o pilotos que aparecen: sus nombres se usan solo para identificarlos, y su nivel y sus sueldos son estimaciones del juego · Trece coches, la moto, pilotos y mecánicos: modelos propios hechos con Blender · Coche base de los demás: Car Concept © DGG/Khronos, CC BY 4.0 · Cielos, texturas y árboles: Poly Haven, CC0 · Trazados: f1-circuits (MIT) y © colaboradores de OpenStreetMap, ODbL · Edificios, bosques, agua y calles: OpenStreetMap a través de OpenFreeMap · Color del terreno: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a>, de EOX IT Services GmbH (contiene datos modificados de Copernicus Sentinel de 2016 y 2017), CC BY 4.0 · Relieve: Terrain Tiles · three.js · Conexión directa de la edición abierta: Trystero (MIT); firmas de los amigos: noble-secp256k1 (MIT). Las marcas de las vallas y los patrocinadores son inventados.</p>
       <details class="credS" id="credMus"></details>
       <details class="credS"><summary id="credN"></summary><p class="nota">Grabaciones de freesound.org con licencia Creative Commons, obtenidas del conjunto de datos abierto LAION. Están recortadas, limpiadas de ruido de fondo y convertidas en bucles por régimen de motor.</p><ul id="credSon"></ul></details>
     </aside>
@@ -277,7 +280,7 @@
   <div id="hLogro"><b>Logro conseguido</b><strong></strong><span></span></div>
   <div id="hFps"></div>
   <div id="hPit" hidden>
-    <p><b id="pitTit">Boxes</b><span id="pitDist"></span></p>
+    <p><b id="pitTit">Boxes</b><span id="pitDist"></span></p><button id="pitRes" type="button" hidden></button>
     <div id="pitComp"></div>
     <div class="fila dos"><button id="pitComb"></button><button id="pitRep"></button></div>
     <div class="fila dos" id="pitMan" hidden><button id="pitOk">Listo</button><button id="pitNo">No parar</button></div><p id="pitAyu" hidden></p>
@@ -323,6 +326,7 @@
 <section id="pausa" class="velo" hidden><div class="caja">
   <h2 id="pausaT">En pausa</h2>
   <button id="pSeguir" class="cta">Seguir</button>
+  <button id="pInvA" class="sec" hidden></button>
   <button id="pRei" class="sec">Reiniciar</button>
   <button id="pQ" class="sec" hidden>Volver al garaje</button>
   <button id="pBox" class="sec" hidden>Entrar en boxes en esta vuelta</button>
@@ -352,7 +356,7 @@
   <div class="scroll"><h3>Posición vuelta a vuelta</h3><svg id="fGraf"></svg></div>
   <div id="fCampC"><h3>Campeonato</h3><div id="fCamp" class="tcamp"></div></div>
   <div id="fResF" class="fila dos" hidden><button id="fRes" class="cta">Ver el resumen de la carrera</button><button id="fVid" class="sec">Guardarlo en vídeo</button></div>
-  <button id="fPod" class="sec" hidden>Volver a ver el podio</button>
+  <div class="fila dos"><button id="fPod" class="sec" hidden>Volver a ver el podio</button><button id="fAmi" class="sec">Enseñárselo a un amigo</button></div>
   <div class="fila cuatro finB"><button id="fRei" class="cta">Repetir</button><button id="fRep" class="sec">Ver la repetición</button><button id="fTele" class="sec">Telemetría</button><button id="fSalir" class="sec">Volver al menú</button></div>
 </div></section>
 
