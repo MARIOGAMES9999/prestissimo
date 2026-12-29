@@ -115,6 +115,7 @@
       <dl id="kDatos"></dl>
       <svg id="kPerfil" viewBox="0 0 600 90" preserveAspectRatio="none" role="img" aria-label="Perfil de elevación"></svg>
       <p id="kNota"></p>
+      <div class="fila dos"><button id="btnModC" class="sec" hidden>Modificar</button><button id="btnNomC" class="sec" hidden>Cambiar el nombre</button></div>
       <button id="btnCompC" class="sec" hidden>Compartir este circuito</button>
       <button id="btnBorraC" class="sec" hidden>Eliminar este circuito</button>
     </div>
@@ -190,7 +191,7 @@
       <label class="desl">Volumen general<input type="range" id="ajVol" min="0" max="100"></label>
       <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-flechas"> Flechas de proximidad</label><label><input type="checkbox" id="z2-mapaF"> Zonas de frenada en el mapa</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label></div>
       <label>Mapa<select id="z2-mapa"><option value="cerca">Ampliado: te sigue y gira contigo</option><option value="todo">Circuito completo</option></select></label>
-      <h3>Amigos</h3><button id="ajAmi" class="sec">Tu cuenta y quién te ve</button>
+      <h3>Amigos</h3><div class="fila dos"><button id="ajAmi" class="sec">Tu cuenta y quién te ve</button><button id="ajAvi" class="sec">Avisos fuera del juego</button></div>
       <h3>Tus datos</h3><p class="nota">Las copias de seguridad están en Palmarés.</p><button id="ajPal" class="sec">Ir a Palmarés</button>
     </aside>
   </section>
@@ -453,14 +454,17 @@
 <section id="editor" class="velo" hidden><div class="caja editor">
   <div class="lz"><canvas id="eLz" aria-label="Lienzo para dibujar el circuito"></canvas><p id="eAyuda">Traza el circuito de una vez, con el ratón o el dedo. Se cierra solo al soltar.</p></div>
   <div class="ctl">
-    <h2>Tu circuito</h2>
+    <h2 id="eTit">Tu circuito</h2>
     <label>Nombre<input type="text" id="eNom" maxlength="30"></label>
+    <div class="seg" id="eMod" role="group" aria-label="Herramienta"><button type="button" data-v="dibuja">Dibujar</button><button type="button" data-v="mueve">Mover la pista</button></div>
+    <label class="desl">Cuánto arrastra a su alrededor<input type="range" id="eAlc" min="4" max="60" value="22"></label>
+    <div class="fila dos"><button type="button" id="eDes" class="sec">Deshacer</button><button type="button" id="eInv" class="sec">Invertir el sentido</button></div>
     <label class="desl">Longitud <output id="eKmO"></output><input type="range" id="eKm" min="1.5" max="12" step=".1"></label>
     <label class="desl">Relieve <output id="eReO"></output><input type="range" id="eRe" min="0" max="100" step="5"></label>
     <label class="desl">Anchura <output id="eAnO"></output><input type="range" id="eAn" min="8" max="18" step=".5"></label>
     <label>Entorno<select id="eBio"><option value="mediterraneo">Mediterráneo</option><option value="bosque">Bosque</option><option value="alpino">Alpino</option><option value="pradera">Pradera</option><option value="tropical">Tropical</option><option value="desierto">Desierto</option><option value="seco">Monte seco</option><option value="urbano">Urbano</option></select></label>
     <div class="fila dos"><button id="eAzar" class="sec">Generar otro</button><button id="eLimpia" class="sec">Borrar</button></div>
-    <button id="eGuarda" class="cta">Guardar y usar</button><button id="eCierra" class="sec">Cancelar</button>
+    <div class="ePie"><button id="eGuarda" class="cta">Guardar y usar</button><button id="eOtro" class="sec" hidden>Guardar como otro</button><button id="eCierra" class="sec">Cancelar</button></div>
   </div>
 </div></section>
 <!--MOTOR-->

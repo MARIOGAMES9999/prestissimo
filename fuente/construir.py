@@ -83,26 +83,30 @@ INSTALABLE = """<link rel="manifest" href="manifest.webmanifest">
 
 def huella(b): return hashlib.sha256(b).hexdigest()[:10]
 
+def avisosSW(v):
+    """La parte del trabajador de servicio que recibe avisos con el juego cerrado: firmas, cifrado y textos de la novedad en cada idioma"""
+    t = (SRC / '09l_novedades.js').read_text(); saca = lambda k: re.search(k + r": '((?:[^'\\\\]|\\\\.)*)'", t).group(1).replace("\\\\'", "'"); n = [saca('titulo'), saca('lema')]; d = {'es': n, **{i: [json.loads((IDI / f'{i}.json').read_text()).get(x, x) for x in n] for i in ('en', 'fr')}}
+    return LLAV + '\n' + (SRC / '13a0_cifrado.js').read_text() + f"const VERS = '{v}', NOVV = {json.dumps(d, ensure_ascii=False)};\n" + (SRC / 'sw' / 'avisos.js').read_text()
+
 def instalable(a):
     """Lo que necesita la edición web para instalarse, descargarse entera y funcionar sin conexión. Devuelve la página ya con la lista de archivos"""
     v = re.search(r"v: '([\d.]+)', fecha", (SRC / '09l_novedades.js').read_text()).group(1)
-    for n in ('icono-192', 'icono-512', 'icono-180', 'icono-mascara'): shutil.copy(REC / f'{n}.png', ABI / f'{n}.png')
+    for n in ('icono-192', 'icono-512', 'icono-180', 'icono-mascara', 'icono-aviso'): shutil.copy(REC / f'{n}.png', ABI / f'{n}.png')
     shutil.rmtree(ABI / 'hd', True); shutil.copytree(REC / 'hd', ABI / 'hd'); shutil.rmtree(ABI / 'capturas', True); (ABI / 'capturas').mkdir()
     for n in ('nov_3', 'nov_2_0', 'nov_3_1'): shutil.copy(REC / f'{n}.webp', ABI / 'capturas' / f'{n}.webp')
     F = {str(p.relative_to(ABI)): [huella(p.read_bytes()), p.stat().st_size] for d in ('datos', 'son', 'mus', 'videos', 'hd') for p in sorted((ABI / d).rglob('*')) if p.is_file()}
     H = {p.stem: f'hd/{p.name}' for p in sorted((ABI / 'hd').iterdir())}; hh = huella(json.dumps([F[x] for x in H.values()]).encode()); hg = huella((a + json.dumps(F)).encode())
     a = a.replace('<!--PAQUETE-->', '<script>Object.assign(DATOS,' + json.dumps({'huellas': F, 'hd': H, 'huellaHd': hh, 'huella': hg}, separators=(',', ':')) + ')</script>')
     ico = [{'src': 'icono-192.png', 'sizes': '192x192', 'type': 'image/png'}]
-    M = {'name': 'Prestissimo', 'short_name': 'Prestissimo', 'description': 'Juego de carreras 3D: coches, motos, circuitos reales, retos diarios y multijugador.', 'lang': 'es', 'start_url': './?app=1', 'scope': './', 'id': './', 'display': 'fullscreen', 'display_override': ['fullscreen', 'standalone'], 'orientation': 'any', 'background_color': '#15171a', 'theme_color': '#15171a', 'categories': ['games', 'sports'],
+    M = {'name': 'Prestissimo', 'short_name': 'Prestissimo', 'description': 'Juego de carreras 3D: coches, motos, circuitos reales, retos diarios y multijugador.', 'lang': 'es', 'start_url': './?app=1', 'scope': './', 'id': './', 'display': 'fullscreen', 'display_override': ['fullscreen', 'standalone'], 'orientation': 'any', 'launch_handler': {'client_mode': ['focus-existing', 'auto']}, 'background_color': '#15171a', 'theme_color': '#15171a', 'categories': ['games', 'sports'],
          'icons': ico + [{'src': 'icono-512.png', 'sizes': '512x512', 'type': 'image/png'}, {'src': 'icono-mascara.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
          'shortcuts': [{'name': n, 'url': f'./?app=1#ir-{k}', 'icons': ico} for k, n in (('carrera', 'Carrera rápida'), ('multi', 'Multijugador'), ('crono', 'Contrarreloj'))],
          'screenshots': [{'src': f'capturas/{n}.webp', 'sizes': '1280x640', 'type': 'image/webp', 'label': t, **f} for n, t, f in (('nov_3', 'MotoGP', {'form_factor': 'wide'}), ('nov_3_1', 'Fórmula 1', {'form_factor': 'wide'}), ('nov_2_0', 'Carrera de piloto', {}))]}
-    (ABI / 'manifest.webmanifest').write_text(json.dumps(M, ensure_ascii=False, indent=1))
+    shutil.copy(R / 'cartero' / 'cartero.json', ABI / 'cartero.json'); (ABI / 'manifest.webmanifest').write_text(json.dumps(M, ensure_ascii=False, indent=1))
     (ABI / 'sw.js').write_text("""// Prestissimo sin conexión. La página tiene una caja por versión; los demás archivos van en un paquete aparte y se piden con su huella (?h=)
-const CAJA = 'prestissimo-%s-%s', PAQ = 'paquete-prestissimo', FIJOS = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
+const CAJA = 'prestissimo-%s-%s', PAQ = 'paquete-prestissimo', FIJOS = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-aviso.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CAJA).then(c => c.addAll(FIJOS.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k.startsWith('prestissimo-') && k !== CAJA).map(k => caches.delete(k)))).then(() => self.clients.claim())));
-self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(L => L[0] ? L[0].focus() : clients.openWindow('./'))); });
+self.addEventListener('activate', e => e.waitUntil((async () => { const V = (await caches.keys()).filter(k => k.startsWith('prestissimo-') && k !== CAJA); await Promise.all(V.map(k => caches.delete(k))); await self.clients.claim(); if (V.length) await estrenaV(V); })()));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || e.request.headers.has('x-paquete')) return;
   if (e.request.mode === 'navigate') {
@@ -116,7 +120,7 @@ self.addEventListener('fetch', e => {
   if (u.searchParams.has('h')) { e.respondWith(caches.open(PAQ).then(c => c.match(e.request.url, { ignoreVary: true }).then(r => r || fetch(e.request).then(q => { if (q.ok && q.status === 200) c.put(e.request.url, q.clone()).catch(() => { }); return q; })))); return; }
   e.respondWith(caches.open(CAJA).then(c => c.match(e.request)).then(r => r || fetch(e.request)));
 });
-""" % (v, hg)); print('paquete', len(F), 'archivos,', round(sum(x[1] for x in F.values()) / 1e6, 1), 'MB'); return a
+""" % (v, hg) + avisosSW(v)); print('paquete', len(F), 'archivos,', round(sum(x[1] for x in F.values()) / 1e6, 1), 'MB'); return a
 
 def web():
     if WEB.exists(): shutil.rmtree(WEB)

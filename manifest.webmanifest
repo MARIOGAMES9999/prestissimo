@@ -12,6 +12,12 @@
   "standalone"
  ],
  "orientation": "any",
+ "launch_handler": {
+  "client_mode": [
+   "focus-existing",
+   "auto"
+  ]
+ },
  "background_color": "#15171a",
  "theme_color": "#15171a",
  "categories": [

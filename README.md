@@ -31,7 +31,15 @@ Conviene saber:
 - Los mensajes van cifrados de extremo a extremo y esperan en repetidores públicos de la red nostr hasta que la otra persona abre el juego. Los repetidores ven la dirección IP de quien se conecta y qué clave recibe algo, pero no quién lo manda ni qué dice. Suelen guardarlo semanas, no para siempre.
 - El nombre de usuario, el nombre en el juego, el casco, la frase y el nivel los puede ver cualquiera que te busque. El perfil completo y si estás conectado, solo tus amigos.
 - El nombre de usuario es del primero que lo reserva, y todos los navegadores lo comprueban con su firma. Al no haber una autoridad central, alguien que modificara el juego podría intentar saltárselo, pero no hacerse pasar por un amigo que ya tengas: se reconocen por su clave.
-- Los avisos llegan con el juego abierto, aunque sea en otra pestaña. Con el juego cerrado, esperan a que lo abras.
+- En el navegador, los avisos llegan con el juego abierto, aunque sea en otra pestaña. Con el juego cerrado, hace falta tenerlo instalado (siguiente apartado).
+
+## Avisos con el juego cerrado
+
+Con el juego instalado, en «Avisos fuera del juego» (Ajustes, o Amigos y tu cuenta) se activan los de mensajes, solicitudes, invitaciones, versiones nuevas y torneo del domingo, cada uno por separado. Al tocar uno se abre el chat, la solicitud o la sala.
+
+- En Android, Windows, Mac y Linux va con Chrome o Edge; en iPhone y iPad, con el juego añadido a la pantalla de inicio desde Safari (iOS 16.4 o posterior).
+- Van cifrados de un amigo a otro. Los entrega el servicio de avisos del dispositivo (Google, Apple, Microsoft o Mozilla), que ve que llega algo, no qué dice.
+- Para que lleguen al momento hace falta el [cartero](fuente/cartero/LEEME.md), un reenviador que no guarda nada. Sin él, Chrome y Edge miran si hay algo una o dos veces al día, cuando el sistema quiere, y en iPhone no llegan.
 
 ## Idiomas
 
@@ -43,6 +51,7 @@ Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switc
 
 ## Versiones
 
+- V4.4 (29/12/2026): avisos con el juego instalado y cerrado (mensajes, solicitudes, invitaciones, versiones nuevas y torneo), que llevan al chat, a la solicitud o a la sala, con contador en el icono; y circuitos propios que se pueden modificar (arrastrando la pista por cualquier punto, con deshacer e invertir el sentido, y cambiando longitud, relieve, anchura y entorno), guardar como otro y renombrar sin perder los tiempos.
 - V4.3 (29/12/2026): amigos con nombre de usuario único, solicitudes, chat cifrado que espera a que el otro abra el juego, perfil, clasificación entre amigos, cara a cara, y diseños, estadísticas, logros, circuitos, resultados y retos para enseñar; invitación a la sala con un aviso y un botón, también en plena carrera; circuitos dibujados con permiso (solo ver, salas o uso libre), utilizables en salas y publicables en Comunidad; juego en español, inglés y francés; lista de pilotos con diferencias en segundos en el móvil, y panel de boxes del móvil en una tira fina que deja ver la pista.
 - V4.2 (29/12/2026): la pista se moja y se seca poco a poco y se mide en porcentaje, con lluvia floja (intermedios) y fuerte (lluvia extrema); tiempo aleatorio; preparación con el equipo antes de salir (previsión, neumáticos, estrategia, combustible y reglajes), también en línea y a pantalla partida; línea de frenada recalculada con el agua, el neumático, el desgaste y los daños; flechas en el suelo hasta tu box y marcha atrás con cámara de maniobra; mapa ampliado de serie, que te sigue y gira, con zonas de frenada (el completo se elige en los ajustes), y solo música con ritmo en la pista.
 - V4.1 (29/12/2026): ratón virtual con el mando (Y o △ lo enciende, la palanca izquierda lo mueve y A pulsa o arrastra); el coche y el circuito cambian según los señalas con la cruceta; el recuadro de la opción elegida ya no se pierde al cambiar de pestaña; vueltas y rivales en cuadrícula; flechas en la fila de coches, y el minijuego de boxes responde a la A; en carrera, la parada se pide y se elige (neumáticos, combustible y reparación) con la cruceta y A, también a pantalla partida, y el mando responde mientras el coche entra solo, en la parada y con la IA al volante.

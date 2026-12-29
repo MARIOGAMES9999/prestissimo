@@ -66,7 +66,7 @@ function circuitoDesdePuntos(def) {
   const h0 = Math.min(...H); H = H.map(h => h - h0);
   const grid = new Float32Array(nx * ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) grid[j * nx + i] = alt(lerp(bx[0], bx[1], i / (nx - 1)), lerp(by[1], by[0], j / (ny - 1))) - h0;
   const far = new Float32Array(18 * 144); for (let r = 0; r < 18; r++) for (let a = 0; a < 144; a++) { const R = 1200 * (32000 / 1200) ** (r / 17), t = a / 144 * TAU, x = Math.sin(t) * R, y = Math.cos(t) * R; far[r * 144 + a] = alt(x, y) - h0 + relieve * 900 * smooth(3000, 16000, R) * fbm2(x / 5200 + semilla, y / 5200, 4) ** 1.6; }
-  return { id, name: nombre, loc: 'Circuito propio', cc: '', w: ancho || 12.5, bio, water: null, kerb: 'rw', street: bio === 'urbano' || bio === 'tropicalurbano', lat: 40, h0: 0, n, L: km * 1000, nx, ny, bx, by, lab: [], X, Y, H, grid, far, propio: true };
+  return { id, name: nombre, loc: 'Circuito propio', cc: '', w: ancho || 12.5, bio, water: null, kerb: 'rw', street: bio === 'urbano' || bio === 'tropicalurbano', lat: 40, h0: 0, n, L: km * 1000, nx, ny, bx, by, lab: [], X, Y, H, grid, far, propio: true, ed: { esc, mx, my, off } };
 }
 function trazadoAleatorio(semilla) { // polígono radial perturbado con rizos, cerrado y sin cruces
   const r = rng(semilla), k = 10 + Math.floor(r() * 8), P = []; const al = .55 + r() * .4;

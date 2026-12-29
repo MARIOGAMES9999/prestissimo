@@ -3,6 +3,14 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '4.4', fecha: '2026-12-29', img: 'nov_4_4', titulo: 'Te avisa aunque no juegues', lema: 'Con el juego instalado, las solicitudes, los mensajes y las invitaciones te llegan aunque esté cerrado. Y tus circuitos ya se pueden retocar.', accion: ['Activar los avisos', () => { cierraNov(); abreAvisos(); }], puntos: [
+    ['Avisos con el juego cerrado', 'Te piden amistad, te escriben, te invitan a una sala o te aceptan, y te enteras por el teléfono o el ordenador. Hace falta tener el juego instalado y activarlos. Según el dispositivo, llegan al momento o cuando el sistema revisa el juego.'],
+    ['Un toque y dentro', 'El aviso te lleva al chat, a la solicitud o directamente a la sala. Y el icono del juego lleva la cuenta de lo que tienes sin leer.'],
+    ['Versiones nuevas', 'Cuando sale una actualización, también te avisa, y al abrir el juego ya la tienes puesta.'],
+    ['Tú decides cuáles', 'Mensajes, solicitudes, invitaciones, actualizaciones y torneos se activan por separado en Amigos, en tu cuenta. Van cifrados: por el camino nadie puede leerlos.'],
+    ['Modifica tus circuitos', 'Agarra la pista por cualquier punto y arrástrala. También cambian longitud, relieve, anchura y entorno, y se puede deshacer o invertir el sentido.'],
+    ['Cámbiales el nombre', 'Con un botón en la ficha del circuito, sin perder tus tiempos.'],
+  ] },
   { v: '4.3', fecha: '2026-12-29', img: 'nov_4_3', titulo: 'Mejor con amigos', lema: 'Añádelos por su nombre de usuario, chatea, enséñales lo tuyo y llámalos a tu sala con un toque. Y ahora, en tres idiomas.', accion: ['Abrir amigos', () => { cierraNov(); abreAmigos(); }], puntos: [
     ['Tu nombre de usuario', 'Único y solo tuyo: con él te añaden. Aparte va tu nombre en el juego, el que se ve en pista. Sin correo ni contraseña.'],
     ['Un chat que espera', 'Va cifrado y llega aunque tu amigo no esté jugando. Verás si lo ha recibido y si lo ha leído, y podrás responder a un mensaje concreto o reaccionar.'],
