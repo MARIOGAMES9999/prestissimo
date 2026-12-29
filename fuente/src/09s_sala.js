@@ -36,7 +36,7 @@ function leeChat(S, I) {
   }
 }
 const mensajesQueVan = S => J.red ? S.mios.filter(m => ahora() - m[2] < 12000).slice(-2) : S.mios;
-const salaVisible = () => ES.tab === 'multi' && J.multiV === 'red' && J.estado === 'menu' && !document.hidden;
+const salaVisible = () => (RED.sala?.tor ? ES.tab === 'torneo' : ES.tab === 'multi' && J.multiV === 'red') && J.estado === 'menu' && !document.hidden;
 function insignia() { const b = $('tab-multi'), n = RED.sala?.sinLeer || 0; if (n) b.dataset.pend = n > 9 ? '9+' : n; else delete b.dataset.pend; pintaEnSala(); }
 // ── Puntos de la noche: cada uno lleva los suyos mientras siga en la sala ──
 function anotaSala(p, aband) { const S = RED.sala; if (!S || !J.red || S.ptId === J.red.id || (J.humanos?.length || 0) < 2) return; S.ptId = J.red.id; S.pt[2]++; if (!aband) { S.pt[0] += PTS_SALA[p - 1] || 0; if (p === 1) S.pt[1]++; } }

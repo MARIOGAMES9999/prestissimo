@@ -25,6 +25,7 @@ Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switc
 
 ## Versiones
 
+- V4 (29/12/2026): rivales menos previsibles (cada piloto elige cómo toma cada curva), podio con trofeos y champán al acabar, torneo en línea todos los domingos, tu escudería del Mánager en carrera rápida y modos libres, diferencias en segundos medidas por puntos de paso como en la F1, menús nuevos con color y cartel para cada modo, pantallas propias para el móvil en vertical y en horizontal, y todo el juego manejable solo con mando.
 - V3.7 (29/12/2026): clasificación nueva: Q1, Q2 y Q3 con todos los coches rodando de verdad (tráfico, banderas, eliminados, garaje y neumáticos; en MotoGP, con su formato), o una vuelta lanzada contra el fantasma de quien va primero en cada momento; se puede rebobinar, y es opcional que eso anule la vuelta; 52 temas de música en ocho estilos, con descarga opcional; el panel de música se abre por delante de la pausa.
 - V3.6 (28/12/2026): modo Caos, con nueve poderes, para una persona, a pantalla partida y en línea; Momentos, quince situaciones ya montadas con tres estrellas cada una; resumen automático de la carrera con cámaras de televisión y cámara lenta, que se puede guardar en vídeo.
 - V3.5 (28/12/2026): música en los menús, ocho temas de Kevin MacLeod con licencia CC BY 4.0, con volumen propio y lista a tu gusto; al empezar la carrera se quita o se queda más baja, según prefieras.

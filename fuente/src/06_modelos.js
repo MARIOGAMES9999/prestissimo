@@ -10,9 +10,9 @@ async function cargarCocheBase() { // malla detallada (Car Concept, Khronos, CC 
 }
 // ── materiales ──
 const SIN_BLUR = s => { s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n gl_FragColor.a=0.;'); };
-const ACABADOS = { metalizado: [.6, .3, 1, .8], brillo: [0, .5, 1, 0], mate: [.35, .62, .05, .3], perlado: [.35, .3, 1, 1], cromado: [1, .08, 1, 0], satinado: [.55, .43, .22, .15], caramelo: [.85, .2, 1, .4], escama: [.5, .27, 1, 2.2], titanio: [1, .34, .35, .15], espejo: [1, .025, 1, 0] };
+const TONO = { oroT: '#ffc042', plataT: '#e6ebf0', bronceT: '#cf8448' }, ACABADOS = { oroT: [1, .2, 1, 1.1], plataT: [1, .16, 1, .8], bronceT: [1, .25, 1, 1], metalizado: [.6, .3, 1, .8], brillo: [0, .5, 1, 0], mate: [.35, .62, .05, .3], perlado: [.35, .3, 1, 1], cromado: [1, .08, 1, 0], satinado: [.55, .43, .22, .15], caramelo: [.85, .2, 1, .4], escama: [.5, .27, 1, 2.2], titanio: [1, .34, .35, .15], espejo: [1, .025, 1, 0] };
 function pintura(col, acabado, lib, dim, o = {}) { // clearcoat + escamas metálicas + decoración proyectada
-  const [me, ro, cc, es] = ACABADOS[acabado] || ACABADOS.brillo, suc = o.suc || { value: 0 }; const m = mat({ color: new THREE.Color(col), metalness: me, roughness: ro, clearcoat: cc, clearcoatRoughness: .035, side: o.side || 0, vertexColors: !!o.ao }, s => { if (o.ao) conAO(s);
+  col = TONO[acabado] || col; const [me, ro, cc, es] = ACABADOS[acabado] || ACABADOS.brillo, suc = o.suc || { value: 0 }; const m = mat({ color: new THREE.Color(col), metalness: me, roughness: ro, clearcoat: cc, clearcoatRoughness: .035, side: o.side || 0, vertexColors: !!o.ao }, s => { if (o.ao) conAO(s);
     s.uniforms.uLib = { value: lib ? lib.a : null }; s.uniforms.uPar = { value: lib ? lib.b : null }; s.uniforms.uDim = { value: dim }; s.uniforms.uEsc2 = { value: es }; s.uniforms.uSuc = m.userData.suc; s.uniforms.uLuz = o.luz || (o.luz = { value: new THREE.Vector3() }); m.userData.luz = o.luz;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLo,vLn;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLo=position; vLn=normal;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>

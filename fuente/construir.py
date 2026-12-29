@@ -16,7 +16,7 @@ ENT = sorted((REC / 'entorno').glob('*.json')) # entorno real de cada circuito
 def entorno(d): (d / 'datos' / 'entorno').mkdir(parents=True, exist_ok=True); [shutil.copy(q, d / 'datos' / 'entorno' / q.name) for p in ENT for q in (p, p.with_suffix('.webp'))]
 def sonidos(d): (d / 'son').mkdir(exist_ok=True); [shutil.copy(REC / f'son_{k}.{x}', d / 'son' / f'{k}.{x}') for k in BAN for x in ('mp3', 'json')]; shutil.rmtree(d / 'mus', True); shutil.copytree(REC / 'mus', d / 'mus', ignore=shutil.ignore_patterns('*.md'))
 limpia = lambda s: re.sub(r"\bdata:(?=[A-Za-z_$][\w$.]*[,}\s])", 'data: ', s)
-tres = limpia((REC / 'three.js').read_text().replace('</script', '<\\/script')); js = limpia(leeJS()); css = (SRC / 'estilo.css').read_text() + (SRC / 'estilo2.css').read_text(); plant = (SRC / 'plantilla.html').read_text()
+tres = limpia((REC / 'three.js').read_text().replace('</script', '<\\/script')); js = limpia(leeJS()); css = (SRC / 'estilo.css').read_text() + (SRC / 'estilo2.css').read_text() + (SRC / 'estilo3.css').read_text(); plant = (SRC / 'plantilla.html').read_text()
 
 def incrustado(red='', mods=True):
     d = [f"DATOS[{json.dumps(p.stem)}]='data:image/{'webp' if p.suffix == '.webp' else 'jpeg'};base64,{b64(p)}';" for p in IMG]

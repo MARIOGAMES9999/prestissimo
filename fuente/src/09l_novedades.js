@@ -3,6 +3,14 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '4', fecha: '2026-12-29', img: 'nov_4', titulo: 'Al podio', lema: 'Rivales con ideas propias, un torneo cada domingo, tu escudería en cualquier carrera y el juego entero con otra cara.', accion: ['Ver el torneo del domingo', () => { cierraNov(); entraModo('torneo'); }], puntos: [
+    ['Rivales imprevisibles', 'Ya no van sobre raíles: cada piloto apura, se abre, cierra la puerta o busca otra trazada, y de vez en cuando se pasa de frenada.'],
+    ['Podio y celebraciones', 'Parque cerrado, trofeos, banderas y champán al acabar cada carrera. Elige tu celebración, o sáltatelo con un botón.'],
+    ['Torneo del domingo', 'Una carrera larga por internet, con otro circuito y otro coche cada semana. Tu mejor vuelta decide la parrilla y el puesto, el premio.'],
+    ['Tu escudería, donde quieras', 'El equipo del Mánager también corre en carrera rápida y en los modos libres, con el nivel que tenga en ese momento.'],
+    ['Diferencias de verdad', 'Los segundos con cada rival se miden como en la Fórmula 1: el tiempo que pasa entre un coche y otro por el mismo punto.'],
+    ['Otra cara, en cualquier pantalla', 'Cada modo estrena color y cartel propios. Todo se adapta al móvil, en vertical y en horizontal, y se maneja entero con un mando.'],
+  ] },
   { v: '3.7', fecha: '2026-12-29', img: 'nov_3_7', titulo: 'La pole se gana', lema: 'Clasificación nueva de principio a fin, y más de dos horas y media de música.', accion: ['Probar la clasificación', () => { cierraNov(); CFG.clasif = CFG.clasif || 2; guarda(); pintaClasif(); entraModo('carrera'); }], puntos: [
     ['Q1, Q2 y Q3 de verdad', 'Los 22 coches salen, calientan, lanzan su vuelta y vuelven a boxes. Hay tráfico, banderas, pista que mejora y seis eliminados en cada corte.'],
     ['O una vuelta lanzada', 'Una sola oportunidad contra el fantasma de quien va primero en cada momento. Puede cambiar de coche varias veces en la misma vuelta.'],

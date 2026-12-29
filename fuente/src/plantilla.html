@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Prestissimo</title>
 <meta name="claude:search" content="Juego de carreras 3D en el navegador, en español. Modo carrera de piloto, de la cantera a la Fórmula 1, y modo Mánager con desarrollo del monoplaza, fichajes y carreras en directo desde el muro. Parrilla de Fórmula 1 y Fórmula 2 con sus escuderías y pilotos. Se elige y personaliza uno de los 18 coches y se corre en 45 circuitos reales con su relieve o en uno dibujado por ti: carrera, campeonato, eliminación, contrarreloj, derrape o libre. Multijugador de hasta cuatro personas a pantalla partida y en línea, con salas públicas o privadas por código. Boxes, reglamento FIA, clima, rebobinado, telemetría, repetición y modo foto. Aspecto fotorrealista, estilo simulador tipo Fórmula 1, Gran Turismo o Forza Horizon.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--INSTALABLE-->
 <style>
 /*FUENTES*/
@@ -31,7 +31,7 @@
 <main id="menu" hidden>
   <div id="avisoG" role="status" hidden><p>Tu navegador no está usando la tarjeta gráfica, así que el juego irá lento. Actívala en los ajustes del navegador, apartado Sistema: «Usar aceleración gráfica cuando esté disponible». Después, reinicia el navegador.</p><button id="avisoGx" class="sec">Entendido</button></div>
   <header>
-    <button id="btnIni" type="button">Menú</button><b class="marca" id="tMod"></b>
+    <button id="btnIni" type="button">Menú</button><i id="tIco" aria-hidden="true"></i><b class="marca" id="tMod"></b>
     <nav role="tablist">
       <button id="tab-hoy" role="tab" aria-selected="true" hidden>Hoy</button>
       <button id="tab-coche" role="tab" aria-selected="false">Coche</button>
@@ -45,6 +45,7 @@
 
   <div class="hueco" id="hueco"></div>
 
+  <section id="p-torneo" class="paneles" hidden><div class="torC" id="torC"></div></section>
   <section id="p-hoy" class="paneles">
     <aside class="panel ancho hoy" aria-label="Hoy">
       <h2 id="hoyT"></h2>
@@ -118,45 +119,55 @@
   </section>
 
   <section id="p-carrera" class="paneles" hidden>
-    <aside class="panel ancho" aria-label="Configurar carrera">
-      <fieldset class="fisF"><legend>Conducción</legend><div class="fisS"></div><p id="notaFis" class="nota" hidden></p></fieldset>
+    <div id="cartel" class="cartel"></div>
+    <aside class="panel ancho conf" aria-label="Configurar carrera">
       <fieldset class="seg" id="modo"><legend>Modo</legend></fieldset>
-      <div class="soloCamp" id="campCaja">
+      <section class="blq soloCamp" id="campCaja" data-b="fin"><h3>La copa</h3>
         <label>Copa<select id="copa"></select></label>
         <ol id="campCal"></ol>
         <div id="campTab" class="tcamp"></div>
         <button id="campNuevo" class="sec">Empezar esta copa de cero</button>
-      </div>
-      <div class="fila tres soloCarrera">
-        <label id="lVueltas">Vueltas<input type="number" id="vueltas" min="1" max="60" inputmode="numeric"></label>
-        <label>Rivales<input type="number" id="rivales" min="1" max="21" inputmode="numeric"></label>
-        <label id="lSalida">Salgo<select id="salida"><option value="ultimo">El último</option><option value="medio">En mitad</option><option value="pole">En la pole</option></select></label>
-      </div>
-      <div class="fila dos soloCarrera">
-        <label>Parrilla<select id="parrilla"><option value="igual">Mismo coche que yo</option><option value="clase">Coches parecidos</option><option value="todos">Mezcla total</option></select></label>
-        <label>Dificultad<select id="nivel"><option value="0">Fácil</option><option value="1">Media</option><option value="2">Difícil</option><option value="3">Leyenda</option><option value="auto">Se adapta a ti</option></select></label>
-      </div>
-      <div class="fila dos soloCarrera conPit">
-        <label>Neumáticos y combustible<select id="desgaste"><option value="no">Sin desgaste</option><option value="real">Desgaste real</option><option value="x4">Desgaste x4</option><option value="x10">Desgaste x10</option></select></label>
-        <label>Salgo con<select id="comp"><option value="auto">Lo que diga el equipo</option><option value="B">Blandos</option><option value="M">Medios</option><option value="D">Duros</option><option value="I">Intermedios</option><option value="L">Lluvia</option></select></label>
-      </div>
-      <fieldset class="soloCarrera clF"><legend>Clasificación</legend><div class="seg" id="clS" role="group" aria-label="Clasificación"></div><p class="nota" id="clN"></p>
+      </section>
+      <section class="blq" data-b="carrera"><h3>La carrera</h3>
+        <div class="fila tres soloCarrera">
+          <label id="lVueltas">Vueltas<input type="number" id="vueltas" min="1" max="60" inputmode="numeric"></label>
+          <label>Rivales<input type="number" id="rivales" min="1" max="21" inputmode="numeric"></label>
+          <label id="lSalida">Salgo<select id="salida"><option value="ultimo">El último</option><option value="medio">En mitad</option><option value="pole">En la pole</option></select></label>
+        </div>
+        <div class="fila dos soloCarrera">
+          <label>Parrilla<select id="parrilla"><option value="igual">Mismo coche que yo</option><option value="clase">Coches parecidos</option><option value="todos">Mezcla total</option></select></label>
+          <label>Dificultad<select id="nivel"><option value="0">Fácil</option><option value="1">Media</option><option value="2">Difícil</option><option value="3">Leyenda</option><option value="auto">Se adapta a ti</option></select></label>
+        </div>
+      </section>
+      <section class="blq" data-b="amb"><h3>Ambiente</h3><fieldset class="seg ambS" id="ambiente"></fieldset></section>
+      <section class="blq" data-b="cond"><h3>Conducción</h3><fieldset class="fisF"><div class="fisS"></div><p id="notaFis" class="nota" hidden></p></fieldset></section>
+      <section class="blq" data-b="cla"><h3>Clasificación</h3>
+        <fieldset class="soloCarrera clF"><div class="seg" id="clS" role="group" aria-label="Clasificación"></div><p class="nota" id="clN"></p>
         <div id="clO" class="fila dos"><label id="clDL">Duración de cada tanda<select id="clDur"><option value="corta">Corta: lo justo para un intento o dos</option><option value="media">Media: la mitad de la oficial</option><option value="real">Oficial: 18, 15 y 13 minutos</option></select></label><label class="clFa"><input type="checkbox" id="clFan"> Fantasma de quien va primero</label><label class="clFa"><input type="checkbox" id="clReb"> Rebobinar anula la vuelta</label></div></fieldset>
-      <fieldset class="ayudas soloCarrera conPit"><legend>Reglas de carrera</legend>
-        <label><input type="checkbox" id="x-obligatoria"> Parada obligatoria</label>
-        <label><input type="checkbox" id="x-dano"> Daños</label>
-        <label><input type="checkbox" id="x-averias"> Averías y coche de seguridad virtual</label>
-        <label><input type="checkbox" id="x-grave"> Daños graves: suspensión, motor y abandono</label>
-        <label id="lRend"><input type="checkbox" id="x-rendReal"> Cada escudería corre con el nivel de su coche real</label>
-      </fieldset>
-      <p id="planPit" class="nota soloCarrera conPit"></p>
-      <fieldset class="seg" id="limites"><legend>Límites de pista</legend></fieldset>
-      <p id="notaLim" class="nota"></p>
-      <label>Rebobinar<select id="rebob"><option value="no">Desactivado</option><option value="3">Tres veces por carrera</option><option value="si">Sin límite</option></select></label>
-      <fieldset class="seg" id="ambiente"><legend>Ambiente</legend></fieldset>
-      <fieldset class="fisF"><legend>Ayudas a la conducción</legend><div class="ayudas ayuS"></div></fieldset>
+      </section>
+      <section class="blq" data-b="est"><h3>Estrategia</h3>
+        <div class="fila dos soloCarrera conPit">
+          <label>Neumáticos y combustible<select id="desgaste"><option value="no">Sin desgaste</option><option value="real">Desgaste real</option><option value="x2">Desgaste x2</option><option value="x4">Desgaste x4</option><option value="x10">Desgaste x10</option></select></label>
+          <label>Salgo con<select id="comp"><option value="auto">Lo que diga el equipo</option><option value="B">Blandos</option><option value="M">Medios</option><option value="D">Duros</option><option value="I">Intermedios</option><option value="L">Lluvia</option></select></label>
+        </div>
+        <p id="planPit" class="nota soloCarrera conPit"></p>
+      </section>
+      <section class="blq" data-b="reg"><h3>Reglas</h3>
+        <fieldset class="seg" id="limites"><legend>Límites de pista</legend></fieldset>
+        <p id="notaLim" class="nota"></p>
+        <fieldset class="ayudas soloCarrera conPit">
+          <label><input type="checkbox" id="x-obligatoria"> Parada obligatoria</label>
+          <label><input type="checkbox" id="x-dano"> Daños</label>
+          <label><input type="checkbox" id="x-averias"> Averías y coche de seguridad virtual</label>
+          <label><input type="checkbox" id="x-grave"> Daños graves: suspensión, motor y abandono</label>
+          <label id="lRend"><input type="checkbox" id="x-rendReal"> Cada escudería corre con el nivel de su coche real</label>
+        </fieldset>
+        <label>Rebobinar<select id="rebob"><option value="no">Desactivado</option><option value="3">Tres veces por carrera</option><option value="si">Sin límite</option></select></label>
+      </section>
+      <section class="blq" data-b="ayu"><h3>Ayudas a la conducción</h3><fieldset class="fisF"><div class="ayudas ayuS"></div></fieldset></section>
+      <section class="blq" data-b="fin"><h3>Al terminar</h3><div class="fila dos soloCarrera"><label>Podio<select id="rPod"><option value="si">Entero</option><option value="corto">Corto</option><option value="no">No</option></select></label><label>Tu celebración<select id="rCel"></select></label></div></section>
     </aside>
-    <div class="ficha">
+    <div class="ficha" hidden>
       <p class="clase" id="rCoche"></p>
       <h2 id="rCirc"></h2>
       <div class="teclas" id="teclas"></div>
@@ -298,9 +309,9 @@
   <p class="nota" id="mzCr"></p>
   <div class="fila dos"><button id="mzOn" type="button"></button><button id="mzX" class="cta" type="button">Listo</button></div>
 </div></section>
-<section id="momentos" class="velo" role="dialog" aria-modal="true" aria-label="Momentos" hidden><div class="caja grande"><div id="momL"></div><button id="moX" class="sec">Cerrar</button></div></section>
+<section id="momentos" class="velo" role="dialog" aria-modal="true" aria-label="Momentos" hidden><div class="caja pag"><div id="momL"></div><button id="moX" class="sec">Cerrar</button></div></section>
 <section id="momFin" class="velo" role="dialog" aria-modal="true" aria-label="Resultado del momento" hidden><div class="caja" id="momC"></div></section>
-<section id="escuela" class="velo" role="dialog" aria-modal="true" aria-label="Escuela de pilotaje" hidden><div class="caja grande"><div id="escC"></div><button id="escX" class="sec">Cerrar</button></div></section>
+<section id="escuela" class="velo" role="dialog" aria-modal="true" aria-label="Escuela de pilotaje" hidden><div class="caja pag"><div id="escC"></div><button id="escX" class="sec">Cerrar</button></div></section>
 <section id="lecFin" class="velo" role="dialog" aria-modal="true" aria-label="Resultado de la lección" hidden><div class="caja" id="lecC"></div></section>
 <section id="retado" class="velo" role="dialog" aria-modal="true" aria-label="Te han retado" hidden><div class="caja" id="retadoC"></div></section>
 <section id="calib" role="dialog" aria-modal="true" aria-labelledby="caT" hidden><div><p id="caN"></p><h2 id="caT"></h2><p id="caP"></p><canvas id="caG" width="560" height="330"></canvas><p id="caE" role="status"></p><div class="caB"><button id="caIr" class="cta"></button><button id="caRe" class="sec">Repetir</button><button id="caX" class="sec">Cancelar</button></div></div></section>
@@ -333,7 +344,8 @@
   <div class="scroll"><h3>Posición vuelta a vuelta</h3><svg id="fGraf"></svg></div>
   <div id="fCampC"><h3>Campeonato</h3><div id="fCamp" class="tcamp"></div></div>
   <div id="fResF" class="fila dos" hidden><button id="fRes" class="cta">Ver el resumen de la carrera</button><button id="fVid" class="sec">Guardarlo en vídeo</button></div>
-  <div class="fila cuatro"><button id="fRei" class="cta">Repetir</button><button id="fRep" class="sec">Ver la repetición</button><button id="fTele" class="sec">Telemetría</button><button id="fSalir" class="sec">Volver al menú</button></div>
+  <button id="fPod" class="sec" hidden>Volver a ver el podio</button>
+  <div class="fila cuatro finB"><button id="fRei" class="cta">Repetir</button><button id="fRep" class="sec">Ver la repetición</button><button id="fTele" class="sec">Telemetría</button><button id="fSalir" class="sec">Volver al menú</button></div>
 </div></section>
 
 <section id="replay" hidden>
@@ -341,6 +353,8 @@
   <button id="rVel" class="sec">x1</button><button id="rCam" class="sec">Cámara</button><button id="rAnt" class="sec" aria-label="Coche anterior">‹</button><b id="rNom"></b><button id="rSig" class="sec" aria-label="Coche siguiente">›</button><button id="rFoto" class="sec">Foto</button><button id="rSal" class="cta">Salir</button>
 </section>
 <section id="resumen" hidden><div id="rsCor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="rsPod" hidden></div><div id="rsRot" role="status"><b id="rsTx"></b><span id="rsVu"></span></div><span id="rsLen" hidden>Cámara lenta</span><span id="rsGr" hidden>Grabando el vídeo: déjalo a la vista hasta el final</span><div id="rsBot"><span id="rsN"></span><button id="rsSig" class="sec">Siguiente</button><button id="rsSal" class="sec">Salir</button></div></section>
+<div id="mnB" hidden aria-hidden="true"></div><i id="mnPu" hidden aria-hidden="true"></i>
+<section id="podio" hidden aria-label="Podio"><div id="pdRot" role="status"><b id="pdN"></b><span id="pdE"></span><em id="pdD"></em></div><div id="pdBot"><button id="pdCel" class="sec">Celebrar</button><button id="pdSal" class="cta">Saltar</button></div></section>
 <section id="foto" hidden>
   <p>Arrastra para girar, rueda o flechas para acercarte.</p>
   <label class="desl">Zoom<input type="range" id="fFov" min="12" max="85"></label>

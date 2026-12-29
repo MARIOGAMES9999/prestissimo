@@ -24,7 +24,9 @@ async function activaGiro(forza) { // en iPhone el permiso solo se puede pedir a
   J.sinGiro = 0; return true;
 }
 const fijaPantalla = () => { try { if (CFG.tac.dir === 'giro' && J.tactil && (document.fullscreenElement || matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches)) screen.orientation?.lock?.(screen.orientation.type)?.catch?.(() => { }); } catch { } }; // que la pantalla no gire sola en plena curva
-const sueltaPantalla = () => { try { screen.orientation?.unlock?.(); } catch { } };
+// Pantalla completa y en horizontal al salir a pista, si se ha elegido y el navegador lo permite (en iPhone hay que girarlo a mano)
+async function ponHorizontal() { if (!CFG.tac.hor || !conTactil()) return; try { if (!document.fullscreenElement && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches) { await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); J.fsMia = 1; } await screen.orientation?.lock?.('landscape'); } catch { } }
+const sueltaPantalla = () => { if (J.fsMia) { J.fsMia = 0; document.exitFullscreen?.().catch(() => { }); } try { screen.orientation?.unlock?.(); } catch { } };
 // Si a los pocos segundos de empezar no llega ningún dato del giro, salen las flechas
 function vigilaGiro() { if (CFG.tac.dir !== 'giro' || !J.tactil || J.sinGiro) return; fijaPantalla(); const c = J.yo; setTimeout(() => { if (J.yo !== c || J.estado !== 'carrera' || GIRO.ang !== null) return; J.sinGiro = 1; colocaTactil(); mensaje('', 'Este navegador no da acceso al giro del móvil: usa las flechas', 4); }, 2500); }
 // Media y temblor de los últimos milisegundos, en radianes
