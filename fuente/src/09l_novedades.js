@@ -3,6 +3,13 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '4.1', fecha: '2026-12-29', img: 'nov_4_1', titulo: 'Un ratón en tu mando', lema: 'Elegir coche, circuito y ajustes con el mando es ahora mucho más fácil.', accion: ['Probarlo en el garaje', () => { cierraNov(); entraModo('carrera'); pestana('coche'); }], puntos: [
+    ['Ratón virtual', 'Pulsa Y (△ en PlayStation) y aparece un cursor que mueves con la palanca izquierda. Con A pulsas o arrastras, y se queda activado hasta que lo quites.'],
+    ['Lo que señalas es lo que eliges', 'Con la cruceta, el coche y el circuito cambian al momento. Pulsa A y pasas al siguiente paso.'],
+    ['Siempre sabes dónde estás', 'Al cambiar de pestaña desaparecía el recuadro que marca la opción elegida. Ya no.'],
+    ['Menos pasos', 'Las vueltas y los rivales se eligen en una cuadrícula, y la fila de coches tiene flechas a los lados, también para el ratón de siempre.'],
+    ['El minijuego de boxes', 'El botón Apretar del Mánager no respondía a la A del mando. Ahora sí.'],
+  ] },
   { v: '4', fecha: '2026-12-29', img: 'nov_4', titulo: 'Al podio', lema: 'Rivales con ideas propias, un torneo cada domingo, tu escudería en cualquier carrera y el juego entero con otra cara.', accion: ['Ver el torneo del domingo', () => { cierraNov(); entraModo('torneo'); }], puntos: [
     ['Rivales imprevisibles', 'Ya no van sobre raíles: cada piloto apura, se abre, cierra la puerta o busca otra trazada, y de vez en cuando se pasa de frenada.'],
     ['Podio y celebraciones', 'Parque cerrado, trofeos, banderas y champán al acabar cada carrera. Elige tu celebración, o sáltatelo con un botón.'],
