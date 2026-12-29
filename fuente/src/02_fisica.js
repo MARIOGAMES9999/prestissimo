@@ -30,12 +30,13 @@ const _P = [0, 0, 0, 0];
 // ───────────────────────── Neumáticos, combustible y daños ─────────────────────────
 const COMP = { B: { n: 'Blando', col: '#e0201b', g: 1.035, vida: 85 }, M: { n: 'Medio', col: '#f2c21a', g: 1, vida: 140 }, D: { n: 'Duro', col: '#f1f1ee', g: .972, vida: 215 }, I: { n: 'Intermedio', col: '#1fa24a', g: .92, vida: 130 }, L: { n: 'Lluvia', col: '#1d6fd6', g: .86, vida: 130 } };
 // Adherencia relativa de cada compuesto según lo mojada que esté la pista (0 seca, 1 empapada)
-function agarreComp(k, m) { const c = COMP[k] || COMP.M; if (k === 'I') return c.g - .07 * m - .13 * smooth(.55, 1, m); if (k === 'L') return c.g - .025 * m; return c.g * lerp(1, .46, smooth(.02, .78, m)); }
-const factorUso = u => 1 - .07 * u - .3 * smooth(.72, 1, u); // pierde poco a poco y, al final, se desploma
+// Los de seco pierden siempre al mismo ritmo que sube el agua, sin escalones: con la pista al 30 % queda un 89 %, al 50 % un 79 % y empapada la mitad
+function agarreComp(k, m) { const c = COMP[k] || COMP.M; if (k === 'I') return c.g + .02 * smooth(0, .3, m) - .2 * smooth(.4, 1, m); if (k === 'L') return c.g + .01 * smooth(.1, .6, m) - .02 * smooth(.8, 1, m); return c.g * (1 - .5 * Math.max(0, m) ** 1.25); }
+const factorUso = u => 1 - .13 * u - .26 * smooth(.72, 1, u); // pierde poco a poco y, al final, se desploma
 const usoMedio = c => (c.uso[0] + c.uso[1] + c.uso[2] + c.uso[3]) / 4;
 const DESGASTE = { no: 0, real: 1, x2: 2, x4: 4, x10: 10 }; const AUTON = 130; // km por depósito a ritmo real
 function desgasta(c, dt, amb, mult, danosOn) { // se llama a 60 Hz
-  const m = amb.mojado || 0, V = Math.hypot(c.u, c.v), km = V * dt / 1000; c.km += km; c.gw = agarreComp(c.comp, m) * (amb.gBase || 1) * factorUso(usoMedio(c)); c.agarreAmb = c.gw; if (!mult) return; const cc = COMP[c.comp], seco = (c.comp === 'I' ? 2.4 : c.comp === 'L' ? 3.4 : 1), f = lerp(seco, 1, smooth(.1, .45, m));
+  const m = amb.mojado || 0, V = Math.hypot(c.u, c.v), km = V * dt / 1000; c.km += km; c.gw = agarreComp(c.comp, m) * (amb.gBase || 1) * factorUso(usoMedio(c)) * (c.e.sus ? 1 - .008 * c.e.sus * m : 1); c.agarreAmb = c.gw; if (!mult) return; const cc = COMP[c.comp], seco = (c.comp === 'I' ? 2.4 : c.comp === 'L' ? 3.4 : 1), f = lerp(seco, 1, smooth(.1, .45, m));
   for (let q = 0; q < 4; q++) { const s = Math.min(3.5, c.desl[q]); c.uso[q] = Math.min(1, c.uso[q] + (km / cc.vida * mult * f * (.72 + .38 * s) + s * s * dt * .00035 * mult) * (c.fDes || 1) * (c.rDes || 1)); }
   c.comb = Math.max(0, c.comb - km / AUTON * mult * (.38 + 1.02 * c.gas) * (c.rCom || 1));
 }
@@ -205,7 +206,7 @@ function ponSim(c) { const R = realDe(c.e), t0 = R.cal ? 82 : 62; c.sim = { kg: 
 // Temperatura: el roce calienta la superficie, la superficie calienta el núcleo, y el agarre depende sobre todo del núcleo
 function calorRueda(c, S, q, Ft, des, Fz, Tb, V, dt, amb) {
   const e = c.e, ref = (e.m * G / 4) * 1.5, m = amb.mojado || 0, ta = amb.temp;
-  if (S.fijo) { S.ts[q] = c.temp[q] = S.op; c.mojA = m; return; } const K = TERM[e.id] || TERM.gt3, roce = Math.min(150, Math.abs(Ft) * des / ref) * 6 * K[q < 2 ? 0 : 1], giro = V * Fz / ref * .05, cal = Math.max(0, S.ts[q] - S.op); S.ts[q] += (roce + giro - (S.ts[q] - ta) * (.05 + V * .0012) * (1 + 2.2 * m) * (1 + cal / 90) - (S.ts[q] - c.temp[q]) * .5) * dt; S.ts[q] = clamp(S.ts[q], ta - 5, 240); c.temp[q] += (S.ts[q] - c.temp[q]) * .045 * dt;
+  if (S.fijo) { S.ts[q] = c.temp[q] = S.op; c.mojA = m; return; } const K = TERM[e.id] || TERM.gt3, roce = Math.min(150, Math.abs(Ft) * des / ref) * 6 * K[q < 2 ? 0 : 1], giro = V * Fz / ref * .05, cal = Math.max(0, S.ts[q] - S.op); S.ts[q] += (roce + giro - (S.ts[q] - ta) * (.05 + V * .0012) * (1 + 1.5 * m) * (1 + cal / 90) - (S.ts[q] - c.temp[q]) * .5) * dt; S.ts[q] = clamp(S.ts[q], ta - 5, 240); c.temp[q] += (S.ts[q] - c.temp[q]) * .045 * dt;
   const op = S.op + (c.comp === 'B' ? -7 : c.comp === 'D' ? 8 : c.comp === 'I' ? -30 : c.comp === 'L' ? -42 : 0), x = (c.temp[q] * .72 + S.ts[q] * .28 - op) / S.an; c.mojA = m; S.gt[q] = 1.005 - (x < 0 ? .085 * Math.min(1.7, x * x) : .1 * Math.min(1.9, x * x));
   const car = realDe(e).fr === 'c', pot = Tb * Math.abs(c.w[q]) / 1000; S.tb[q] += (pot * 1370 / e.m * K[2] - (S.tb[q] - ta) * (car ? .022 + V * .0016 : .016 + V * .0011)) * dt; S.tb[q] = clamp(S.tb[q], ta, 1250); const t = S.tb[q]; S.gb[q] = car ? lerp(.72, 1, smooth(90, 330, t)) * (1 - .22 * smooth(950, 1200, t)) : lerp(.93, 1, smooth(40, 140, t)) * (1 - .34 * smooth(560, 860, t));
   if (!c.abs && c.freno > .15 && V > 6 && Math.abs(c.w[q] * e.R) < V * .35) S.bloq = .25;

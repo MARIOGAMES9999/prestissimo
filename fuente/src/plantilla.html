@@ -140,7 +140,7 @@
           <label>Dificultad<select id="nivel"><option value="0">Fácil</option><option value="1">Media</option><option value="2">Difícil</option><option value="3">Leyenda</option><option value="auto">Se adapta a ti</option></select></label>
         </div>
       </section>
-      <section class="blq" data-b="amb"><h3>Ambiente</h3><fieldset class="seg ambS" id="ambiente"></fieldset></section>
+      <section class="blq" data-b="amb"><h3>Ambiente</h3><fieldset class="seg ambS" id="ambiente"></fieldset><label class="soloCarrera" id="lPrev">Antes de salir, elegir con el equipo<select id="ajPrev"><option value="azar">Si el tiempo puede cambiar</option><option value="si">Siempre</option><option value="no">Nunca</option></select></label></section>
       <section class="blq" data-b="cond"><h3>Conducción</h3><fieldset class="fisF"><div class="fisS"></div><p id="notaFis" class="nota" hidden></p></fieldset></section>
       <section class="blq" data-b="cla"><h3>Clasificación</h3>
         <fieldset class="soloCarrera clF"><div class="seg" id="clS" role="group" aria-label="Clasificación"></div><p class="nota" id="clN"></p>
@@ -186,7 +186,8 @@
       <p class="nota" id="grafica"></p>
       <h3>Sonido</h3>
       <label class="desl">Volumen general<input type="range" id="ajVol" min="0" max="100"></label>
-      <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-flechas"> Flechas de proximidad</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label></div>
+      <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-flechas"> Flechas de proximidad</label><label><input type="checkbox" id="z2-mapaF"> Zonas de frenada en el mapa</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label></div>
+      <label>Mapa<select id="z2-mapa"><option value="todo">Circuito completo</option><option value="cerca">Ampliado: te sigue y gira contigo</option></select></label>
       <h3>Tus datos</h3><p class="nota">Las copias de seguridad están en Palmarés.</p><button id="ajPal" class="sec">Ir a Palmarés</button>
     </aside>
   </section>
@@ -267,7 +268,7 @@
   <div id="hPos"><b id="hP">1</b><span id="hPt"></span><b id="hV"></b><span id="hVt"></span><p id="hAvi" hidden>Límites<i></i><i></i><i></i></p></div>
   <ol id="hTabla"></ol><ol id="qTor" hidden aria-label="Tiempos"></ol>
   <div id="hTiempos"><span>Vuelta</span><b id="hAct">0:00,000</b><span>Última</span><b id="hUlt">–</b><span>Mejor</span><b id="hMej">–</b><em id="hDel"></em><p id="hSec"><i></i><i></i><i></i></p></div>
-  <canvas id="hMapa" width="360" height="360"></canvas>
+  <canvas id="hMapa" width="360" height="424" title="Cambiar de mapa"></canvas>
   <canvas id="hCuad" width="560" height="400"></canvas>
   <canvas id="hNeu" width="340" height="190"></canvas>
   <div id="hBarro" hidden aria-hidden="true"></div><canvas id="hRad" width="200" height="200"></canvas><div id="hCoach" hidden aria-live="off"><b></b><i></i></div><div id="hObj" hidden><span id="hObjE" aria-hidden="true"></span><b id="hObjT"></b></div><div id="hCaos" hidden><div id="hCa0"></div><div id="hCa1"></div><b id="hCaT"></b><kbd id="hCaK" hidden></kbd></div><div id="hInc" hidden aria-hidden="true"><svg viewBox="-60 -62 120 74"><path d="M-52 0A52 52 0 0 1 52 0" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="5"/><g id="hIncM"><rect x="-4" y="-34" width="8" height="34" rx="4" fill="#f4f4f1"/><rect x="-11" y="-40" width="22" height="16" rx="7" fill="#d3121b"/><circle cx="0" cy="-47" r="7" fill="#f4f4f1"/></g></svg><b>0°</b></div><div id="hIzq" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div><div id="hDer" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div><div id="hAtr" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div>
@@ -306,6 +307,7 @@
   <div class="mzS"><div><b id="mzT"></b><span id="mzA" role="status"></span></div><button id="mzAn" class="sec" type="button" aria-label="Tema anterior">‹</button><button id="mzSi" class="sec" type="button" aria-label="Tema siguiente">›</button></div>
   <label class="desl">Volumen de la música<input type="range" id="mzV" min="5" max="100"></label>
   <h3>Al empezar la carrera</h3><div class="seg" id="mzC" role="group" aria-label="Música al empezar la carrera"></div><p class="nota" id="mzN" role="status"></p>
+  <h3>En la pista suenan</h3><div class="seg" id="mzR" role="group" aria-label="Qué temas suenan en la pista"></div>
   <h3>Estilos</h3><div id="mzE" role="group" aria-label="Estilos de música"></div>
   <details id="mzD"><summary id="mzQ"></summary><p class="nota">Pulsa uno para oírlo y desmarca los que no quieras.</p><div id="mzL"></div></details>
   <p class="nota" id="mzCr"></p>
@@ -317,6 +319,7 @@
 <section id="lecFin" class="velo" role="dialog" aria-modal="true" aria-label="Resultado de la lección" hidden><div class="caja" id="lecC"></div></section>
 <section id="retado" class="velo" role="dialog" aria-modal="true" aria-label="Te han retado" hidden><div class="caja" id="retadoC"></div></section>
 <section id="calib" role="dialog" aria-modal="true" aria-labelledby="caT" hidden><div><p id="caN"></p><h2 id="caT"></h2><p id="caP"></p><canvas id="caG" width="560" height="330"></canvas><p id="caE" role="status"></p><div class="caB"><button id="caIr" class="cta"></button><button id="caRe" class="sec">Repetir</button><button id="caX" class="sec">Cancelar</button></div></div></section>
+<section id="previa" class="velo" role="dialog" aria-modal="true" aria-label="Antes de salir" hidden><div class="caja" id="pvC"></div></section>
 <section id="pausa" class="velo" hidden><div class="caja">
   <h2 id="pausaT">En pausa</h2>
   <button id="pSeguir" class="cta">Seguir</button>
@@ -333,9 +336,11 @@
     <label><input type="checkbox" id="z-retro"> Retrovisor</label>
     <label><input type="checkbox" id="z-radio"> Radio del ingeniero</label>
     <label><input type="checkbox" id="z-flechas"> Flechas de proximidad</label>
+    <label><input type="checkbox" id="z-mapaF"> Zonas de frenada en el mapa</label>
     <label><input type="checkbox" id="z-fps"> Ver fotogramas por segundo</label>
     <label><input type="checkbox" id="z-cuenta"> Cuenta atrás al volver</label>
   </fieldset>
+  <label>Mapa<select id="z-mapa"><option value="todo">Circuito completo</option><option value="cerca">Ampliado: te sigue y gira contigo</option></select></label>
   <label class="desl">Volumen<input type="range" id="pVol" min="0" max="100"></label>
   <button id="pMus" class="sec" type="button">Música</button>
   <button id="pSalir" class="sec">Volver al menú</button>

@@ -22,8 +22,10 @@ const AMBIENTES = {
   cambiante: { nombre: 'Clima cambiante', cielo: 'dia', esc: 1, sol: [4.6, 4.5, 4.05], el: 44, exp: .82, niebla: .000105, agarre: 1, temp: 26, colorNiebla: [.36, .42, .55], sat: 1.06, cambia: 1 },
   tarde: { nombre: 'Atardecer', cielo: 'tarde', esc: .92, sol: [5.2, 2.75, 1.05], el: 9, exp: .95, niebla: .00019, agarre: .99, temp: 22, colorNiebla: [.52, .4, .33], sat: 1.12 },
   niebla: { nombre: 'Amanecer con bruma', cielo: 'niebla', esc: .72, sol: [1.9, 1.25, .75], el: 8, exp: .95, niebla: .0011, agarre: .96, gBase: .97, temp: 12, colorNiebla: [.40, .43, .5], sat: .95 },
-  lluvia: { nombre: 'Lluvia', cielo: 'lluvia', esc: .5, sol: [.55, .58, .65], el: 62, exp: .95, niebla: .00085, agarre: .72, temp: 15, colorNiebla: [.33, .36, .41], sat: .9, lluvia: 1, mojado: 1, r: 1 },
+  llovizna: { nombre: 'Lluvia floja', cielo: 'lluvia', esc: .6, sol: [.72, .75, .82], el: 62, exp: .95, niebla: .00055, agarre: .85, temp: 17, colorNiebla: [.36, .39, .45], sat: .94, lluvia: 1, mojado: .42, r: .38 },
+  lluvia: { nombre: 'Lluvia fuerte', cielo: 'lluvia', esc: .5, sol: [.55, .58, .65], el: 62, exp: .95, niebla: .00085, agarre: .72, temp: 15, colorNiebla: [.33, .36, .41], sat: .9, lluvia: 1, mojado: 1, r: 1 },
   noche: { nombre: 'Noche', cielo: 'noche', esc: .045, sol: [.2, .24, .34], el: 38, exp: 1.25, niebla: .00012, agarre: .98, gBase: .985, temp: 17, colorNiebla: [.012, .016, .026], sat: 1.05, noche: 1 },
+  aleatorio: { nombre: 'Aleatorio', cielo: 'dia', esc: 1, sol: [4.6, 4.5, 4.05], el: 44, exp: .82, niebla: .000105, agarre: 1, temp: 24, colorNiebla: [.36, .42, .55], sat: 1.06, cambia: 1, azar: 1 }, // la hora y el cielo se sortean al cargar
 };
 const M3 = {}; // estado global del motor
 const _obj = {}; async function descarga(u) { const r = await fetch(conHuella(u)); if (!r.ok) throw new Error('no se ha podido descargar ' + u); return r; }

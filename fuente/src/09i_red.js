@@ -55,7 +55,7 @@ function saneaIni(i) { const g = i.g.slice(0, MAXH).filter(q => q && typeof q.p 
 // Si el anfitrión se va, el más antiguo de la sala toma el relevo
 function gobierna() {
   const S = RED.sala; if (!S) return; const h = hostDe(S), t = ahora(); if (S.h && h !== 'yo') { S.h = null; S.ini = S.go = S.da = null; S.cd = 0; } if (S.da && performance.now() - S.tDa > 6000) S.da = null; if (S.h) for (const I of S.P.values()) if (bloqueado(I)) echa(I, 1); if (!h && S.cfgR && performance.now() - S.t0 > 3000) { const mia = ![...S.P.values()].some(I => t - I.rec < sil(S) && numF(I.p?.j, 0, 1e15) < S.j); if (mia) { tomaSala(S, (S.eMax || 1) + 1); if (J.red && !J.red.goT && S.iniR) { S.ini = S.iniR; S.tIni = t; } dice('Sala', 'Ahora eres tú quien lleva la sala'); enviaRed(); } }
-  if (S.h && S.ini && !S.go && J.red?.cargado) { const fal = S.ini.g.filter(g => g.p !== RED.me && S.P.has(g.p) && S.P.get(g.p).p?.o !== S.ini.id); if (!fal.length || t - S.tIni > 45000) { S.go = { id: S.ini.id, T: Math.round(t + 7500) }; J.red.goT = ['yo', S.go.T]; enviaRed(); } }
+  if (S.h && S.ini && !S.go && J.red?.cargado) { const fal = S.ini.g.filter(g => g.p !== RED.me && S.P.has(g.p) && S.P.get(g.p).p?.o !== S.ini.id); if (!fal.length || t - S.tIni > 45000) { S.go = { id: S.ini.id, T: Math.round(t + (previaRed() ? PREVRED * 1000 + 7000 : 7500)) }; J.red.goT = ['yo', S.go.T]; enviaRed(); } }
   S.enCarrera = !!J.red || [...S.P.values()].some(I => I.p?.r && t - I.rec < 5000); gobiernaCp(S); cuentaSala(S, t); if (S.tor && RED.sala === S) gobiernaTorneo(S, t);
 }
 function empiezaRed() {
@@ -69,7 +69,7 @@ async function arrancaRed(ini, cfg) {
 // Cuenta atrás común: el semáforo de todos depende de la misma hora
 function faseRed() {
   pintaChatParrilla();
-  const R = J.red, G = R.goT; if (!G) { J.fase = 'intro'; J.tFase = Math.min(J.tFase, 3.4); if (!R.av || J.t - R.av > 2) { R.av = J.t; mensaje('', 'Esperando a que carguen los demás', 2.4); } return; } const T = G[0] === 'yo' ? G[1] : G[1] - offDe(G[0]), q = (T - ahora()) / 1000; if (R.gT === undefined || q > .4) R.gT = T;
+  const R = J.red, G = R.goT; if (!G) { J.fase = 'intro'; J.tFase = Math.min(J.tFase, 3.4); if (!J.previa && (!R.av || J.t - R.av > 2)) { R.av = J.t; mensaje('', 'Esperando a que carguen los demás', 2.4); } return; } const T = G[0] === 'yo' ? G[1] : G[1] - offDe(G[0]), q = (T - ahora()) / 1000; if (R.gT === undefined || q > .4) R.gT = T;
   if (q > 5.9) { J.fase = 'intro'; J.tFase = Math.min(J.tFase, 4); return; } if (q > 0) { if (J.fase !== 'luces') { J.fase = 'luces'; J.tFase = 0; J.cuenta = 0; J.corte = true; } const k = clamp(Math.floor((5.9 - q) / .95), 0, 5); if (k !== J.cuenta) { J.cuenta = k; J.W.semaforo(k); if (k) pitido(520, .12); luces(k); } return; }
   J.W.semaforo(0); luces(0, true); pitido(1040, .5, .2); J.fase = J.carr ? 'carrera' : 'libre'; J.tFase = 0; J.tCar = 0; J.show?.salida?.(); evaluaSalida(J.yo); if (J.yo.marcha === 0) J.yo.marcha = 1;
 }

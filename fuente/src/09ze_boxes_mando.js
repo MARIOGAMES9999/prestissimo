@@ -30,7 +30,7 @@ function mandoPit(p) { // en cada lectura del mando, antes que nada
 }
 // Cuando no conduces tú (entrada a boxes, parada, IA al volante) el mando sigue sirviendo para la pausa, la cámara y el panel
 function mandoPasivo() {
-  if (MURO.on || POD.on || J.q?.gar || J.estado !== 'carrera') return; const v = nJug() > 1, d = v && J.jug[J.jk].d, p = v ? d?.[0] === 'm' ? listaMandos().find(([i]) => i === +d[1])?.[1] : null : mandoActivo(); if (!p) return; mandoPit(p); const B = CFG.ctl.botones, S = v ? ['pausa', 'cam', 'box'] : ['pausa', 'cam', 'box', 'reb', 'linea', 'retro', 'hud', 'son'], capa = MU.on && MU.capa; J.pb ??= {};
+  if (MURO.on || POD.on || J.q?.gar || J.estado !== 'carrera') return; const v = nJug() > 1, d = v && J.jug[J.jk].d, p = v ? d?.[0] === 'm' ? listaMandos().find(([i]) => i === +d[1])?.[1] : null : mandoActivo(); if (!p) return; mandoPit(p); const B = CFG.ctl.botones, S = v ? ['pausa', 'cam', 'box'] : ['pausa', 'cam', 'box', 'reb', 'linea', 'retro', 'hud', 'son', 'mapa'], capa = MU.on && MU.capa; J.pb ??= {};
   for (const a in B) { if (!B[a]) continue; const q = leeEnlace(p, B[a]) > .5, ya = J.pb[a]; J.pb[a] = q; if (q && !ya && !capa && S.includes(a)) { a === 'box' ? boxMando() : accion[a](); if (J.estado !== 'carrera') return; } }
 }
 // ── Qué botón es cada cosa, con los dibujos de tu mando ──
