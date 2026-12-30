@@ -63,7 +63,7 @@ function pintaMus() {
   for (const b of $('mzE').children) { const L = MUSICA.filter(q => q[2] === b.dataset.e), n = L.filter(q => !CFG.musX.includes(q[0])).length; b.setAttribute('aria-pressed', n === L.length ? 'true' : n ? 'mixed' : 'false'); } $('mzQ').textContent = `Los ${MUSICA.length} temas, uno a uno`;
 }
 function enlazaMusica() {
-  Object.assign(CFG, { mus: CFG.mus ?? 1, musV: CFG.musV ?? 70, musC: CFG.musC === 'baja' ? 'baja' : 'no', musR: CFG.musR === 'todo' ? 'todo' : 'ritmo', musX: Array.isArray(CFG.musX) ? CFG.musX.filter(temaMus) : [] }); if (CFG.musX.length >= MUSICA.length) CFG.musX = [];
+  Object.assign(CFG, { mus: CFG.mus ?? 1, musV: CFG.musV ?? 70, musC: CFG.musC === 'no' ? 'no' : 'baja', musR: CFG.musR === 'todo' ? 'todo' : 'ritmo', musX: Array.isArray(CFG.musX) ? CFG.musX.filter(temaMus) : [] }); if (CFG.musX.length >= MUSICA.length) CFG.musX = [];
   for (const k of ['inMu', 'btnMus', 'pMus', 'musAv']) $(k).onclick = () => abreMusica($(k)); $('mzX').onclick = cierraMusica; $('musica').onclick = e => { if (e.target === $('musica')) cierraMusica(); }; $('mzOn').onclick = () => ponMusica(!(CFG.mus && SON.on)); $('mzSi').onclick = sigMus; $('mzAn').onclick = antMus; $('mzV').oninput = e => { CFG.musV = +e.target.value; MUS.ya = 1; guarda(); pasoMus(); };
   for (const [v, t] of [['no', 'Se quita'], ['baja', 'Se queda, más baja']]) $('mzC').append(UI('button', { type: 'button', 'data-v': v, onclick: () => { CFG.musC = v; guarda(); pasoMus(); pintaMus(); } }, t));
   for (const [v, t] of [['ritmo', 'Solo temas con ritmo'], ['todo', 'Todos los míos']]) $('mzR').append(UI('button', { type: 'button', 'data-v': v, onclick: () => { CFG.musR = v; MUS.vetoR = null; guarda(); pasoMus(); pintaMus(); } }, t));

@@ -17,6 +17,8 @@ Los navegadores se conectan directamente entre sí (WebRTC). Si alguna red no lo
 
 - Quienes comparten el juego en línea pueden llegar a ver la dirección IP de los demás, y los repetidores ven la de quien se conecta.
 - Por la reserva, los datos van cifrados con una clave que sale del código de la sala: quien tenga el código puede leerlos. No escribas datos personales en el chat.
+- Quien llega con la carrera en marcha, o no quiere correr, puede verla. El ojo del marcador dice cuántas personas te están mirando a ti; los pilotos de la IA no cuentan.
+- El icono del aparato (móvil, ordenador, consola, mando…) se deduce de lo que dice el navegador: puede equivocarse, y solo lo ven quienes están en la sala.
 - La reserva tiene algo más de retardo. En la lista de pilotos aparece como «conexión de reserva».
 
 ## Amigos
@@ -24,6 +26,8 @@ Los navegadores se conectan directamente entre sí (WebRTC). Si alguna red no lo
 En el menú, «Amigos». Se elige un nombre de usuario único, con el que te añaden, y un nombre en el juego, el que se ve en pista. No pide correo ni contraseña. Con tus amigos puedes chatear, enseñarles tu coche o tu escudería del Mánager, tus estadísticas, logros, circuitos y tiempos, ver su perfil y qué están haciendo, e invitarlos a tu sala: les sale un aviso y entran con un botón.
 
 Los circuitos que dibujas llevan permiso: solo verlo, usarlo en salas o uso libre. Los de uso libre se pueden publicar en Comunidad para que los encuentre cualquiera.
+
+De cada vehículo se guardan cinco diseños. Se pueden enviar a un amigo, con sus calcomanías, o publicar en la comunidad con tu nombre de usuario. Ahí van sin calcomanías, porque nadie revisa las imágenes.
 
 Conviene saber:
 
@@ -64,6 +68,7 @@ Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switc
 
 ## Versiones
 
+- V5 (30/12/2026): modo espectador (al quedar eliminado, al retirarse, al llegar a una sala con la carrera en marcha o sin correr), con piloto y cámara a elegir y un ojo que cuenta quién te mira; estrategia propia con la opinión del equipo; cinco diseños por vehículo, con nombre, para enviar a amigos o publicar en la comunidad; catorce ingenieros e ingenieras para la radio, con rapidez, tono y volumen; icono del aparato y del mando de cada uno en las salas; tutorial para quien empieza; charla con el equipo y música en carrera de serie; puntero propio en el ordenador; mapa que se cambia con un toque; reglajes que explican qué ganas hacia cada lado, en el Mánager y en la charla con el equipo; aviso de combustible como mucho una vez por minuto; y en el móvil en vertical, el menú vuelve a llegar hasta Ajustes.
 - V4.7 (30/12/2026): recompensas diarias con racha, cajas en 3D que se abren con gestos y dan pistas, monedas y tienda, pase mensual de 30 recompensas y desafíos del día renovados. 488 piezas que reunir: 73 acabados, 71 diseños, 66 cascos, 50 humos, 48 estelas, 32 celebraciones, 61 marcos y 87 títulos. Sin dinero real.
 - V4.6 (30/12/2026): rebobinar funciona en boxes: en la entrada, en la calle, parado a medio cambio y a la salida, también en clasificación. El tiempo en boxes no gasta de los 20 segundos.
 - V4.5 (30/12/2026): dificultad de la IA personalizada, con una barra del 1 al 120. Fácil, Media, Difícil y Leyenda no cambian (son el 25, 50, 75 y 100); de 100 a 120 los rivales llevan el mismo coche, pero frenan más tarde, salen antes de las curvas y apenas fallan; por debajo de 25 van más despacio también en las rectas. En carrera rápida, campeonato, eliminación, Caos, carrera de piloto, pantalla partida y salas.

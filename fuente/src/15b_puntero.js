@@ -1,0 +1,10 @@
+// ───────────────────────── El ratón del ordenador lleva el mismo puntero que el del mando ─────────────────────────
+// Es un cursor de verdad, así que no va ni un instante por detrás de la mano: blanco, rojo sobre lo que se puede pulsar y más pequeño al pulsar.
+// Hasta 32 píxeles: con más, el navegador lo cambia por el suyo cerca de los bordes de la ventana
+function imagenPunt(relleno, borde, k, d) { const c = document.createElement('canvas'); c.width = 26 * d; c.height = 32 * d; const g = c.getContext('2d'); g.scale(d * .92 * k, d * .92 * k); const p = new Path2D('M3 2v24l6.2-5.6 4.2 9.7 5-2.2-4.200-9.500H23z'); g.lineJoin = 'round'; g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 3 * d; g.shadowOffsetY = 1.5 * d; g.fillStyle = relleno; g.fill(p); g.restore(); g.lineWidth = 2.4; g.strokeStyle = borde; g.stroke(p); g.fillStyle = relleno; g.fill(p); return c.toDataURL('image/png'); }
+function ponPuntero() {
+  let s = $('estPunt'); CFG.punt ??= 1; if (!CFG.punt || !matchMedia('(any-pointer:fine)').matches) return s?.remove(); if (s) return; const cur = (r, b, k, f) => { const x = Math.round(3 * .92 * k), y = Math.round(2 * .92 * k), a = imagenPunt(r, b, k, 1), z = imagenPunt(r, b, k, 2); return `cursor:url(${a}) ${x} ${y},${f};cursor:image-set(url(${a}) 1x,url(${z}) 2x) ${x} ${y},${f}`; };
+  const P = 'button,a[href],select,summary,label,[role=option],[role=button],.bot,#hMapa,#muT li,.espT li,input:is([type=checkbox],[type=radio],[type=range],[type=color],[type=file])', B = 'body:not(.conmandoUI)'; s = document.createElement('style'); s.id = 'estPunt';
+  s.textContent = `${B}{${cur('#fff', '#0c0e11', 1, 'default')}}${B} :is(${P}):not(:disabled){${cur('#e1141f', '#fff', 1, 'pointer')}}${B} :is(${P}):not(:disabled):active{${cur('#e1141f', '#fff', .84, 'pointer')}}${B} :is(button,select,input):disabled{${cur('#fff', '#0c0e11', 1, 'default')}}`; document.head.append(s);
+}
+function enlazaPuntero() { const e = $('z2-punt'); CFG.punt ??= 1; e.checked = !!CFG.punt; e.onchange = () => { CFG.punt = e.checked ? 1 : 0; guarda(); ponPuntero(); }; ponPuntero(); }

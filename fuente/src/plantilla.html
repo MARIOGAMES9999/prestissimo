@@ -126,6 +126,7 @@
     <div id="cartel" class="cartel"></div>
     <aside class="panel ancho conf" aria-label="Configurar carrera">
       <fieldset class="seg" id="modo"><legend>Modo</legend></fieldset>
+      <div class="confC">
       <section class="blq soloCamp" id="campCaja" data-b="fin"><h3>La copa</h3>
         <label>Copa<select id="copa"></select></label>
         <ol id="campCal"></ol>
@@ -144,7 +145,7 @@
         </div>
         <div class="soloCarrera"><div id="nivP" hidden></div></div>
       </section>
-      <section class="blq" data-b="amb"><h3>Ambiente</h3><fieldset class="seg ambS" id="ambiente"></fieldset><label class="soloCarrera" id="lPrev">Antes de salir, elegir con el equipo<select id="ajPrev"><option value="azar">Si el tiempo puede cambiar</option><option value="si">Siempre</option><option value="no">Nunca</option></select></label></section>
+      <section class="blq" data-b="amb"><h3>Ambiente</h3><fieldset class="seg ambS" id="ambiente"></fieldset><label class="soloCarrera" id="lPrev">Antes de salir, elegir con el equipo<select id="ajPrev"><option value="si">Siempre</option><option value="azar">Si el tiempo puede cambiar</option><option value="no">Nunca</option></select></label></section>
       <section class="blq" data-b="cond"><h3>Conducción</h3><fieldset class="fisF"><div class="fisS"></div><p id="notaFis" class="nota" hidden></p></fieldset></section>
       <section class="blq" data-b="cla"><h3>Clasificación</h3>
         <fieldset class="soloCarrera clF"><div class="seg" id="clS" role="group" aria-label="Clasificación"></div><p class="nota" id="clN"></p>
@@ -171,6 +172,7 @@
       </section>
       <section class="blq" data-b="ayu"><h3>Ayudas a la conducción</h3><fieldset class="fisF"><div class="ayudas ayuS"></div></fieldset></section>
       <section class="blq" data-b="fin"><h3>Al terminar</h3><div class="fila dos soloCarrera"><label>Podio<select id="rPod"><option value="si">Entero</option><option value="corto">Corto</option><option value="no">No</option></select></label><label>Tu celebración<select id="rCel"></select></label></div></section>
+      </div>
     </aside>
     <div class="ficha" hidden>
       <p class="clase" id="rCoche"></p>
@@ -181,6 +183,7 @@
   <section id="p-ajustes" class="paneles" hidden>
     <aside class="panel ancho" aria-label="Ajustes">
       <h3>Idioma</h3><div class="seg" id="ajId" role="group" aria-label="Idioma, language, langue"></div>
+      <button id="ajTut" class="sec">Ver el tutorial del juego</button>
       <h3>Tu piloto y la imagen</h3>
       <button id="btnCtl2" class="sec">Controles y sensibilidad</button>
       <div class="fila dos">
@@ -191,7 +194,9 @@
       <p class="nota" id="grafica"></p>
       <h3>Sonido</h3>
       <label class="desl">Volumen general<input type="range" id="ajVol" min="0" max="100"></label>
-      <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-flechas"> Flechas de proximidad</label><label><input type="checkbox" id="z2-mapaF"> Zonas de frenada en el mapa</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label></div>
+      <label class="desl">Volumen del ingeniero<input type="range" id="ajIng" min="0" max="100"></label>
+      <button id="ajVoz" class="sec">Elegir ingeniero o ingeniera</button>
+      <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-flechas"> Flechas de proximidad</label><label><input type="checkbox" id="z2-mapaF"> Zonas de frenada en el mapa</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label><label class="soloRat"><input type="checkbox" id="z2-punt"> Puntero del ratón con el diseño del juego</label></div>
       <label>Mapa<select id="z2-mapa"><option value="cerca">Ampliado: te sigue y gira contigo</option><option value="todo">Circuito completo</option></select></label>
       <h3>Amigos</h3><div class="fila dos"><button id="ajAmi" class="sec">Tu cuenta y quién te ve</button><button id="ajAvi" class="sec">Avisos fuera del juego</button></div>
       <h3>Tus datos</h3><p class="nota">Las copias de seguridad están en Palmarés.</p><button id="ajPal" class="sec">Ir a Palmarés</button>
@@ -223,7 +228,7 @@
           <div class="salaCab"><div><h2 id="salaT"></h2><p id="salaP" class="nota"></p></div><div class="cod"><span>Código</span><b id="salaC"></b></div></div>
           <div class="inv"><button id="salaAm" class="cta">Invitar amigos</button><button id="salaInv" class="sec">Copiar invitación</button><a id="salaWa" class="bot" target="_blank" rel="noopener">Enviar por WhatsApp</a><p id="salaNI" class="nota"></p><textarea id="salaEn" readonly rows="2" hidden aria-label="Texto de la invitación"></textarea></div>
           <div class="salaDos">
-            <div><h3>Pilotos</h3><div id="salaJ"></div><div id="salaIdos" hidden></div><div class="fila redMio"><label>Tu coche<select id="salaCo"></select></label><label>Color<input type="color" id="salaK"></label></div>
+            <div><h3>Pilotos</h3><div id="salaJ"></div><div id="salaIdos" hidden></div><div class="fila redMio"><label>Tu coche<select id="salaCo"></select></label><label>Diseño<select id="salaDi"></select></label><label>Color<input type="color" id="salaK"></label></div>
               <h3>¿Dónde corremos?</h3><label>Mi voto<select id="salaV"></select></label><div id="salaVo"></div></div>
             <div class="salaMsg"><h3>Mensajes</h3><div id="salaCh" role="log" aria-label="Mensajes de la sala" tabindex="0"></div><p id="salaW" class="nota"></p><form id="salaF" class="redCod"><input type="text" id="salaTx" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="Escribe un mensaje" aria-label="Mensaje para la sala"><button class="cta">Enviar</button></form><div class="chips reac" id="salaRe"></div><div class="chips" id="salaFr"></div><p id="salaAv" class="nota"></p></div>
           </div>
@@ -235,7 +240,8 @@
               <label>Mensajes<select data-sala="chat"><option value="todo">Todos pueden escribir</option><option value="frases">Solo frases hechas</option></select></label>
               <div class="ayudas uno"><label><input type="checkbox" data-sala="igual"> Todos con el coche de quien lleva la sala</label><label><input type="checkbox" data-sala="sola"> Empezar sola cuando todos estén preparados</label><label><input type="checkbox" data-sala="cerr"> Cerrar la sala: no entra nadie más</label></div></div>
           </div>
-          <p id="salaN" class="nota"></p>
+          <p id="salaN" class="nota"></p><button id="salaVer" class="cta" hidden></button>
+          <div class="ayudas uno"><label><input type="checkbox" id="salaSo"> No quiero correr, solo mirar</label></div>
           <div class="fila dos"><button id="salaIr" class="cta"></button><button id="salaSal" class="sec">Salir de la sala</button></div>
         </div>
         <p id="redAviso" class="aviso" role="status"></p><button id="redAct" class="cta" hidden>Actualizar el juego</button>
@@ -271,14 +277,14 @@
 <section id="hud" hidden>
   <div id="hProg" hidden></div><div id="hNom" hidden></div><div id="hRed" hidden></div>
   <div id="hChat" hidden><b>Mientras cargan los demás</b><div id="hChL"></div><form id="hChF"><input type="text" id="hChI" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="Escribe un mensaje" aria-label="Mensaje para la sala"><button>Enviar</button></form></div>
-  <div id="hPos"><b id="hP">1</b><span id="hPt"></span><b id="hV"></b><span id="hVt"></span><p id="hAvi" hidden>Límites<i></i><i></i><i></i></p></div>
+  <div id="hPos"><b id="hP">1</b><span id="hPt"></span><b id="hV"></b><span id="hVt"></span><p id="hAvi" hidden>Límites<i></i><i></i><i></i></p><div id="hOjo" hidden role="img"></div></div>
   <ol id="hTabla"></ol><ol id="qTor" hidden aria-label="Tiempos"></ol>
   <div id="hTiempos"><span>Vuelta</span><b id="hAct">0:00,000</b><span>Última</span><b id="hUlt">–</b><span>Mejor</span><b id="hMej">–</b><em id="hDel"></em><p id="hSec"><i></i><i></i><i></i></p></div>
   <canvas id="hMapa" width="360" height="424" title="Cambiar de mapa"></canvas>
   <canvas id="hCuad" width="560" height="400"></canvas>
   <canvas id="hNeu" width="340" height="190"></canvas>
   <div id="hBarro" hidden aria-hidden="true"></div><canvas id="hRad" width="200" height="200"></canvas><div id="hCoach" hidden aria-live="off"><b></b><i></i></div><div id="hObj" hidden><span id="hObjE" aria-hidden="true"></span><b id="hObjT"></b></div><div id="hCaos" hidden><div id="hCa0"></div><div id="hCa1"></div><b id="hCaT"></b><kbd id="hCaK" hidden></kbd></div><div id="hInc" hidden aria-hidden="true"><svg viewBox="-60 -62 120 74"><path d="M-52 0A52 52 0 0 1 52 0" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="5"/><g id="hIncM"><rect x="-4" y="-34" width="8" height="34" rx="4" fill="#f4f4f1"/><rect x="-11" y="-40" width="22" height="16" rx="7" fill="#d3121b"/><circle cx="0" cy="-47" r="7" fill="#f4f4f1"/></g></svg><b>0°</b></div><div id="hIzq" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div><div id="hDer" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div><div id="hAtr" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div>
-  <div id="hTop"><div id="hRadio" role="status"><b>Ingeniero</b><span></span></div><div id="hDir" role="status"><i></i><b></b><span></span></div><div id="hCentro" hidden><b></b><span></span></div></div>
+  <div id="hTop"><div id="hRadio" role="status"><b id="hIng"></b><span></span></div><div id="hDir" role="status"><i></i><b></b><span></span></div><div id="hCentro" hidden><b></b><span></span></div></div>
   <div id="hReb" hidden><b>Rebobinando</b><span></span></div>
   <div id="hLogro"><b>Logro conseguido</b><strong></strong><span></span></div>
   <div id="hFps"></div>
@@ -289,6 +295,7 @@
     <div class="fila dos" id="pitMan" hidden><button id="pitOk">Listo</button><button id="pitNo">No parar</button></div><p id="pitAyu" hidden></p>
   </div>
   <div id="hMsg" role="status"></div>
+  <div id="esp" hidden></div>
   <div id="hCurva"></div>
   <div id="hTouch" hidden>
   </div>
@@ -350,6 +357,8 @@
   </fieldset>
   <label>Mapa<select id="z-mapa"><option value="cerca">Ampliado: te sigue y gira contigo</option><option value="todo">Circuito completo</option></select></label>
   <label class="desl">Volumen<input type="range" id="pVol" min="0" max="100"></label>
+  <label class="desl">Volumen del ingeniero<input type="range" id="pIng" min="0" max="100"></label>
+  <button id="pVoz" class="sec" type="button">Elegir ingeniero o ingeniera</button>
   <button id="pMus" class="sec" type="button">Música</button>
   <button id="pSalir" class="sec">Volver al menú</button>
 </div></section>
@@ -360,7 +369,7 @@
   <div class="scroll"><h3>Posición vuelta a vuelta</h3><svg id="fGraf"></svg></div>
   <div id="fCampC"><h3>Campeonato</h3><div id="fCamp" class="tcamp"></div></div>
   <div id="fResF" class="fila dos" hidden><button id="fRes" class="cta">Ver el resumen de la carrera</button><button id="fVid" class="sec">Guardarlo en vídeo</button></div>
-  <div class="fila dos"><button id="fPod" class="sec" hidden>Volver a ver el podio</button><button id="fAmi" class="sec">Enseñárselo a un amigo</button></div>
+  <div class="fila dos"><button id="fEsp" class="cta" hidden>Ver a los que siguen en pista</button><button id="fPod" class="sec" hidden>Volver a ver el podio</button><button id="fAmi" class="sec">Enseñárselo a un amigo</button></div>
   <div class="fila cuatro finB"><button id="fRei" class="cta">Repetir</button><button id="fRep" class="sec">Ver la repetición</button><button id="fTele" class="sec">Telemetría</button><button id="fSalir" class="sec">Volver al menú</button></div>
 </div></section>
 

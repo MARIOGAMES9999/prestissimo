@@ -11,7 +11,7 @@ function trazosMapa(T) {
 function frenosMapa(M, T) { const X = J.lin; if (!CFG.mapaF || !X) return null; if (M.zn !== X.n || M.zx !== X) { M.zn = X.n; M.zx = X; const w = new Path2D(), p = new Path2D(), q = Math.max(1, Math.round(4 / T.ds)); for (const [i0, n] of X.z) for (let k = 0; k <= n + q; k += q) { const i = mod(i0 + Math.min(k, n), T.N), x = T.px[i], z = T.pz[i]; if (k) { w.lineTo(x, z); p.lineTo(M.X(x), M.Z(z)); } else { w.moveTo(x, z); p.moveTo(M.X(x), M.Z(z)); } } M.fw = w; M.fp = p; } return M; }
 const mapaSigue = () => CFG.mapa === 'cerca' && !J.q?.gar; // en el garaje interesa ver a todos
 function minimapa(entero) {
-  const cv = $('hMapa'), g = cv.getContext('2d'), T = J.T, M = J.mapa ??= trazosMapa(T); g.clearRect(0, 0, 360, ALTM); g.lineJoin = 'round'; g.lineCap = 'butt'; if (entero !== 1 && mapaSigue() && J.yo) mapaCerca(g, M, T); else mapaTodo(g, M, T); bandaPista(g, cv);
+  const cv = $('hMapa'), g = cv.getContext('2d'), T = J.T, M = J.mapa ??= trazosMapa(T); g.clearRect(0, 0, 360, ALTM); g.lineJoin = 'round'; g.lineCap = 'butt'; if (entero !== 1 && mapaSigue() && J.yo) mapaCerca(g, M, T); else mapaTodo(g, M, T); bandaPista(g, cv); if (entero !== 1) botonMapa(g, cv);
 }
 function mapaTodo(g, M, T) {
   const { X, Z, p } = M, yo = J.yo; g.lineWidth = 13; g.strokeStyle = 'rgba(20,22,25,.72)'; g.stroke(p); g.lineWidth = 6; g.strokeStyle = J.vsc ? '#ffb21d' : '#f4f4f1'; g.stroke(p); if (frenosMapa(M, T)) { g.strokeStyle = '#ff4a3d'; g.lineWidth = 6; g.stroke(M.fp); }

@@ -3,6 +3,14 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '5', fecha: '2026-12-30', img: 'nov_5', titulo: 'A tu manera', lema: 'Tu estrategia, tu ingeniero y cinco diseños para cada vehículo. Y si te quedas fuera, la carrera se puede ver desde dentro.', accion: ['Ver mis diseños', () => { cierraNov(); entraModo('coches'); }], puntos: [
+    ['Modo espectador', 'Si te eliminan, te retiras o llegas a una sala con la carrera en marcha, puedes verla: eliges a quién seguir y con qué cámara. En línea, el ojo te dice cuántas personas te están mirando a ti.'],
+    ['Tu propia estrategia', 'Prepárala en la charla con tu equipo, vuelta a vuelta. Te dicen lo que piensan y la última palabra es tuya. La charla sale ahora antes de cada carrera; se quita donde siempre.'],
+    ['Cinco diseños por vehículo', 'Cámbialos con un toque, ponles nombre, mándaselos a un amigo o publícalos en la comunidad.'],
+    ['Tu ingeniero o ingeniera', 'Catorce personajes para la radio, con la rapidez, el tono y el volumen que quieras. El volumen también se cambia en pausa.'],
+    ['En qué juega cada uno', 'En las salas, un icono te dice si está con móvil, tableta, ordenador, consola, mando o volante.'],
+    ['Y además', 'Un tutorial para quien empieza, música también en carrera, el puntero del juego en el ordenador, el mapa se cambia con un toque, cada reglaje explica qué ganas hacia cada lado y el aviso de combustible ya no se repite.'],
+  ] },
   { v: '4.7', fecha: '2026-12-30', img: 'nov_4_7', titulo: 'Hoy hay caja', lema: 'Cada día que entras, una caja que abres con tus manos. Y además, monedas, tienda, desafíos nuevos y un pase cada mes.', accion: ['Ver recompensas', () => { cierraNov(); pestana('premios'); }], puntos: [
     ['Tu racha diaria', 'Entra cada día y te espera una caja. La séptima es mejor y la del día 28, la del campeón. Si un día faltas, un protector salva la racha.'],
     ['Cajas que se abren de verdad', 'Suelta pestillos, quita la correa, afloja la tuerca y levanta la tapa. Cada gesto te da una pista: qué no es, de qué color es la luz, por qué letra empieza.'],

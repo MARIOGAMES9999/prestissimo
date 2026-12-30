@@ -42,7 +42,7 @@ input[type=checkbox]{accent-color:var(--ac)}input[type=range]{accent-color:var(-
 #campCal{display:none}.tcamp:empty{display:none}
 .jug,.cpM,#salaCh{background:var(--carta)}
 #btnIr{right:32px;bottom:30px;min-height:58px;min-width:230px;font-size:29px;clip-path:polygon(13px 0,100% 0,calc(100% - 13px) 100%,0 100%)}
-@media(min-width:1500px){#p-carrera .conf{display:block;columns:2;column-gap:10px;width:min(980px,54vw)}#p-carrera .conf>*{break-inside:avoid;margin-bottom:10px}#p-carrera .conf>#modo{column-span:all}.cartel{width:calc(44vw - 60px)}}
+@media(min-width:1500px){#p-carrera .conf{width:min(980px,54vw)}#p-carrera .confC{display:block;columns:2;column-gap:10px}#p-carrera .confC>*{break-inside:avoid;margin-bottom:10px}.cartel{width:calc(44vw - 60px)}}
 
 /* garaje y circuitos */
 .ficha h2{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.55)}.ficha #cDesc{color:#d3d7db}#oyeQ{color:var(--gris)}.ficha dd i{background:var(--ac)}.ficha dd::after{background:rgba(255,255,255,.16)}
