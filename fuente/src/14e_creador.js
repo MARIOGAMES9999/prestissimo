@@ -1,5 +1,6 @@
 // ───────────────────────── Modo del creador y regalos ─────────────────────────
 // Solo para la cuenta del creador (08z_modo.js). Los regalos viajan como un mensaje cifrado y el juego de quien los recibe comprueba que vienen de su clave.
+const selloCrea = p => esCrea(p) && UI('p.selCr', 'Desarrollador del juego'); // en su perfil; va con la clave, no con el nombre
 const soyCrea = () => !!AMI.yo && esCrea(AMI.yo.p);
 function ponModoC(m) { // cambia y vuelve a cargar: así no se mezcla nada de un modo con el otro
   if (!soyCrea() || (m === 'dev') === !!DEV.on || J.estado !== 'menu') return; if (RED.sala) return mensaje('', 'Sal de la sala para cambiar de modo', 2); guardaYa(); guarda();
