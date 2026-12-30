@@ -4584,5 +4584,19 @@
 "Buscar por nombre": "Search by name",
 "¿A quién se lo regalas?": "Who is it for?",
 "No se ha enviado": "Not sent",
-"Tienen que actualizar a la V4.7: {0}": "They need to update to V4.7: {0}"
+"Tienen que actualizar a la V4.7: {0}": "They need to update to V4.7: {0}",
+"Te espera en el modo estándar": "It's waiting in standard mode",
+"Por hoy ya has hecho diez regalos. Mañana, más.": "You've already sent ten gifts today. More tomorrow.",
+"Ya no tienes todo lo que querías regalar.": "You no longer have everything you wanted to give.",
+"Como mucho, veinte piezas en cada regalo.": "Twenty pieces per gift at most.",
+"¿Regalar a {0}?": "Give this to {0}?",
+"{0}. Dejará de ser tuyo y no se puede deshacer.": "{0}. It will no longer be yours, and this can't be undone.",
+"No, me lo quedo": "No, I'll keep it",
+"No hay ninguna así.": "There's nothing like that.",
+"Todavía no tienes ninguna de esta clase.": "You don't have any of this type yet.",
+"Monedas (tienes {0})": "Coins (you have {0})",
+"{0} (tienes {1})": "{0} (you have {1})",
+"Doble experiencia, en carreras (tienes {0})": "Double experience, in races (you have {0})",
+"Protectores de racha (tienes {0})": "Streak shields (you have {0})",
+"Lo que regalas deja de ser tuyo. Si tu amigo ya tiene la pieza, recibirá monedas.": "What you give is no longer yours. If your friend already has the piece, they'll get coins."
 }

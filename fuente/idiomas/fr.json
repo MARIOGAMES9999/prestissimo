@@ -4584,5 +4584,19 @@
 "Buscar por nombre": "Chercher par nom",
 "¿A quién se lo regalas?": "À qui l'offres-tu ?",
 "No se ha enviado": "Non envoyé",
-"Tienen que actualizar a la V4.7: {0}": "Mise à jour vers la V4.7 nécessaire : {0}"
+"Tienen que actualizar a la V4.7: {0}": "Mise à jour vers la V4.7 nécessaire : {0}",
+"Te espera en el modo estándar": "Il t'attend en mode standard",
+"Por hoy ya has hecho diez regalos. Mañana, más.": "Tu as déjà fait dix cadeaux aujourd'hui. La suite demain.",
+"Ya no tienes todo lo que querías regalar.": "Tu n'as plus tout ce que tu voulais offrir.",
+"Como mucho, veinte piezas en cada regalo.": "Vingt pièces de collection par cadeau au maximum.",
+"¿Regalar a {0}?": "Offrir à {0} ?",
+"{0}. Dejará de ser tuyo y no se puede deshacer.": "{0}. Ce ne sera plus à toi, et c'est irréversible.",
+"No, me lo quedo": "Non, je le garde",
+"No hay ninguna así.": "Il n'y en a aucune comme ça.",
+"Todavía no tienes ninguna de esta clase.": "Tu n'en as encore aucune de ce type.",
+"Monedas (tienes {0})": "Pièces (tu en as {0})",
+"{0} (tienes {1})": "{0} (tu en as {1})",
+"Doble experiencia, en carreras (tienes {0})": "Double expérience, en courses (tu en as {0})",
+"Protectores de racha (tienes {0})": "Boucliers de série (tu en as {0})",
+"Lo que regalas deja de ser tuyo. Si tu amigo ya tiene la pieza, recibirá monedas.": "Ce que tu offres n'est plus à toi. Si ton ami a déjà la pièce, il recevra des pièces de monnaie."
 }
