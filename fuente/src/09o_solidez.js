@@ -1,6 +1,6 @@
 // ───────────────────────── Solidez: carrera guardada, recuperación, registro de fallos y copia de datos ─────────────────────────
 // ── La carrera se guarda sola cada pocos segundos y al salir: se puede seguir aunque se cierre la pestaña ──
-const FORMATO = 1, CFGC = ['coche', 'circuito', 'modo', 'vueltas', 'rivales', 'salida', 'parrilla', 'nivel', 'ambiente', 'desgaste', 'dano', 'obligatoria', 'limites', 'rebob', 'averias', 'comp', 'fis'], GUA = { t: 0 };
+const FORMATO = 1, CFGC = ['coche', 'circuito', 'modo', 'vueltas', 'rivales', 'salida', 'parrilla', 'nivel', 'nivN', 'ambiente', 'desgaste', 'dano', 'obligatoria', 'limites', 'rebob', 'averias', 'comp', 'fis'], GUA = { t: 0 };
 const puedeGuardar = () => J.carr && J.fase === 'carrera' && !J.red && !J.humanos && !J.prueba && !J.caos && (!J.ev || J.ev.tipo === 'pil' && !J.ev.lib) && J.yo && !J.yo.parada && !J.yo.enPit && !J.iaPit && !J.yo.fin && !J.yo.fuera && ['carrera', 'pausa', 'cuenta'].includes(J.estado);
 const aTexto = (k, v) => v === Infinity ? '∞' : v === -Infinity ? '-∞' : typeof v === 'function' || ArrayBuffer.isView(v) ? undefined : v && typeof v === 'object' && v.mod && v.ficha ? { $c: v.rid } : typeof v === 'number' && !Number.isInteger(v) ? +v.toPrecision(9) : v;
 function guardaCarrera() {

@@ -3,6 +3,14 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '4.5', fecha: '2026-12-30', img: 'nov_4_5', titulo: 'Del 1 al 120', lema: 'Pon a la IA justo donde la quieres: desde un paseo tranquilo hasta unos rivales a los que cuesta muchísimo ganar.', accion: ['Elegir mi nivel', () => { cierraNov(); entraModo('carrera'); $('nivel').scrollIntoView({ block: 'center' }); }], puntos: [
+    ['Dificultad personalizada', 'En Dificultad, elige Personalizada y mueve la barra. Cuanto más bajo el número, más fácil; cuanto más alto, más difícil.'],
+    ['Por encima de Leyenda', 'De 100 a 120 los rivales llevan el mismo coche y corren lo mismo en recta, pero frenan más tarde, salen antes de las curvas, apenas fallan y te devuelven los adelantamientos.'],
+    ['Por debajo de Fácil', 'Del 1 al 24, los rivales van cada vez más despacio, también en las rectas. Perfecto para empezar o para jugar con los más pequeños.'],
+    ['Las de siempre, igual', 'Fácil, Media, Difícil y Leyenda no cambian: en la barra son el 25, el 50, el 75 y el 100.'],
+    ['En todas partes', 'En carrera rápida, campeonato, eliminación, Caos, carrera de piloto, pantalla partida y salas en línea.'],
+    ['Cuanto más arriba, más experiencia', 'Una carrera en el nivel 120 da el doble que en Media.'],
+  ] },
   { v: '4.4', fecha: '2026-12-29', img: 'nov_4_4', titulo: 'Te avisa aunque no juegues', lema: 'Con el juego instalado, las solicitudes, los mensajes y las invitaciones te llegan aunque esté cerrado. Y tus circuitos ya se pueden retocar.', accion: ['Activar los avisos', () => { cierraNov(); abreAvisos(); }], puntos: [
     ['Avisos con el juego cerrado', 'Te piden amistad, te escriben, te invitan a una sala o te aceptan, y te enteras por el teléfono o el ordenador. Hace falta tener el juego instalado y activarlos. Según el dispositivo, llegan al momento o cuando el sistema revisa el juego.'],
     ['Un toque y dentro', 'El aviso te lleva al chat, a la solicitud o directamente a la sala. Y el icono del juego lleva la cuenta de lo que tienes sin leer.'],
