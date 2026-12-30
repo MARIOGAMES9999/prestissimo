@@ -32,11 +32,11 @@ for (const [id, r, n, ...col] of [['ma_rojo', 'c', 'Piano rojo', '#e1141f', '#f4
 for (const [id, r, n] of [['ti_madruga', 'c', 'Madruga para entrenar'], ['ti_frena', 'c', 'Frena el último'], ['ti_lluvia', 'c', 'Amante de la lluvia'], ['ti_tranqui', 'c', 'Sin prisa, pero primero'], ['ti_boxes', 'r', 'Parada perfecta'], ['ti_curva', 'r', 'Vértice perfecto'], ['ti_hierro', 'r', 'Nervios de acero'], ['ti_leyenda', 'e', 'Leyenda en construcción'], ['ti_reloj', 'e', 'Más rápido que el reloj'], ['ti_mito', 'l', 'Mito del asfalto']]) cosa(id, 'ti', r, n);
 
 // ── Lo que tienes ──
-const PRM = { m: 0, tm: 0, inv: {}, vis: {}, caj: [], n: 0, dia: 0, ra: 0, rm: 0, pos: 0, pr: 1, tot: 0, x2: 0, sin: 0, tri: 0, ab: 0, pas: {}, des: null, eq: {}, ...LS.lee('prm', {}) }, guardaPrm = () => LS.pon('prm', PRM), nfm = n => Math.round(n).toLocaleString(LOC), tengo = id => !!PRM.inv[id];
+const PRM = { m: 0, tm: 0, inv: {}, vis: {}, caj: [], n: 0, dia: 0, ra: 0, rm: 0, pos: 0, pr: 1, tot: 0, x2: 0, sin: 0, tri: 0, ab: 0, pas: {}, des: null, eq: {}, ...LS.lee('prm', {}) }, guardaPrm = () => { if (DEV.on) PRM.m = 1e6; LS.pon('prm', PRM); }, nfm = n => Math.round(n).toLocaleString(LOC), tengo = id => !!PRM.inv[id];
 function ganaM(n, por) { n = Math.round(n); if (!(n > 0)) return 0; PRM.m += n; PRM.tm += n; if (por) (J.moG ??= []).push([n, por]); guardaPrm(); pintaSaldo(); return n; }
 function pintaSaldo() { for (const e of document.querySelectorAll('.saldo b')) e.textContent = nfm(PRM.m); }
 // Un premio: { mo: monedas } { it: cosa } { cj: tipo de caja } { x2: carreras } { pr: protectores }. Lo repetido se cambia por monedas
-function entrega(p, por) { if (p.mo) return { ...p, mo: ganaM(p.mo, por) }; if (p.it) { if (tengo(p.it)) return { it: p.it, rep: ganaM(REPETIDO[COSAS[p.it].r], por) }; PRM.inv[p.it] = Date.now(); const k = Object.keys(PRM.inv).length; if (k >= 10) logro('colec1'); if (k >= 40) logro('colec2'); if (k >= 150) logro('colec3'); if (COSAS[p.it].r === 'l') logro('legen'); } if (p.cj) daCaja(p.cj, por); if (p.x2) PRM.x2 = Math.min(30, PRM.x2 + p.x2); if (p.pr) PRM.pr = Math.min(3, PRM.pr + p.pr); guardaPrm(); return p; }
+function entrega(p, por) { if (p.mo) return { ...p, mo: ganaM(p.mo, por) }; if (p.it) { if (DEV.on) return p; if (tengo(p.it)) return { it: p.it, rep: ganaM(REPETIDO[COSAS[p.it].r], por) }; PRM.inv[p.it] = Date.now(); const k = Object.keys(PRM.inv).length; if (k >= 10) logro('colec1'); if (k >= 40) logro('colec2'); if (k >= 150) logro('colec3'); if (COSAS[p.it].r === 'l') logro('legen'); } if (p.cj) daCaja(p.cj, por); if (p.x2) PRM.x2 = Math.min(30, PRM.x2 + p.x2); if (p.pr) PRM.pr = Math.min(3, PRM.pr + p.pr); guardaPrm(); return p; }
 // Lo exclusivo que se ve en los demás: en una sala, cada uno lleva sus piezas; al copiar un diseño, lo que no tienes se queda fuera
 function sinAdorno(p, mias) { const q = { ...p }, f = (id, t) => cosaOk(id, t) && !(mias && tengo(id)); let n = 0; if (f(q.acabado, 'ac')) { q.acabado = 'metalizado'; n++; } if (f(q.libr, 'di')) { q.libr = 'clasica'; q.diseno = 'liso'; n++; } if (f(q.casco?.d, 'ca')) { delete q.casco; n++; } if (n && mias) q.falta = n; return q; }
 const adornoRed = co => { const p = pintDe(co), a = cosaOk(p.acabado, 'ac'), l = cosaOk(p.libr, 'di'); return a || l ? { a, l, b: colOk(p.color2), d: colOk(p.color3) } : undefined; };
@@ -56,7 +56,7 @@ const CAJAS = {
 const enCajas = c => !c.mes; // lo del pase del mes no sale en las cajas
 function sorteaCaja(tipo, R = Math.random) {
   const K = CAJAS[tipo]; let r; if (PRM.sin >= GARANTIA && !['campeon'].includes(tipo)) r = 'e'; else { let x = R() * 100; for (const k in K.pb) { r = k; if ((x -= K.pb[k]) < 0) break; } } if (r === 'e' || r === 'l') PRM.sin = 0; else PRM.sin++;
-  if (r !== 'mo') { const L = Object.values(COSAS).filter(c => c.r === r && enCajas(c)), N = L.filter(c => !tengo(c.id)); if (N.length) return { it: eligePieza(N, R), r }; return { mo: Math.round(REPETIDO[r] * 1.5), r }; } // si ya lo tienes todo de esa rareza, monedas
+  if (r !== 'mo') { const L = Object.values(COSAS).filter(c => c.r === r && enCajas(c)), N = DEV.on ? Object.values(COSAS).filter(c => c.r === r) : L.filter(c => !tengo(c.id)); if (N.length) return { it: eligePieza(N, R), r }; return { mo: Math.round(REPETIDO[r] * 1.5), r }; } // si ya lo tienes todo de esa rareza, monedas
   const [a, b] = K.mo, gordo = R() < .07, n = Math.round((a + (b - a) * R() ** 1.4) * (gordo ? 2.4 : 1) / 5) * 5; return { mo: n, r: gordo ? 'r' : 'c' };
 }
 
@@ -64,7 +64,7 @@ function sorteaCaja(tipo, R = Math.random) {
 const NRACHA = 28, cajaDia = p => p % 28 === 0 ? 'campeon' : p % 7 === 0 ? 'carbono' : 'taller', extraDia = p => p % 28 === 14 ? { pr: 1 } : [4, 11, 18, 25].includes(p % 28) ? { x2: 3 } : null;
 const diasEntre = (a, b) => { const f = k => Date.UTC(Math.floor(k / 1e4), Math.floor(k / 100) % 100 - 1, k % 100); return Math.round((f(b) - f(a)) / 864e5); };
 function entraDia() { // devuelve lo que ha pasado, o nada si hoy ya habías entrado
-  const k = diaReto(); if (PRM.dia >= k) return null; let usa = 0, corta = 0; const h = PRM.dia ? diasEntre(PRM.dia, k) - 1 : 0; if (!PRM.dia) { PRM.ra = 1; PRM.pos = 1; } else if (h <= PRM.pr) { usa = h; PRM.pr -= h; PRM.ra++; PRM.pos = PRM.pos % NRACHA + 1; } else { corta = PRM.ra; PRM.ra = 1; PRM.pos = Math.floor((PRM.pos - 1) / 7) * 7 + 1; }
+  const k = diaReto(); if (PRM.dia >= k) return null; let usa = 0, corta = 0; const h = PRM.dia ? diasEntre(PRM.dia, k) - 1 - diasDev(PRM.dia, k) : 0; if (!PRM.dia) { PRM.ra = 1; PRM.pos = 1; } else if (h <= PRM.pr) { usa = h; PRM.pr -= h; PRM.ra++; PRM.pos = PRM.pos % NRACHA + 1; } else { corta = PRM.ra; PRM.ra = 1; PRM.pos = Math.floor((PRM.pos - 1) / 7) * 7 + 1; }
   PRM.dia = k; PRM.tot++; PRM.rm = Math.max(PRM.rm, PRM.ra); daCaja(cajaDia(PRM.pos), 'racha'); const ex = extraDia(PRM.pos); if (ex) entrega(ex); if (PRM.ra >= 7) logro('racha7'); if (PRM.ra >= 30) logro('racha30'); guardaPrm(); return { usa, corta, ex };
 }
 

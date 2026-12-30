@@ -29,9 +29,10 @@ function saneaAdj(a) {
     case 'coche': return { k: 'coche', co: coOk(a.co), p: pintOk(a.p), f: fotoOk(a.f) }; case 'escu': return { k: 'escu', n: limpiaT(a.n, 24) || 'Escudería', c: [0, 1, 2].map(i => colOk(a.c?.[i])), nv: numF(a.nv, 0, 120), te: enteroF(a.te, 9999), po: enteroF(a.po, 99), pi: (Array.isArray(a.pi) ? a.pi : []).slice(0, 2).map(x => limpiaT(x, 24)), p: pintOk(a.p), f: fotoOk(a.f) };
     case 'est': { const q = saneaPrf(a.d); return { k: 'est', d: { xp: q.xp, est: q.est, med: q.med, log: q.log.length } }; } case 'log': return { k: 'log', n: enteroF(a.n, 999), l: (Array.isArray(a.l) ? a.l : []).filter(k => LOGROS[k]).slice(0, 6) }; case 'cir': return leeCirc(a.s) ? { k: 'cir', s: a.s, p: PERM[a.p] ? a.p : 'ver', au: limpiaU(a.au).slice(0, 15) } : null;
     case 'rec': return ci && a.t > 15 && a.t < 3000 ? { k: 'rec', ci, co: coOk(a.co), t: +a.t, s: a.s ? 1 : 0, z: typeof a.z === 'string' && a.z.length < 13000 && /^[\w.-]+$/.test(a.z) ? a.z : '' } : null; case 'res': return { k: 'res', ci: ci || '', cn: limpiaT(a.cn, 30), mo: MODOS2[a.mo] ? a.mo : 'carrera', p: enteroF(a.p, 99), n: enteroF(a.n, 99), g: limpiaT(a.g, 20), m: numF(a.m, 0, 3000) };
+    case 'reg': return saneaReg(a);
   } return null;
 }
-const nomAdj = a => ({ coche: 'Te enseña su coche', escu: 'Te enseña su escudería', est: 'Te enseña sus estadísticas', log: 'Te enseña sus logros', cir: 'Te enseña un circuito', rec: 'Te reta en contrarreloj', res: 'Te enseña un resultado' })[a?.k] || 'Mensaje';
+const nomAdj = a => ({ coche: 'Te enseña su coche', escu: 'Te enseña su escudería', est: 'Te enseña sus estadísticas', log: 'Te enseña sus logros', cir: 'Te enseña un circuito', rec: 'Te reta en contrarreloj', res: 'Te enseña un resultado', reg: 'Te ha enviado un regalo' })[a?.k] || 'Mensaje';
 // Foto del coche en el estudio, con el motor del juego
 async function fotoCoche(id, cf) {
   if (J.estado !== 'menu' || !ES.s || !M3.r) return ''; const v0 = ES.vista; try {

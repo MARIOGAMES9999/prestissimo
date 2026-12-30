@@ -1,6 +1,11 @@
 // ───────────────────────── Estado, ajustes y carrera ─────────────────────────
 // El prefijo «vl_» viene del primer nombre del juego: se mantiene para no perder récords ni ajustes ya guardados
-const LS = { lee: (k, d) => { try { const v = localStorage.getItem('vl_' + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, pon: (k, v) => { if (J?.prueba) return; try { localStorage.setItem('vl_' + k, JSON.stringify(v)); } catch { } } };
+// En el modo del creador, los ajustes son los mismos y solo se separan las pinturas, las escuderías, las estadísticas, el campeonato y la celebración (CFGPROP)
+const LS = {
+  lee: (k, d) => { if (DEV.on && k === 'cfg') { const c = _lsL('vl_cfg', null), p = _lsL('vl_d_cfg', null); if (!c) return d; if (p) for (const q of CFGPROP) if (p[q] === undefined) delete c[q]; else c[q] = p[q]; return c; } return _lsL(nomLS(k), d); },
+  pon: (k, v) => { if (J?.prueba) return; if (DEV.on && k === 'cfg') { const c = _lsL('vl_cfg', {}), n = { ...v }, p = {}; for (const q of CFGPROP) { p[q] = v[q]; if (c[q] === undefined) delete n[q]; else n[q] = c[q]; } _lsP('vl_d_cfg', p); return _lsP('vl_cfg', n); } _lsP(nomLS(k), v); },
+  quita: k => { try { localStorage.removeItem(nomLS(k)); } catch { } }, real: (k, d) => _lsL('vl_' + k, d)
+};
 const AY0 = { linea: 1, abs: 1, tc: 1, esp: 1, auto: 1, dir: 1, box: 1, ers: 1, drs: 1 };
 const CFG = Object.assign({ coche: 'f1h', circuito: 'es-ascari', modo: 'carrera', vueltas: 5, rivales: 9, salida: 'ultimo', parrilla: 'igual', nivel: 1, nivN: 85, ambiente: 'dia', ay: AY0, calidad: 'auto', vol: 80, son: 1, piloto: 'Tú', pint: {}, propios: [], desgaste: 'x4', dano: 1, obligatoria: 0, clasif: 0, comp: 'auto', radio: 1, blur: 1, fps: 0, retro: 0, flechas: 1, lim: 0, podio: 'si', celeb: 'punos', clDur: 'media', clFan: 1, clReb: 0, graf: null, cuenta: 1, camp: null, limites: 'flex', rebob: '3', averias: 1 }, LS.lee('cfg', {})); if (CFG.previo) { Object.assign(CFG, CFG.previo); delete CFG.previo; } CFG.ay = { ...AY0, ...CFG.ay };
 if (/^(Tú|You|Toi)$/.test(CFG.piloto)) CFG.piloto = tr$('Tú'); // sin nombre puesto: el que toque en este idioma
