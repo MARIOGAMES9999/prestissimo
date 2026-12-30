@@ -56,7 +56,7 @@ Con el juego instalado, en «Avisos fuera del juego» (Ajustes, o Amigos y tu cu
 
 - En Android, Windows, Mac y Linux va con Chrome o Edge; en iPhone y iPad, con el juego añadido a la pantalla de inicio desde Safari (iOS 16.4 o posterior).
 - Van cifrados de un amigo a otro. Los entrega el servicio de avisos del dispositivo (Google, Apple, Microsoft o Mozilla), que ve que llega algo, no qué dice.
-- Para que lleguen al momento hace falta el [cartero](fuente/cartero/LEEME.md), un reenviador que no guarda nada. Sin él, Chrome y Edge miran si hay algo una o dos veces al día, cuando el sistema quiere, y en iPhone no llegan.
+- Para que lleguen al momento hace falta el [cartero](fuente/cartero/LEEME.md), un reenviador que no guarda nada. La web del juego ya tiene el suyo; si montas otra copia, necesita uno propio. Sin él, Chrome y Edge miran si hay algo una o dos veces al día, cuando el sistema quiere, y en iPhone no llegan.
 
 ## Idiomas
 
