@@ -25,7 +25,7 @@ def idiomas(js):
     (IDI / 'pendientes.json').write_text(json.dumps([{'es': x, 'ctx': q[x]['c'][:1]} for x in falta], ensure_ascii=False, indent=0)); print('idiomas:', len(en), 'textos;', len(falta), 'sin traducir' + (': ' + ' | '.join(x[:40] for x in falta[:4]) if falta else '')); mini2 = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return js[:ini] + r.stdout, 'DATOS.idiomas={en:' + mini2(en) + ',\nfr:' + mini2(fr) + '};'
 LLAV = (REC / 'amigos' / 'llaves.js').read_text().replace('</script', '<\\/script')
-tres = limpia((REC / 'three.js').read_text().replace('</script', '<\\/script')); js, DICC = idiomas(leeJS()); js = limpia(js); css = (SRC / 'estilo.css').read_text() + (SRC / 'estilo2.css').read_text() + (SRC / 'estilo3.css').read_text() + (SRC / 'estilo4.css').read_text(); plant = (SRC / 'plantilla.html').read_text()
+tres = limpia((REC / 'three.js').read_text().replace('</script', '<\\/script')); js, DICC = idiomas(leeJS()); js = limpia(js); css = (SRC / 'estilo.css').read_text() + (SRC / 'estilo2.css').read_text() + (SRC / 'estilo3.css').read_text() + (SRC / 'estilo4.css').read_text() + (SRC / 'estilo5.css').read_text(); plant = (SRC / 'plantilla.html').read_text()
 
 def incrustado(red='', mods=True):
     d = [f"DATOS[{json.dumps(p.stem)}]='data:image/{'webp' if p.suffix == '.webp' else 'jpeg'};base64,{b64(p)}';" for p in IMG]

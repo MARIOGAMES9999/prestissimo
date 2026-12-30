@@ -73,5 +73,5 @@ function pintaLocM() {
 }
 function correLocal() {
   if (enOtraSala(correLocal)) return;
-  const C = CFG.loc, c = cfgLoc(); if (c.modo === 'campeonato') { if (!C.cp || C.cp.fin || C.cp.copa !== c.copa || C.cp.n !== C.n) C.cp = { copa: c.copa, n: C.n, r: 0, pts: [], cal: calM(c.copa, Math.floor(Math.random() * 1e9)) }; c.circuito = C.cp.cal[C.cp.r]; } aplicaCfgM(c, C.n); CFG.retro = 0; J.humanos = C.j.slice(0, C.n).map((j, i) => ({ n: j.n, co: j.co, d: j.d, cf: { ...pintDe(j.co), color: j.k, numero: i + 1, dorsal: 1 }, yo: 1 })); guarda(); return aPista();
+  const C = CFG.loc, c = cfgLoc(); if (c.modo === 'campeonato') { if (!C.cp || C.cp.fin || C.cp.copa !== c.copa || C.cp.n !== C.n) C.cp = { copa: c.copa, n: C.n, r: 0, pts: [], cal: calM(c.copa, Math.floor(Math.random() * 1e9)) }; c.circuito = C.cp.cal[C.cp.r]; } aplicaCfgM(c, C.n); CFG.retro = 0; J.humanos = C.j.slice(0, C.n).map((j, i) => ({ n: j.n, co: j.co, d: j.d, cf: { ...(i ? sinAdorno(pintDe(j.co)) : pintDe(j.co)), color: j.k, numero: i + 1, dorsal: 1 }, yo: 1 })); guarda(); return aPista();
 }

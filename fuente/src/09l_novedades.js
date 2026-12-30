@@ -3,6 +3,14 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '4.7', fecha: '2026-12-30', img: 'nov_4_7', titulo: 'Hoy hay caja', lema: 'Cada día que entras, una caja que abres con tus manos. Y además, monedas, tienda, desafíos nuevos y un pase cada mes.', accion: ['Ver recompensas', () => { cierraNov(); pestana('premios'); }], puntos: [
+    ['Tu racha diaria', 'Entra cada día y te espera una caja. La séptima es mejor y la del día 28, la del campeón. Si un día faltas, un protector salva la racha.'],
+    ['Cajas que se abren de verdad', 'Suelta pestillos, quita la correa, afloja la tuerca y levanta la tapa. Cada gesto te da una pista: qué no es, de qué color es la luz, por qué letra empieza.'],
+    ['126 piezas que reunir', 'Pinturas que se mueven, como magma, aurora o neón; diseños para coches y motos, cascos, humo de colores, estelas de luz, celebraciones, marcos y títulos.'],
+    ['Pase del mes', 'Treinta recompensas que se desbloquean con la experiencia que ganas corriendo. Enero trae Escarcha, y cada mes cambia el tema.'],
+    ['Monedas y tienda', 'Se ganan en cada carrera. En la tienda ves exactamente lo que compras, con tres ofertas al día. No hay dinero de verdad en ninguna parte.'],
+    ['Desafíos renovados', 'Uno fácil, uno medio y uno difícil cada día, entre 37 distintos. Puedes cambiar uno, y si superas los tres ganas otra caja.'],
+  ] },
   { v: '4.6', fecha: '2026-12-30', img: 'nov_4_6', titulo: 'Vuelve atrás, también en boxes', lema: 'Rebobinar ya funciona en toda la parada: al entrar, con el coche en el gato y al salir. Si te has equivocado de neumático, tiene arreglo.', puntos: [
     ['En cualquier momento de la parada', 'Mantén pulsado Rebobinar en la entrada, en la calle de boxes, parado o a la salida, y suéltalo donde quieras seguir.'],
     ['Cambia de idea', 'Vuelve a antes de parar y elige otro neumático, otro combustible o cancela la parada. Los mecánicos deshacen lo que habían hecho.'],

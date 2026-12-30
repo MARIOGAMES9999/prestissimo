@@ -46,6 +46,7 @@
   <div class="hueco" id="hueco"></div>
 
   <section id="p-torneo" class="paneles" hidden><div class="torC" id="torC"></div></section>
+  <section id="p-premios" class="paneles" hidden><div class="preC" id="preC"></div></section>
   <section id="p-hoy" class="paneles">
     <aside class="panel ancho hoy" aria-label="Hoy">
       <h2 id="hoyT"></h2>
@@ -54,7 +55,7 @@
       <div class="tHoy"><b>Reto del día</b><strong id="retoT"></strong><span id="retoS"></span><div><button id="retoIr" class="sec">Correr el reto</button></div></div>
       <div class="tHoy"><b>Reto de otra persona</b><span>¿Te han pasado un código o un enlace? Pégalo aquí. Para retar tú, haz una vuelta en Contrarreloj y pulsa «Retar a alguien» en la pausa.</span><label class="ocLab">Código o enlace<input id="retoCod" type="text" autocomplete="off" spellcheck="false" placeholder="Pega aquí el código"></label><span id="retoCodE" role="status"></span></div>
       <div class="tHoy"><b>Reto de la semana</b><strong id="hwT"></strong><span id="hwS"></span><div><button id="hwIr" class="sec">Correr contrarreloj</button></div></div>
-      <h3>Objetivos de hoy</h3>
+      <h3>Desafíos de hoy</h3>
       <ul id="hoyObj"></ul>
       <div id="hoyIns" class="tHoy" hidden><b>Instala Prestissimo</b><strong>Llévalo en tu pantalla de inicio</strong><span id="hiS"></span><div><button id="hiIr" class="sec">Instalar</button><button id="hiNo" class="enl">No, gracias</button></div></div>
     </aside>
@@ -318,6 +319,7 @@
   <p class="nota" id="mzCr"></p>
   <div class="fila dos"><button id="mzOn" type="button"></button><button id="mzX" class="cta" type="button">Listo</button></div>
 </div></section>
+<section id="cofre" role="dialog" aria-modal="true" aria-label="Abrir la caja" hidden><div class="cfC"><div><b id="cfN"></b><span id="cfD"></span></div><button id="cfX" class="sec" type="button">Abrir de golpe</button></div><span></span><div id="cfA"><div id="cfI" aria-hidden="true"></div><p id="cfT" role="status"></p><button id="cfB" type="button"></button><div id="cfK" aria-hidden="true"></div></div><div id="cfR" hidden></div><div id="cfH" aria-hidden="true"></div></section>
 <section id="momentos" class="velo" role="dialog" aria-modal="true" aria-label="Momentos" hidden><div class="caja pag"><div id="momL"></div><button id="moX" class="sec">Cerrar</button></div></section>
 <section id="momFin" class="velo" role="dialog" aria-modal="true" aria-label="Resultado del momento" hidden><div class="caja" id="momC"></div></section>
 <section id="escuela" class="velo" role="dialog" aria-modal="true" aria-label="Escuela de pilotaje" hidden><div class="caja pag"><div id="escC"></div><button id="escX" class="sec">Cerrar</button></div></section>

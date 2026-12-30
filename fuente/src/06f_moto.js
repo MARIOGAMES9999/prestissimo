@@ -32,7 +32,8 @@ const fichaMoto = (f, st) => { const d = k => ((st?.[k] ?? 88) - 88) / 100; retu
 const esMoto = id => id === 'motogp';
 // ── Decoración ──
 function dibujaMoto(D, cf) {
-  const a = cf.color, b = cf.color2, c = cf.color3 || (oscuro3(a) ? '#f4f4f0' : '#101215'), l = (P, k) => D.lados(v => D.poli(v, P, k)), n = (P, k, w) => D.lados(v => D.linea(v, P, k, w)), s = (P, k) => { for (const q of [-1, 1]) D.poli(D.sup, P.map(([z, x]) => [z, x * q]), k); }, d = cf.dis || 'llama', nu = String(cf.numero ?? 7), t = contraste(a), t2 = contraste(b), osc = '#0d0e10';
+  const a = cf.color, b = cf.color2, c = cf.color3 || (oscuro3(a) ? '#f4f4f0' : '#101215'), l = (P, k) => D.lados(v => D.poli(v, P, k)), n = (P, k, w) => D.lados(v => D.linea(v, P, k, w)), s = (P, k) => { for (const q of [-1, 1]) D.poli(D.sup, P.map(([z, x]) => [z, x * q]), k); }, ex = cf.libr?.startsWith('di_'), d = ex ? '' : cf.dis || 'llama', nu = String(cf.numero ?? 7), t = contraste(a), t2 = contraste(b), osc = '#0d0e10';
+  if (ex) dibujaExtra(D, cf.libr, { ...cf, color3: c }, { zm: -1, zM: .98, h: 1.15, w: .26 });
   if (d === 'llama') { l([[.45, .1], [.1, .42], [.3, .5], [-.05, .62], [.12, .72], [-.5, .5], [-.6, .1]], b); n([[.5, .16], [.14, .45], [.34, .53], [-.02, .65]], c, .016); l([[-.35, .86], [-1, 1.03], [-1, .9], [-.4, .8]], b); }
   if (d === 'lanza') { l([[.95, .70], [.3, .56], [-.2, .30], [-.5, .1], [.2, .1], [.55, .45], [.95, .66]], b); n([[.95, .735], [.28, .60], [-.24, .34]], c, .018); l([[-.2, .9], [-1, 1.08], [-1, 1.0], [-.2, .84]], b); }
   if (d === 'flecha') { l([[.62, .1], [.62, 1.2], [.42, 1.2], [.12, .6], [.40, .1]], b); l([[.40, .1], [.12, .6], [.42, 1.2], [.36, 1.2], [.04, .6], [.32, .1]], c); l([[-.55, .7], [-1, .7], [-1, 1.2], [-.72, 1.2]], b); s([[.62, 0], [.62, .3], [.44, .3], [.44, 0]], b); }

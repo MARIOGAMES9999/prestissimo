@@ -33,6 +33,18 @@ Conviene saber:
 - El nombre de usuario es del primero que lo reserva, y todos los navegadores lo comprueban con su firma. Al no haber una autoridad central, alguien que modificara el juego podría intentar saltárselo, pero no hacerse pasar por un amigo que ya tengas: se reconocen por su clave.
 - En el navegador, los avisos llegan con el juego abierto, aunque sea en otra pestaña. Con el juego cerrado, hace falta tenerlo instalado (siguiente apartado).
 
+## Recompensas
+
+En «Recompensas», en la portada:
+
+- Racha: cada día que entras te da una caja. La del séptimo día es de carbono y la del 28, la del campeón. Si faltas un día, un protector salva la racha; sin protector, vuelves al principio de esa semana, no a cero.
+- Cajas: se abren con gestos (soltar pestillos, quitar la correa, aflojar la tuerca, levantar la tapa) y cada uno da una pista. También con teclado y mando, o de golpe. Las probabilidades están a la vista, y como mucho a las 25 cajas sale algo épico.
+- Desafíos: uno fácil, uno medio y uno difícil cada día, entre 37. Se puede cambiar uno. Los tres dan otra caja.
+- Pase del mes: 30 recompensas que se desbloquean con experiencia, no con monedas. Cada mes tiene su tema, con 7 piezas propias. Lo que quede sin recoger se entrega solo, y las piezas pasan después a la tienda.
+- Monedas: se ganan corriendo y se gastan en la tienda, donde se ve exactamente lo que se compra. Las cajas no se venden y no hay dinero real en ninguna parte.
+
+Nada de esto cambia el rendimiento de los coches.
+
 ## Avisos con el juego cerrado
 
 Con el juego instalado, en «Avisos fuera del juego» (Ajustes, o Amigos y tu cuenta) se activan los de mensajes, solicitudes, invitaciones, versiones nuevas y torneo del domingo, cada uno por separado. Al tocar uno se abre el chat, la solicitud o la sala.
@@ -51,6 +63,7 @@ Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switc
 
 ## Versiones
 
+- V4.7 (30/12/2026): recompensas diarias con racha, cajas en 3D que se abren con gestos y dan pistas, monedas y tienda, pase mensual de 30 recompensas y desafíos del día renovados. 126 piezas que reunir: pinturas animadas, diseños, cascos, humo de color, estelas, celebraciones, marcos y títulos. Sin dinero real.
 - V4.6 (30/12/2026): rebobinar funciona en boxes: en la entrada, en la calle, parado a medio cambio y a la salida, también en clasificación. El tiempo en boxes no gasta de los 20 segundos.
 - V4.5 (30/12/2026): dificultad de la IA personalizada, con una barra del 1 al 120. Fácil, Media, Difícil y Leyenda no cambian (son el 25, 50, 75 y 100); de 100 a 120 los rivales llevan el mismo coche, pero frenan más tarde, salen antes de las curvas y apenas fallan; por debajo de 25 van más despacio también en las rectas. En carrera rápida, campeonato, eliminación, Caos, carrera de piloto, pantalla partida y salas.
 - V4.4 (29/12/2026): avisos con el juego instalado y cerrado (mensajes, solicitudes, invitaciones, versiones nuevas y torneo), que llevan al chat, a la solicitud o a la sala, con contador en el icono; y circuitos propios que se pueden modificar (arrastrando la pista por cualquier punto, con deshacer e invertir el sentido, y cambiando longitud, relieve, anchura y entorno), guardar como otro y renombrar sin perder los tiempos.

@@ -1,0 +1,19 @@
+// lógica de la racha, el pase, los desafíos, la tienda y las cajas, con el reloj falseado
+import {abre} from './juego.mjs'; const {b,p,err}=await abre({W:900,H:600,cfg:{calidad:'baja',son:0,mus:0,coche:'gt3',tac:{ini:1}}}); p.setDefaultTimeout(60000); await p.waitForFunction(()=>J.estado==='menu'&&$('carga').classList.contains('fuera'));
+const r=await p.evaluate(()=>{ const O={},ok=(n,v)=>{O[n]=v}; const RD=Date;let AH=new RD(2027,0,1,10).getTime();globalThis.Date=class extends RD{constructor(...a){a.length?super(...a):super(AH)}static now(){return AH}};const suma=n=>{const d=new RD(AH);d.setDate(d.getDate()+n);AH=d.getTime()},pon=(y,m,d)=>{AH=new RD(y,m-1,d,10).getTime()};  Object.assign(PRM,{m:0,inv:{},caj:[],dia:0,ra:0,rm:0,pos:0,pr:0,x2:0,sin:0,tri:0,pas:{},des:null,eq:{}});
+ let L=[]; for(let i=0;i<30;i++){const e=entraDia();L.push(PRM.pos+(e?.ex?JSON.stringify(e.ex):'')+':'+Object.values(PRM.caj.at(-1)||{}).filter(x=>CAJAS[x])[0]?.slice(0,3));if(entraDia()!==null)ok('dosVeces','MAL');suma(1)} ok('30 días',L.join(' ')); ok('racha',[PRM.ra,PRM.rm,PRM.pos,PRM.pr,PRM.caj.length,PRM.m]);
+ PRM.pr=1; suma(1); let e=entraDia(); ok('falto 1 con protector',[e,PRM.ra,PRM.pos,PRM.pr]); for(let i=0;i<9;i++){suma(1);entraDia()} ok('pos',[PRM.ra,PRM.pos]); PRM.pr=0; suma(3); e=entraDia(); ok('falto 2 sin protector',[e,PRM.ra,PRM.pos,PRM.pr]);
+ suma(-2); ok('reloj atrás',entraDia());
+ // pase
+ pon(2027,1,5); PRM.pas={}; PRM.caj=[]; PRM.m=0; sumaPase(270); ok('pase 270',[mesPase().k,nivPase(datosPase().xp),listoPase()]); recogePase(1); ok('recoge',[PRM.m,recogePase(1),recogePase(2)]); sumaPase(13000); ok('tope',[nivPase(datosPase().xp),listoPase(),PRM.caj.length]); let n=0; for(let i=1;i<=15;i++)if(recogePase(i))n++; pon(2027,2,3); ok('febrero',[mesPase().k,nivPase(datosPase().xp),'cierra',cierraPases(),cierraPases(),'inv',Object.keys(PRM.inv).join(' '),'cajas',PRM.caj.length,'monedas',PRM.m,'x2',PRM.x2,'pr',PRM.pr]);
+ // tienda
+ ok('exclusiva enero en febrero',[volvio(COSAS.ac_1),volvio(COSAS.ac_2),volvio(COSAS.ac_3)]); PRM.m=100; ok('sin monedas',compraP('ac_holo')); PRM.m=20000; const v=precioDe('ac_holo'); ok('compra',[compraP('ac_holo'),20000-PRM.m===v,compraP('ac_holo'),compraP('ac_7')]); PRM.pr=3; ok('protector lleno',compraV('pr')); ok('ofertas',ofertasHoy());
+ // cajas: reparto real frente a lo que se anuncia
+ for(const c of Object.keys(CAJAS)){const R={},N=4000;const inv=PRM.inv;let ep=0,peor=0,mo=0;PRM.sin=0;for(let i=0;i<N;i++){PRM.inv={};const q=sorteaCaja(c);const k=q.mo?'mo':q.r;R[k]=(R[k]||0)+1;if(q.r==='e'||q.r==='l'){ep=0}else{ep++;peor=Math.max(peor,ep)}}PRM.inv=inv;for(const k in R)R[k]=(R[k]/N*100).toFixed(1);ok('caja '+c,JSON.stringify(R)+' sin épico máx '+peor)}
+ // con todo conseguido
+ PRM.inv=Object.fromEntries(Object.keys(COSAS).map(k=>[k,1])); const q=[...Array(50)].map(()=>sorteaCaja('campeon')); ok('todo conseguido',q.filter(x=>x.it).length+' repetidas de 50 · '+JSON.stringify(q[0]));
+ // desafíos
+ PRM.des=null; const T={}; for(let i=0;i<120;i++){suma(1);const D=desafiosHoy();if(D.L.length!==3||new Set(D.L).size!==3)ok('MAL',D.L);for(const x of D.L)T[x]=(T[x]||0)+1} ok('desafíos distintos en 120 días',Object.keys(T).length+' de '+DESAF.length); const D=desafiosHoy(),x=D.L[0]; ok('cambia',[cambiaDesafio(x),D.L[0]!==x,cambiaDesafio(D.L[1])]);
+ // copia de seguridad
+ const c=JSON.parse(JSON.stringify(PRM)); Object.assign(PRM,{m:5,inv:{},caj:[],dia:0,ra:0,pos:0,pas:{}}); juntaPrm(c); ok('copia',[PRM.m===c.m,Object.keys(PRM.inv).length,PRM.ra===c.ra]); juntaPrm({m:'x',inv:{malo:1,__proto__:1},pas:{hack:{}},dia:'9'}); ok('copia rara',[PRM.m,'malo' in PRM.inv,Object.keys(PRM.pas)]); return O });
+for(const k in r)console.log(k,'→',typeof r[k]==='string'?r[k]:JSON.stringify(r[k])); console.log('errores',err.slice(0,4)); await b.close(); process.exit(0);
