@@ -3,6 +3,14 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '5.2', fecha: '2026-12-31', img: 'nov_5_2', titulo: 'Cada uno en su sitio', lema: 'En línea, el coche de la otra persona está donde lo ves, incluso con mala conexión. Y el circuito entero se prepara antes de salir.', puntos: [
+    ['Posiciones mucho más precisas', 'Los coches de los demás salían casi un metro por detrás de donde estaban. Ahora el error normal es de unos centímetros.'],
+    ['Aguanta la mala conexión', 'Un mensaje perdido ya no hace esperar a los siguientes, y el juego calcula por dónde va cada persona según cómo traza ese punto. Si la señal es floja, el marcador te avisa.'],
+    ['El circuito, repasado antes de salir', 'La primera carga recorre la pista entera con todas las cámaras: puede tardar hasta 30 segundos. Si tienes prisa, pulsa Empezar ya.'],
+    ['Menos tirones en carrera', 'La resolución se decide antes de salir y la carrera se guarda poco a poco, sin que se note. En Ajustes puedes elegir cuánto se prepara y copiar un informe de fluidez.'],
+    ['Carrera guardada, arreglada', 'Al seguir una carrera a medias, los rivales podían fallar y pararla. Ya no pasa.'],
+    ['Para jugar juntos', 'Todas las personas de la sala tienen que tener esta versión: basta con recargar la página.'],
+  ] },
   { v: '5.1', fecha: '2026-12-30', img: 'nov_5_1', titulo: 'Las mismas reglas para todos', lema: 'Con coche de seguridad, la IA va exactamente a tu ritmo. Y si devuelves la ventaja, ya no hay sanción.', puntos: [
     ['Coche de seguridad, igual para todos', 'La IA tiene tu misma velocidad límite en cada punto de la pista y no adelanta. Si se la salta, la sancionan como a ti.'],
     ['Sabes a cuánto ir', 'El marcador te dice la velocidad que lleva todo el mundo, si vas demasiado rápido y también si estás perdiendo tiempo de más.'],

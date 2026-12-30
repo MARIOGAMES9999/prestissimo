@@ -20,7 +20,7 @@
     <p id="cargaTxt">Calentando neumáticos…</p>
     <div class="piano" role="progressbar" aria-label="Cargando"><i id="cargaBar"></i></div>
     <p id="cargaPie">El tempo más rápido que existe, sobre los pianos de 58 circuitos.</p>
-    <p id="cargaAn" hidden></p>
+    <p id="cargaAn" hidden></p><button id="cargaYa" type="button" class="sec" hidden>Empezar ya</button>
   </div>
 </section>
 
@@ -192,6 +192,11 @@
         <label>Tu nombre<input type="text" id="piloto" maxlength="14"></label>
       </div>
       <button id="btnGraf" class="sec">Ajustes gráficos y prueba de rendimiento</button>
+      <label>Preparación antes de salir<select id="ajRep"><option value="completa">Completa: hasta 30 segundos</option><option value="rapida">Rápida: unos 6 segundos</option><option value="no">Ninguna</option></select></label>
+      <p class="nota">Antes de cada carrera se repasa el circuito entero para que después no haya tirones. La Completa es la que más ayuda.</p>
+      <div class="ayudas"><label><input type="checkbox" id="ajFlex"> Priorizar la fluidez</label></div>
+      <p class="nota">Si el circuito va justo en este equipo, baja un poco la resolución, y lo decide antes de salir para no cambiarla en marcha.</p>
+      <button id="ajInf" class="sec">Copiar informe de fluidez</button>
       <p class="nota" id="grafica"></p>
       <h3>Sonido</h3>
       <label class="desl">Volumen general<input type="range" id="ajVol" min="0" max="100"></label>

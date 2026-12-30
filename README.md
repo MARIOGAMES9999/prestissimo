@@ -21,6 +21,16 @@ Los navegadores se conectan directamente entre sí (WebRTC). Si alguna red no lo
 - El icono del aparato (móvil, ordenador, consola, mando…) se deduce de lo que dice el navegador: puede equivocarse, y solo lo ven quienes están en la sala.
 - La reserva tiene algo más de retardo. En la lista de pilotos aparece como «conexión de reserva».
 
+Las posiciones de los coches van por un canal aparte, sin orden y sin repetir lo que se pierde: un paquete perdido no hace esperar a los siguientes. Cada uno lleva la hora exacta del cálculo, y el juego estima dónde está ahora cada coche con su velocidad, su giro y su frenada, el trazado y lo que esa persona hizo en ese punto en su vuelta anterior. Con mala señal se envía menos, para no llenar la cola. El marcador avisa si la señal es floja o mala.
+
+Medido con dos navegadores conectados directamente a través de una red simulada, con coches GT3 en Barcelona (distancia entre donde se ve el coche de la otra persona y donde está):
+
+| Red (ida, variación, pérdidas) | V5.1, error medio | V5.1, 95 % de las veces | V5.2, error medio | V5.2, 95 % de las veces |
+| --- | --- | --- | --- | --- |
+| 60 ms, ±20, 5 % | 0,83 m | 1,33 m | 0,04 m | 0,11 m |
+| 120 ms, ±50, 12 % | 1,56 m | 64 m | 0,09 m | 0,20 m |
+| Por la reserva (repetidor cercano, 27 ms) | 0,85 m | 1,40 m | 0,05 m | 0,13 m |
+
 ## Amigos
 
 En el menú, «Amigos». Se elige un nombre de usuario único, con el que te añaden, y un nombre en el juego, el que se ve en pista. No pide correo ni contraseña. Con tus amigos puedes chatear, enseñarles tu coche o tu escudería del Mánager, tus estadísticas, logros, circuitos y tiempos, ver su perfil y qué están haciendo, e invitarlos a tu sala: les sale un aviso y entran con un botón.
@@ -66,8 +76,13 @@ Español de serie, inglés y francés. Se cambia en el menú principal o en Ajus
 
 Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switch, en un ordenador con Chrome, Edge u Opera. En Controles, pestaña del mando, el juego comprueba si el tuyo tiene sensor y te guía para calibrarlo.
 
+## Fluidez
+
+Antes de cada carrera, el juego recorre el circuito entero dibujándolo de verdad, con todas las cámaras y los efectos, para que lo que cuesta más la primera vez no caiga en carrera. De paso mide cuánto le cuesta a ese equipo y decide la resolución antes de salir. Tarda hasta 30 segundos (11 como mucho en línea) y se puede cortar con «Empezar ya». En Ajustes se elige cuánto se prepara, si se puede bajar algo la resolución y se copia un informe con los tirones de la última carrera.
+
 ## Versiones
 
+- V5.2 (31/12/2026): conexión en línea más precisa, con un canal rápido para las posiciones, relojes mejor ajustados, predicción según el trazado y la forma de conducir de cada persona, y aviso de señal floja o mala; el circuito entero se repasa antes de salir, la resolución se decide entonces en lugar de cambiarla en marcha, la carrera se guarda a trozos y hay un informe de fluidez en Ajustes; seguir una carrera guardada ya no falla con la IA, y vuelve a salir el aviso cuando el juego se bloquea.
 - V5.1 (30/12/2026): con coche de seguridad virtual, la IA lleva la misma velocidad de referencia que se pide a quien juega, no adelanta y recibe las mismas sanciones, y el marcador dice a cuánto hay que ir; devolver la ventaja (tiempo o puesto) no deja sanción ni aviso, el reloj casi se para mientras se levanta el pie y hay ocasión de devolver hasta 4 segundos (antes, desde 2 la sanción era directa); rebobinar a antes de una sanción quita también su cartel.
 - V5 (30/12/2026): modo espectador (al quedar eliminado, al retirarse, al llegar a una sala con la carrera en marcha o sin correr), con piloto y cámara a elegir y un ojo que cuenta quién te mira; estrategia propia con la opinión del equipo; cinco diseños por vehículo, con nombre, para enviar a amigos o publicar en la comunidad; catorce ingenieros e ingenieras para la radio, con rapidez, tono y volumen; icono del aparato y del mando de cada uno en las salas; tutorial para quien empieza; charla con el equipo y música en carrera de serie; puntero propio en el ordenador; en el navegador se anuncia la aplicación y, dentro de ella, los avisos, hasta que se activan; mapa que se cambia con un toque; reglajes que explican qué ganas hacia cada lado, en el Mánager y en la charla con el equipo; aviso de combustible como mucho una vez por minuto; y en el móvil en vertical, el menú vuelve a llegar hasta Ajustes.
 - V4.7 (30/12/2026): recompensas diarias con racha, cajas en 3D que se abren con gestos y dan pistas, monedas y tienda, pase mensual de 30 recompensas y desafíos del día renovados. 488 piezas que reunir: 73 acabados, 71 diseños, 66 cascos, 50 humos, 48 estelas, 32 celebraciones, 61 marcos y 87 títulos. Sin dinero real.

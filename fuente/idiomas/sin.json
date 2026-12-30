@@ -13,6 +13,7 @@
 " stroke=\"{0}\" stroke-width=\"{1}\" stroke-linejoin=\"round\"",
 " toda",
 " { float vb=abs(vB-.5)*2., on=.11*sin(vY*21.+vF*50.)+.08*sin(vY*47.+vF*90.); a*=smoothstep(.98,.86,vb+on+.42*vY*vY*vY)*smoothstep(1.02,.93,vY+.35*vb*vb*vb+.05*sin(vB*19.+vF*70.)); }",
+" {0} s",
 " · CC BY 4.0",
 " · {0} ms",
 "\"Barlow Condensed\",Arial",

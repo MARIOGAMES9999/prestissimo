@@ -9876,7 +9876,10 @@ ${candidateLine}`;
       P2.set(peerId, ficha(peerId, limpia(d, m.todo ? {} : { ...a })));
       avisa();
     });
+    // Canal rápido para las posiciones: sin orden y sin repetir lo que se pierde. Por el normal, un paquete perdido hace esperar a todos los que vienen detrás
+    const Vz = new Map(), VF = new Set(), abreVeloz = (k, n = 0) => { if (vest || !vivo || !D.has(k)) return; try { const pc = r.getPeers()[k]?.connection; if (!pc) { if (n < 20) setTimeout(() => abreVeloz(k, n + 1), 250); return; } let c = VELOZ.get(pc); if (!c || c.readyState === 'closing' || c.readyState === 'closed') { c = pc.createDataChannel('v', { negotiated: true, id: 100, ordered: false, maxRetransmits: 0 }); c.binaryType = 'arraybuffer'; VELOZ.set(pc, c); } c.onmessage = e => { if (!vivo || !(e.data instanceof ArrayBuffer) || e.data.byteLength > 1400) return; Dl.set(k, performance.now()); for (const f of VF) f(k, e.data); }; Vz.set(k, c); } catch { } };
     r.onPeerJoin(({ peerId }) => {
+      setTimeout(() => abreVeloz(peerId), 0);
       D.add(peerId);
       Dl.set(peerId, performance.now());
       estado();
@@ -9887,6 +9890,7 @@ ${candidateLine}`;
       avisa();
     });
     r.onPeerLeave(({ peerId }) => {
+      Vz.delete(peerId);
       D.delete(peerId);
       const v = V.get(peerId);
       if (v && !v.adios && performance.now() - v.t < 14e3) {
@@ -10013,9 +10017,11 @@ ${candidateLine}`;
       C.add(f);
       setTimeout(() => f(ok), 0);
       return () => C.delete(f);
-    }, connected: () => ok, async leave() {
+    }, connected: () => ok, veloz: vest ? null : { listo: k => Vz.get(k)?.readyState === 'open', manda(k, b) { const c = Vz.get(k); if (!c || c.readyState !== 'open' || c.bufferedAmount > 5000) return 0; try { c.send(b); return 1; } catch { return 0; } }, oye(f) { VF.add(f); return () => VF.delete(f); } }, async leave() {
       vivo = false;
       F.clear();
+      VF.clear();
+      Vz.clear();
       clearInterval(reloj);
       clearTimeout(tSal);
       clearTimeout(tPon);
@@ -10026,6 +10032,7 @@ ${candidateLine}`;
       await r.leave();
     } };
   }
+  var VELOZ = new WeakMap();
   var base = null;
   var salas = /* @__PURE__ */ new Map();
   globalThis.CONEXION = {
