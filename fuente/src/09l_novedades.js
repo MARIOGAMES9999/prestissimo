@@ -3,6 +3,12 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '4.6', fecha: '2026-12-30', img: 'nov_4_6', titulo: 'Vuelve atrás, también en boxes', lema: 'Rebobinar ya funciona en toda la parada: al entrar, con el coche en el gato y al salir. Si te has equivocado de neumático, tiene arreglo.', puntos: [
+    ['En cualquier momento de la parada', 'Mantén pulsado Rebobinar en la entrada, en la calle de boxes, parado o a la salida, y suéltalo donde quieras seguir.'],
+    ['Cambia de idea', 'Vuelve a antes de parar y elige otro neumático, otro combustible o cancela la parada. Los mecánicos deshacen lo que habían hecho.'],
+    ['El tiempo en boxes no gasta', 'Se rebobinan hasta 20 segundos de pista, y lo que pasas en boxes no cuenta. Así llegas a antes de entrar aunque ya hayas salido.'],
+    ['También en clasificación', 'En la calle de boxes, al salir del garaje y al volver. Una vez dentro del garaje, no.'],
+  ] },
   { v: '4.5', fecha: '2026-12-30', img: 'nov_4_5', titulo: 'Del 1 al 120', lema: 'Pon a la IA justo donde la quieres: desde un paseo tranquilo hasta unos rivales a los que cuesta muchísimo ganar.', accion: ['Elegir mi nivel', () => { cierraNov(); entraModo('carrera'); $('nivel').scrollIntoView({ block: 'center' }); }], puntos: [
     ['Dificultad personalizada', 'En Dificultad, elige Personalizada y mueve la barra. Cuanto más bajo el número, más fácil; cuanto más alto, más difícil.'],
     ['Por encima de Leyenda', 'De 100 a 120 los rivales llevan el mismo coche y corren lo mismo en recta, pero frenan más tarde, salen antes de las curvas, apenas fallan y te devuelven los adelantamientos.'],
