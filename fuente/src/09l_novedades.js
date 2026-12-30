@@ -6,7 +6,7 @@ const NOVEDADES = [
   { v: '4.7', fecha: '2026-12-30', img: 'nov_4_7', titulo: 'Hoy hay caja', lema: 'Cada día que entras, una caja que abres con tus manos. Y además, monedas, tienda, desafíos nuevos y un pase cada mes.', accion: ['Ver recompensas', () => { cierraNov(); pestana('premios'); }], puntos: [
     ['Tu racha diaria', 'Entra cada día y te espera una caja. La séptima es mejor y la del día 28, la del campeón. Si un día faltas, un protector salva la racha.'],
     ['Cajas que se abren de verdad', 'Suelta pestillos, quita la correa, afloja la tuerca y levanta la tapa. Cada gesto te da una pista: qué no es, de qué color es la luz, por qué letra empieza.'],
-    ['126 piezas que reunir', 'Pinturas que se mueven, como magma, aurora o neón; diseños para coches y motos, cascos, humo de colores, estelas de luz, celebraciones, marcos y títulos.'],
+    ['488 piezas que reunir', 'Pinturas que se mueven, como magma, lluvia de código o bola de espejos; diseños para coches y motos, cascos, humo de colores, estelas de fuego o de rayos, celebraciones, marcos y títulos.'],
     ['Pase del mes', 'Treinta recompensas que se desbloquean con la experiencia que ganas corriendo. Enero trae Escarcha, y cada mes cambia el tema.'],
     ['Monedas y tienda', 'Se ganan en cada carrera. En la tienda ves exactamente lo que compras, con tres ofertas al día. No hay dinero de verdad en ninguna parte.'],
     ['Desafíos renovados', 'Uno fácil, uno medio y uno difícil cada día, entre 37 distintos. Puedes cambiar uno, y si superas los tres ganas otra caja.'],

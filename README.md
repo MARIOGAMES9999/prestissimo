@@ -42,6 +42,7 @@ En «Recompensas», en la portada:
 - Desafíos: uno fácil, uno medio y uno difícil cada día, entre 37. Se puede cambiar uno. Los tres dan otra caja.
 - Pase del mes: 30 recompensas que se desbloquean con experiencia, no con monedas. Cada mes tiene su tema, con 7 piezas propias. Lo que quede sin recoger se entrega solo, y las piezas pasan después a la tienda.
 - Monedas: se ganan corriendo y se gastan en la tienda, donde se ve exactamente lo que se compra. Las cajas no se venden y no hay dinero real en ninguna parte.
+- Colección: 488 piezas en ocho clases, con filtro por rareza. Se ven en grande antes de comprarlas.
 
 Nada de esto cambia el rendimiento de los coches.
 
@@ -63,7 +64,7 @@ Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switc
 
 ## Versiones
 
-- V4.7 (30/12/2026): recompensas diarias con racha, cajas en 3D que se abren con gestos y dan pistas, monedas y tienda, pase mensual de 30 recompensas y desafíos del día renovados. 126 piezas que reunir: pinturas animadas, diseños, cascos, humo de color, estelas, celebraciones, marcos y títulos. Sin dinero real.
+- V4.7 (30/12/2026): recompensas diarias con racha, cajas en 3D que se abren con gestos y dan pistas, monedas y tienda, pase mensual de 30 recompensas y desafíos del día renovados. 488 piezas que reunir: 73 acabados, 71 diseños, 66 cascos, 50 humos, 48 estelas, 32 celebraciones, 61 marcos y 87 títulos. Sin dinero real.
 - V4.6 (30/12/2026): rebobinar funciona en boxes: en la entrada, en la calle, parado a medio cambio y a la salida, también en clasificación. El tiempo en boxes no gasta de los 20 segundos.
 - V4.5 (30/12/2026): dificultad de la IA personalizada, con una barra del 1 al 120. Fácil, Media, Difícil y Leyenda no cambian (son el 25, 50, 75 y 100); de 100 a 120 los rivales llevan el mismo coche, pero frenan más tarde, salen antes de las curvas y apenas fallan; por debajo de 25 van más despacio también en las rectas. En carrera rápida, campeonato, eliminación, Caos, carrera de piloto, pantalla partida y salas.
 - V4.4 (29/12/2026): avisos con el juego instalado y cerrado (mensajes, solicitudes, invitaciones, versiones nuevas y torneo), que llevan al chat, a la solicitud o a la sala, con contador en el icono; y circuitos propios que se pueden modificar (arrastrando la pista por cualquier punto, con deshacer e invertir el sentido, y cambiando longitud, relieve, anchura y entorno), guardar como otro y renombrar sin perder los tiempos.

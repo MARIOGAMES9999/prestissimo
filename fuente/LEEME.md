@@ -30,7 +30,7 @@ Genera tres ediciones: `index.html` (un solo archivo, para pruebas), `web/` (arc
 - Amigos: por dónde viajan los avisos, `src/13a_correo.js`; cuenta y nombre de usuario, `src/13b_cuenta.js`; mensajes e invitaciones, `src/13c_amigos.js`; lo que se comparte y los circuitos propios, `src/13d_comparte.js`; la ventana, `src/13e_ventana.js`; avisos fuera del juego, `src/13f_avisos.js` y, en el trabajador de servicio, `src/sw/avisos.js`.
 - Dibujar, modificar y renombrar circuitos: `src/09zk_circuitos.js`.
 - Dificultad de la IA, del 1 al 120, y techo de cada vehículo: `src/02c_nivel.js`.
-- Recompensas: racha, cajas, monedas, pase, tienda y desafíos, con todos sus números, en `src/14a_premios.js`; pinturas, diseños, cascos, humo, estelas y celebraciones, `src/14b_pinturas.js`; la caja en 3D, `src/14c_cofre.js`; las pantallas, `src/14d_recompensas.js`.
+- Recompensas: racha, cajas, monedas, pase, tienda y desafíos, con todos sus números, en `src/14a_premios.js`; pinturas, diseños, cascos, humo, estelas y celebraciones, `src/14b_pinturas.js`; la caja en 3D, `src/14c_cofre.js`; las pantallas, `src/14d_recompensas.js`. El catálogo grande está en `src/14aa_catalogo.js` y sus dibujos y efectos, en `src/14bb_dibujos.js` y `src/14bc_dibujos2.js`. Si cambias piezas de ahí, vuelve a hacer las miniaturas con `node pruebas/miniaturas_coleccion.mjs ac` (y `di`, `ca`, `es`, `cb`): dejan las láminas `recursos/col_*.webp`, en el mismo orden que el catálogo.
 - Escuderías, pilotos y calendario: `src/11b_datos.js`. Colores y formas de cada réplica: `src/11a_replicas.js`.
 - Fichas de los coches: `src/03_coches.js`. Física: `src/02_fisica.js` y `src/09q_simulacion.js`.
 - Carácter de cada motor (volumen, petardeo, turbo): tablas `VOZ` y `CARF1` de `src/08_audio.js`.
