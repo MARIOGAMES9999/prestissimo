@@ -144,7 +144,7 @@ const NOVEDADES = [
     ['Mánager', 'Diseña tu monoplaza, ficha, desarrolla y dirige cada gran premio en directo desde el muro de boxes.'],
     ['Escuderías y pilotos reales', 'Los once equipos de Fórmula 1 y los once de Fórmula 2, con sus colores y dorsales. También en la carrera rápida.'],
     ['Coches modelados de nuevo', 'Trece coches rehechos pieza a pieza, además de pilotos, mecánicos y ruedas. Y cada box, con los colores de su escudería.'],
-    ['Tu sello en el coche', 'Forma, pintura, rótulos y casco. Y calcomanías con tus propias imágenes, que no salen de tu dispositivo.'],
+    ['Tu sello en el coche', 'Forma, pintura, rótulos y casco. Y calcomanías con tus propias imágenes.'],
   ] },
   { v: '1.3', fecha: '2026-12-28', img: 'nov_1_3', titulo: 'Tú eliges: Estándar o Simulación', lema: 'Dos maneras de conducir, y las dos a tu medida.', accion: ['Probar la Simulación', () => { cierraNov(); eligeFis('sim'); pestana('carrera'); }], puntos: [
     ['Simulación', 'Velocidades, frenadas, peso y temperaturas ajustados a los reales. Y el DRS, solo en su zona y a menos de un segundo.'],

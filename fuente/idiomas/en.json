@@ -4599,5 +4599,22 @@
 "Doble experiencia, en carreras (tienes {0})": "Double experience, in races (you have {0})",
 "Protectores de racha (tienes {0})": "Streak shields (you have {0})",
 "Lo que regalas deja de ser tuyo. Si tu amigo ya tiene la pieza, recibirá monedas.": "What you give is no longer yours. If your friend already has the piece, they'll get coins.",
-"Desarrollador del juego": "Game developer"
+"Desarrollador del juego": "Game developer",
+"Forma, pintura, rótulos y casco. Y calcomanías con tus propias imágenes.": "Shape, paint, lettering and helmet. Plus decals from your own images.",
+"Sube tus imágenes (PNG con fondo transparente, mejor) y colócalas. Se guardan en este navegador y solo las recibe el amigo al que le enseñes tu coche.": "Upload your images (ideally PNGs with a transparent background) and place them. They're saved in this browser, and only friends you show your car to receive them.",
+"Falta una calcomanía por llegar…": "One decal still on its way…",
+"Faltan {0} calcomanías por llegar…": "{0} decals still on their way…",
+"Cargando el coche…": "Loading the car…",
+"Lleva piezas de una versión más nueva: actualiza el juego para verlo igual.": "It uses pieces from a newer version: update the game to see it as it really is.",
+"No tienes {0}. Se usará una versión parecida con los elementos que tú tienes, pero no exacta.": "You don't have {0}. A similar version will be used with the pieces you own, but it won't be exact.",
+"Lleva piezas de una versión más nueva del juego. Se usará una versión parecida, pero no exacta.": "It uses pieces from a newer version of the game. A similar version will be used, but it won't be exact.",
+"No quedará igual": "It won't look the same",
+"Usar la versión parecida": "Use the similar version",
+"No cabe en este dispositivo": "It doesn't fit on this device",
+"El navegador no tiene sitio para tantas imágenes. Quita calcomanías de otros coches y vuelve a intentarlo.": "The browser has no room for that many images. Remove decals from other cars and try again.",
+"Diseño puesto en tu coche": "Design applied to your car",
+"Ha sustituido al que llevabas.": "It replaced the one you had.",
+"Recuperar el mío": "Bring mine back",
+"Faltan calcomanías por llegar y se quedarán fuera. Si esperas un poco, entrarán todas.": "Some decals haven't arrived yet and will be left out. Wait a little and they'll all be included.",
+"Usarlo ya": "Use it now"
 }

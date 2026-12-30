@@ -4599,5 +4599,22 @@
 "Doble experiencia, en carreras (tienes {0})": "Double expérience, en courses (tu en as {0})",
 "Protectores de racha (tienes {0})": "Boucliers de série (tu en as {0})",
 "Lo que regalas deja de ser tuyo. Si tu amigo ya tiene la pieza, recibirá monedas.": "Ce que tu offres n'est plus à toi. Si ton ami a déjà la pièce, il recevra des pièces de monnaie.",
-"Desarrollador del juego": "Développeur du jeu"
+"Desarrollador del juego": "Développeur du jeu",
+"Forma, pintura, rótulos y casco. Y calcomanías con tus propias imágenes.": "Forme, peinture, inscriptions et casque. Et des autocollants avec tes propres images.",
+"Sube tus imágenes (PNG con fondo transparente, mejor) y colócalas. Se guardan en este navegador y solo las recibe el amigo al que le enseñes tu coche.": "Ajoute tes images (de préférence des PNG à fond transparent) et place-les. Elles restent dans ce navigateur et seuls les amis à qui tu montres ta voiture les reçoivent.",
+"Falta una calcomanía por llegar…": "Un autocollant est encore en route…",
+"Faltan {0} calcomanías por llegar…": "{0} autocollants sont encore en route…",
+"Cargando el coche…": "Chargement de la voiture…",
+"Lleva piezas de una versión más nueva: actualiza el juego para verlo igual.": "Elle a des pièces d'une version plus récente : mets le jeu à jour pour la voir à l'identique.",
+"No tienes {0}. Se usará una versión parecida con los elementos que tú tienes, pero no exacta.": "Tu n'as pas {0}. Une version ressemblante sera utilisée avec les pièces que tu possèdes, mais pas identique.",
+"Lleva piezas de una versión más nueva del juego. Se usará una versión parecida, pero no exacta.": "Elle a des pièces d'une version plus récente du jeu. Une version ressemblante sera utilisée, mais pas identique.",
+"No quedará igual": "Le résultat sera différent",
+"Usar la versión parecida": "Utiliser la version ressemblante",
+"No cabe en este dispositivo": "Pas assez de place sur cet appareil",
+"El navegador no tiene sitio para tantas imágenes. Quita calcomanías de otros coches y vuelve a intentarlo.": "Le navigateur n'a pas la place pour autant d'images. Retire des autocollants d'autres voitures et réessaie.",
+"Diseño puesto en tu coche": "Design appliqué à ta voiture",
+"Ha sustituido al que llevabas.": "Il a remplacé celui que tu avais.",
+"Recuperar el mío": "Récupérer le mien",
+"Faltan calcomanías por llegar y se quedarán fuera. Si esperas un poco, entrarán todas.": "Des autocollants ne sont pas encore arrivés et seront laissés de côté. Attends un peu et ils y seront tous.",
+"Usarlo ya": "L'utiliser maintenant"
 }
