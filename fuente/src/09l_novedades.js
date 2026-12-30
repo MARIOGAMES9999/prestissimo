@@ -3,6 +3,12 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '5.1', fecha: '2026-12-30', img: 'nov_5_1', titulo: 'Las mismas reglas para todos', lema: 'Con coche de seguridad, la IA va exactamente a tu ritmo. Y si devuelves la ventaja, ya no hay sanción.', puntos: [
+    ['Coche de seguridad, igual para todos', 'La IA tiene tu misma velocidad límite en cada punto de la pista y no adelanta. Si se la salta, la sancionan como a ti.'],
+    ['Sabes a cuánto ir', 'El marcador te dice la velocidad que lleva todo el mundo, si vas demasiado rápido y también si estás perdiendo tiempo de más.'],
+    ['Devolver la ventaja cuenta', 'Si te sales, ganas tiempo o un puesto y lo devuelves, no hay segundos ni aviso. Mientras levantas el pie, el reloj casi se para.'],
+    ['Rebobinar lo borra todo', 'Si vuelves a antes de una sanción, desaparecen la sanción y su cartel.'],
+  ] },
   { v: '5', fecha: '2026-12-30', img: 'nov_5', titulo: 'A tu manera', lema: 'Tu estrategia, tu ingeniero y cinco diseños para cada vehículo. Y si te quedas fuera, la carrera se puede ver desde dentro.', accion: ['Ver mis diseños', () => { cierraNov(); entraModo('coches'); }], puntos: [
     ['Modo espectador', 'Si te eliminan, te retiras o llegas a una sala con la carrera en marcha, puedes verla: eliges a quién seguir y con qué cámara. En línea, el ojo te dice cuántas personas te están mirando a ti.'],
     ['Tu propia estrategia', 'Prepárala en la charla con tu equipo, vuelta a vuelta. Te dicen lo que piensan y la última palabra es tuya. La charla sale ahora antes de cada carrera; se quita donde siempre.'],

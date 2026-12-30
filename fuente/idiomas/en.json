@@ -4921,5 +4921,20 @@
 "Instala la aplicación y tus amigos podrán avisarte con el juego cerrado.": "Install the app and your friends can reach you with the game closed.",
 "Activa los avisos en Ajustes y entérate cuando te llamen a correr.": "Turn on notifications in Settings and know when you’re called to race.",
 "Prestissimo está instalado": "Prestissimo is installed",
-"Ábrelo desde su icono y activa los avisos.": "Open it from its icon and turn on notifications."
+"Ábrelo desde su icono y activa los avisos.": "Open it from its icon and turn on notifications.",
+"Bien: deja que pase {0}": "Good: let {0} through",
+"Bien: sigue sin acelerar": "Good: stay off the throttle",
+"vas demasiado rápido: baja a {0}": "too fast: slow down to {0}",
+"puedes ir más rápido, a {0}": "you can go faster, at {0}",
+"sigue a {0}, como todos": "keep to {0}, like everyone else",
+"Las mismas reglas para todos": "Same rules for everyone",
+"Con coche de seguridad, la IA va exactamente a tu ritmo. Y si devuelves la ventaja, ya no hay sanción.": "Under the safety car, the AI runs at exactly your pace. And if you give the advantage back, there’s no penalty.",
+"Coche de seguridad, igual para todos": "Safety car, the same for everyone",
+"La IA tiene tu misma velocidad límite en cada punto de la pista y no adelanta. Si se la salta, la sancionan como a ti.": "The AI has the same speed limit as you at every point of the track and doesn’t overtake. If it breaks it, it’s penalised just like you.",
+"Sabes a cuánto ir": "You know how fast to go",
+"El marcador te dice la velocidad que lleva todo el mundo, si vas demasiado rápido y también si estás perdiendo tiempo de más.": "The display shows the speed everyone is doing, whether you’re too fast and also whether you’re losing more time than you need to.",
+"Devolver la ventaja cuenta": "Giving it back counts",
+"Si te sales, ganas tiempo o un puesto y lo devuelves, no hay segundos ni aviso. Mientras levantas el pie, el reloj casi se para.": "If you go off, gain time or a place and give it back, there are no seconds and no warning. While you lift off, the clock almost stops.",
+"Rebobinar lo borra todo": "Rewinding clears it all",
+"Si vuelves a antes de una sanción, desaparecen la sanción y su cartel.": "Go back to before a penalty and both the penalty and its message disappear."
 }

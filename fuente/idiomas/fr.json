@@ -4921,5 +4921,20 @@
 "Instala la aplicación y tus amigos podrán avisarte con el juego cerrado.": "Installe l’application et tes amis pourront te prévenir même jeu fermé.",
 "Activa los avisos en Ajustes y entérate cuando te llamen a correr.": "Active les notifications dans Réglages et sache quand on t’appelle pour courir.",
 "Prestissimo está instalado": "Prestissimo est installé",
-"Ábrelo desde su icono y activa los avisos.": "Ouvre-le depuis son icône et active les notifications."
+"Ábrelo desde su icono y activa los avisos.": "Ouvre-le depuis son icône et active les notifications.",
+"Bien: deja que pase {0}": "Bien : laisse passer {0}",
+"Bien: sigue sin acelerar": "Bien : n’accélère pas",
+"vas demasiado rápido: baja a {0}": "trop vite : descends à {0}",
+"puedes ir más rápido, a {0}": "tu peux aller plus vite, à {0}",
+"sigue a {0}, como todos": "reste à {0}, comme tout le monde",
+"Las mismas reglas para todos": "Les mêmes règles pour tous",
+"Con coche de seguridad, la IA va exactamente a tu ritmo. Y si devuelves la ventaja, ya no hay sanción.": "Sous voiture de sécurité, l’IA roule exactement à ton rythme. Et si tu rends l’avantage, plus de pénalité.",
+"Coche de seguridad, igual para todos": "Voiture de sécurité, la même pour tous",
+"La IA tiene tu misma velocidad límite en cada punto de la pista y no adelanta. Si se la salta, la sancionan como a ti.": "L’IA a la même vitesse limite que toi à chaque point du circuit et ne double pas. Si elle la dépasse, elle est pénalisée comme toi.",
+"Sabes a cuánto ir": "Tu sais à quelle vitesse rouler",
+"El marcador te dice la velocidad que lleva todo el mundo, si vas demasiado rápido y también si estás perdiendo tiempo de más.": "L’affichage t’indique la vitesse de tout le monde, si tu vas trop vite et aussi si tu perds du temps pour rien.",
+"Devolver la ventaja cuenta": "Rendre l’avantage compte",
+"Si te sales, ganas tiempo o un puesto y lo devuelves, no hay segundos ni aviso. Mientras levantas el pie, el reloj casi se para.": "Si tu sors, gagnes du temps ou une place et que tu le rends, ni secondes ni avertissement. Pendant que tu lèves le pied, le chrono s’arrête presque.",
+"Rebobinar lo borra todo": "Rembobiner efface tout",
+"Si vuelves a antes de una sanción, desaparecen la sanción y su cartel.": "Si tu reviens avant une pénalité, la pénalité et son message disparaissent."
 }
