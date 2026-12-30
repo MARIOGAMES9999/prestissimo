@@ -9,6 +9,6 @@ const sha2S = (() => { // SHA-256 sin esperas: hace falta saberlo antes de leer 
 const _esCr = new Map(), esCrea = p => { if (typeof p !== 'string' || !/^[0-9a-f]{64}$/.test(p)) return false; if (!_esCr.has(p)) _esCr.set(p, sha2S('prestissimo|creador|' + p) === HCREA); return _esCr.get(p); };
 // Lo que es del dispositivo o de la cuenta vale para los dos modos; lo demás (progreso, colección, carreras, récords) va por separado
 const NUEVO = (() => { try { return localStorage.getItem('vl_cfg') === null; } catch { return false; } })(); // la primera vez que se abre el juego en este navegador
-const COMUNES = new Set(['tuto', 'ami', 'avi', 'nov', 'ins', 'insCal', 'hd', 'musU', 'musPaq', 'paqAuto', 'prueba', 'fallos', 'modoC', 'devD']), CFGPROP = ['pint', 'escu', 'est', 'camp', 'celeb'];
+const COMUNES = new Set(['tuto', 'anu', 'ami', 'avi', 'nov', 'ins', 'insCal', 'hd', 'musU', 'musPaq', 'paqAuto', 'prueba', 'fallos', 'modoC', 'devD']), CFGPROP = ['pint', 'escu', 'est', 'camp', 'celeb'];
 const DEV = (() => { try { if (localStorage.getItem('vl_modoC') !== '"dev"') return { on: 0 }; return { on: esCrea(globalThis.LLAVES?.publica(JSON.parse(localStorage.getItem('vl_ami')).yo.k)) ? 1 : 0 }; } catch { return { on: 0 }; } })();
 const _lsL = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } }, _lsP = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } }, nomLS = k => 'vl_' + (DEV.on && !COMUNES.has(k) ? 'd_' : '') + k;
