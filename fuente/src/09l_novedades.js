@@ -3,6 +3,12 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '5.3', fecha: '2026-12-31', img: 'nov_5_3', titulo: 'Fluido en tu equipo', lema: 'El juego mide tu tarjeta gráfica antes de salir y se ajusta a ella para llegar a 60 imágenes por segundo.', puntos: [
+    ['Se ajusta a tu equipo', 'Si tu gráfica no llega a la calidad elegida, se quita lo justo antes de salir: primero el desenfoque y el suavizado, y al final la resolución. Si llega, no se toca nada.'],
+    ['Y se retoca en carrera, sin tirones', 'Cuando el equipo se calienta y rinde menos, la resolución baja un poco y luego vuelve. Cambiarla ya no detiene la imagen.'],
+    ['La misma imagen, con menos trabajo', 'Las sombras lejanas y el retrovisor cuestan ahora la mitad, y hay un suavizado de bordes nuevo que casi no pesa.'],
+    ['Informe más completo', 'En Ajustes, el informe de fluidez dice ahora cuánto tarda la gráfica, qué se ha quitado y cómo ha ido cada tramo de la carrera.'],
+  ] },
   { v: '5.2', fecha: '2026-12-31', img: 'nov_5_2', titulo: 'Cada uno en su sitio', lema: 'En línea, el coche de la otra persona está donde lo ves, incluso con mala conexión. Y el circuito entero se prepara antes de salir.', puntos: [
     ['Posiciones mucho más precisas', 'Los coches de los demás salían casi un metro por detrás de donde estaban. Ahora el error normal es de unos centímetros.'],
     ['Aguanta la mala conexión', 'Un mensaje perdido ya no hace esperar a los siguientes, y el juego calcula por dónde va cada persona según cómo traza ese punto. Si la señal es floja, el marcador te avisa.'],

@@ -41,7 +41,7 @@ function vigilaGrafica() {
   cv.addEventListener('webglcontextrestored', () => { clearTimeout(tm); setTimeout(() => recuperaGrafica().catch(e => { apuntaFallo(e, 'al recuperar la gráfica'); $('perdida').hidden = true; pantallaFallo('No se ha podido recuperar la imagen', 'Vuelve a cargar el juego. Tu progreso está a salvo.', true); }), 60); });
 }
 async function recuperaGrafica() {
-  const P = J.perdido || {}; M3.pmrem = new THREE.PMREMGenerator(M3.r); M3.ancho = 1; M3.post.rtE = null; J.cubo = null; for (const m of M3.mats) m.needsUpdate = true; ES.s.environment = M3.pmrem.fromScene(ES.st, .008).texture; const enC = !!J.T && J.estado !== 'menu'; if (enC) await alMenu(); J.perdido = null; $('perdida').hidden = $('fallo').hidden = true; redimensionar(innerWidth, innerHeight); if (P.carrera) await sigueCarrera(); else if (enC) mensaje('', '', .01);
+  const P = J.perdido || {}; M3.pmrem = new THREE.PMREMGenerator(M3.r); M3.ancho = 1; GPT.g = null; M3.post.rtE = null; J.cubo = null; for (const m of M3.mats) m.needsUpdate = true; ES.s.environment = M3.pmrem.fromScene(ES.st, .008).texture; const enC = !!J.T && J.estado !== 'menu'; if (enC) await alMenu(); J.perdido = null; $('perdida').hidden = $('fallo').hidden = true; redimensionar(innerWidth, innerHeight); if (P.carrera) await sigueCarrera(); else if (enC) mensaje('', '', .01);
 }
 // ── Pantalla encendida mientras se corre, y sonido que vuelve solo tras una llamada o un bloqueo ──
 async function pantallaDespierta(si) { try { if (si) { if (!GUA.luz || GUA.luz.released) GUA.luz = await navigator.wakeLock?.request?.('screen'); } else { await GUA.luz?.release?.(); GUA.luz = null; } } catch { } }

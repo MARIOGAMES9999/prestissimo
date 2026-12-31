@@ -94,8 +94,8 @@ function reparte(R, V, ve) {
   while (S.length > V.length) { let m = 1e12, j = 0; for (let k = 1; k < S.length; k++) { const h = S[k][0] - S[k - 1][1]; if (h < m) { m = h; j = k; } } S[j - 1][1] = S[j][1]; S.splice(j, 1); } return S;
 }
 function actCintas(cam, F, alc = 1e9) { // F: lo que abarca la cámara; sin F, todo lo que haya a menos de «alc» metros
-  const W = J.W; if (!W?.cintas) return; const x = cam.position.x, y = cam.position.y, z = cam.position.z, B = _lt.bc ??= new THREE.Sphere(), fs = M3.cal.farS + 30, zoom = Math.max(1, 50 / (cam.fov || 50));
-  const ve = q => { const d = Math.sqrt((q.x - x) ** 2 + (q.y - y) ** 2 + (q.z - z) ** 2) - q.rad; if (d > alc || d > q.lej * zoom) return false; if (!F) return true; B.center.set(q.x, q.y, q.z); B.radius = q.rad; return F.intersectsSphere(B); }, so = q => (q.x - x) ** 2 + (q.z - z) ** 2 < (fs + q.rad) ** 2;
+  const W = J.W; if (!W?.cintas) return; const x = cam.position.x, y = cam.position.y, z = cam.position.z, B = _lt.bc ??= new THREE.Sphere(), fs = farSom() + 30, zoom = Math.max(1, 50 / (cam.fov || 50));
+  const ve = q => { const d = Math.sqrt((q.x - x) ** 2 + (q.y - y) ** 2 + (q.z - z) ** 2) - q.rad; if (d > alc || d > q.lej * zoom * (M3.ali > 2 ? .6 : 1)) return false; if (!F) return true; B.center.set(q.x, q.y, q.z); B.radius = q.rad; return F.intersectsSphere(B); }, so = q => (q.x - x) ** 2 + (q.z - z) ** 2 < (fs + q.rad) ** 2;
   for (const { R, V, S } of W.cintas) { let t = reparte(R, V, ve); V.forEach((n, k) => { const q = t[k]; n.visible = !!q; if (q) n.geometry.setDrawRange(q[0], q[1] - q[0]); }); if (!S.length) continue; t = reparte(R, S, so); S.forEach((n, k) => { const q = t[k]; n.visible = !!q; n.hay = 0; if (q) { n.geometry.setDrawRange(q[0], 0); n.hay = q[1] - q[0]; } }); }
 }
 

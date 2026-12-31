@@ -39,7 +39,7 @@ function pasoCielo(L, dt, t) {
 function aplicaClima(L, dt) { // del estado del cielo a lo que se ve y se pisa
   const a = J.amb; a.mojado = L.m; a.r = L.r; a.lluvia = L.r > .12 || L.m > .5 ? 1 : 0; UNI.uMojado.value = smooth(0, .85, L.m); J.luces = a.noche || L.r > .2 || L.k > .8 ? 1 : 0; if (J.faros?.[0]) J.faros[0].visible = !!J.luces; J.F.lluviaM.visible = L.r > .02; J.F.lluvia.uI.value = L.r;
   const b = L.base, w = L.lluvia, k = L.k, mz = (p, q) => p.map((v, i) => lerp(v, q[i], k)); a.exp = lerp(b.exp, w.exp, k); a.sat = lerp(b.sat, w.sat, k); a.niebla = lerp(b.niebla, w.niebla, k * (.4 + .6 * L.r)); const cn = mz(b.colorNiebla, w.colorNiebla); J.E.fog.density = a.niebla; J.E.fog.color.setRGB(...cn); const u = J.cielo.uni; u.uMez.value = k; u.uHor.value.setRGB(...cn); u.uDens.value = a.niebla; const s = mz(b.sol, w.sol), mx = Math.max(...s); M3.csm.lights.forEach(l => { l.color.setRGB(s[0] / mx, s[1] / mx, s[2] / mx); l.intensity = mx; }); UNI.uSolCol.value.setRGB(...s); UNI.uAmbCol.value.setRGB(...mz(J.cielo.amb, J.cielo.ambB)); J.F.lluvia.uCol.value.setRGB(...cn).multiplyScalar(2.1);
-  L.tE -= dt; if (L.kE < 0 || Math.abs(k - L.kE) > .05 && L.tE < 0 || k !== L.kE && (k === 0 || k === 1) && L.tE < 0) { L.tE = 1.1; L.kE = k; J.E.environment = J.cielo.regenera(); }
+  L.tE -= dt; if (L.kE < 0 || Math.abs(k - L.kE) > (M3.ali ? .16 : .05) && L.tE < 0 || k !== L.kE && (k === 0 || k === 1) && L.tE < 0) { L.tE = M3.ali ? 3 : 1.1; L.kE = k; J.E.environment = J.cielo.regenera(); }
 }
 // El ingeniero avisa una vez por cada cambio de neumático que convenga
 function avisaGoma(c) {
