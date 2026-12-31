@@ -38,3 +38,8 @@
 @media(max-width:720px) and (orientation:portrait){#inicio .anT{top:calc(56px + var(--sat,0px));left:12px;right:12px;width:auto;padding:9px 4px 9px 11px;gap:4px 10px}.anT b{font-size:19px}.anT span{font-size:14px}.anT svg{width:24px;height:24px}.anT .cta{padding:0 13px;font-size:18px}.anT .anX{width:32px}.anP img{height:120px}}
 @media(max-height:480px){#inicio .anT{top:8px;left:calc(clamp(220px,30vw,290px) + var(--sal,0px) + 12px);width:min(480px,calc(100vw - clamp(220px,30vw,290px) - 90px));padding:5px 2px 5px 10px}.anT b{font-size:18px}.anT span{font-size:13.5px;line-height:1.15}.anP .caja{gap:6px 22px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);width:min(720px,100%);align-items:center}.anP img,.anM{display:none}.anP h2,.anP .caja>p{grid-column:1/-1}.anP .dlgB{display:grid;gap:8px}.anP .nota{order:9}}
 #cargaYa{margin-top:14px;min-height:44px;padding:0 20px;width:auto;justify-self:start}
+#hMet{position:absolute;right:18px;top:432px;width:190px;height:auto;pointer-events:none}
+@media(max-height:690px) and (min-width:901px){#hMet{width:158px;top:394px}}
+@media(max-width:900px){#hMet{right:12px;top:284px;width:112px}}
+@media(max-height:480px){#hMet{left:124px;right:auto;top:107px;width:124px}}
+@media(min-height:481px) and (orientation:landscape){.tactil #hPos{left:10px;top:8px;padding:5px 11px 6px}.tactil #hPos b{font-size:30px}.tactil #hPos #hV{font-size:20px!important}.tactil #hPos span{font-size:17px}}

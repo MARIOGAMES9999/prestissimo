@@ -17,10 +17,8 @@ function reglDe(k, agua = 0) {
 function aplicaReglajes(c, r) { const b = c.eBase ??= c.e, e = { ...b }; for (const k in REGLJ) if (r[k] && !(k === 'bal' && b.moto)) REGLJ[k][4](e, b, clamp(r[k], -3, 3)); c.e = e; J.regl = { ...r }; }
 const quierePrevia = () => { const v = J.humanos ? J.mm?.prev : CFG.previa; return v === 'si' || v !== 'no' && !!J.amb?.cambia; }, previaRed = () => !!J.red && ['carrera', 'campeonato'].includes(J.mm?.modo) && quierePrevia();
 const tocaPrevia = () => !!J.carr && !J.q && !J.sigue && !J.momento && !J.leccion && !J.reto && !J.semana && !J.caos && ['carrera', 'campeonato'].includes(CFG.modo) && J.ev?.tipo !== 'man' && !J.iaYo && (J.red ? previaRed() : quierePrevia());
-// ── Previsión: el equipo sabe bastante, pero no todo. Cuanto más lejos mira, menos seguro está ──
-function previsionCielo() {
-  const L = J.cl; if (!L) return null; const d = duraClima(), r = rng((J.red?.ini.sem ?? J.semilla ?? 1) * 3 + 5); return [0, 1, 2, 3].map(k => { const a = k * d / 4, b = a + d / 4; let q = 0; for (const [i, f, v] of L.ev) if (Math.min(b, f) - Math.max(a, i) > d * .05) q = Math.max(q, v); const inc = .05 + .07 * k, x = r(), y = r(), p = !k && L.r > .1 ? .97 : q ? .95 - inc - .24 * x : .04 + inc + .24 * x; return { p: Math.round(clamp(p, .05, .95) * 20) * 5, q: q ? y < .82 ? q : esFloja(q) ? .85 : .4 : y < .5 ? .4 : .85, v: J.vTot ? [Math.floor(J.vTot * k / 4) + 1, Math.max(Math.floor(J.vTot * k / 4) + 1, Math.floor(J.vTot * (k + 1) / 4))] : null }; });
-}
+// ── Previsión: el equipo sabe bastante, pero no todo. Es la misma que luego va debajo del mapa (15k_meteo.js) ──
+const previsionCielo = () => { if (!J.cl) return null; return datosMeteo(4).C.map(c => ({ p: c.p, q: c.q, v: c.z ? [c.v, c.z] : null })); };
 // ── Estrategias en seco: tiempo estimado de cada combinación, con el desgaste de verdad y lo que se pierde en boxes ──
 function planesSeco(c) {
   const T = J.T, V = J.vTot, km = T.L / 1000, P = T.pit, T0 = J.perfilYo.tiempo; if (!J.mult || !P) return [{ n: 'Sin parar', k: [CFG.comp !== 'auto' && 'BMD'.includes(CFG.comp) ? CFG.comp : 'B'], par: [], t: 0, s: 'No hay desgaste ni consumo: no hace falta entrar en boxes.' }];
@@ -32,7 +30,7 @@ function planesSeco(c) {
 // ── Panel ── cada persona tiene sus propias decisiones: en línea, en su pantalla; a pantalla partida, en su pestaña
 const conJ = (k, f) => { const k0 = J.jk; usaJ(k); try { return f(J.yo); } finally { usaJ(k0); } };
 function abrePrevia() {
-  const a = J.amb, m = a.mojado || 0, F = previsionCielo(), w = gomaAgua(m), n = nJug(), llu = F ? Math.max(...F.map(f => f.p)) : m > .2 ? 100 : 0, agua = F ? F.slice(0, 3).reduce((s, f) => s + f.p / 100 * eqAgua(f.q), 0) / 3 : m, P = J.previa = { t: J.red ? PREVRED : n > 1 ? PREVRED + 25 * (n - 1) : PREVS, F, w, n, agua, k: 0, j: [] }; MU.pad = undefined;
+  const a = J.amb, m = a.mojado || 0, F = previsionCielo(), w = gomaAgua(m), n = nJug(), llu = F ? Math.max(...F.map(f => f.p)) : m > .2 ? 100 : 0, agua = F ? F.slice(0, 3).reduce((s, f) => s + f.p / 100 * eqAgua(f.q), 0) / Math.min(3, F.length) : m, P = J.previa = { t: J.red ? PREVRED : n > 1 ? PREVRED + 25 * (n - 1) : PREVS, F, w, n, agua, k: 0, j: [] }; MU.pad = undefined;
   for (let k = 0; k < n; k++) conJ(k, c => {
     const Q = planesSeco(c), pl = [], q = P.j[k] = { pl, i: 0, comb: 1, r: reglDe('equipo', agua), pre: 'equipo', c0: c.comb, comp: '' };
     if (F && (w !== 'S' || llu >= 40)) pl.push({ n: 'Según el cielo', k: [w === 'S' ? Q[0].k[0] : w], par: [], s: w === 'S' ? 'Sales con neumáticos de seco y paramos cuando cambie la pista. Te avisamos por radio.' : `Sales con ${w === 'I' ? 'intermedios' : 'lluvia extrema'} y cambiamos cuando la pista lo pida.`, cielo: 1 }); if (w === 'S') pl.push(...Q.slice(0, pl.length ? 2 : 3)); else if (!F) pl.push({ n: 'Hasta el final', k: [w], par: [], s: 'Va a llover igual toda la carrera.' });

@@ -8,6 +8,7 @@ const NOVEDADES = [
     ['Aguanta la mala conexión', 'Un mensaje perdido ya no hace esperar a los siguientes, y el juego calcula por dónde va cada persona según cómo traza ese punto. Si la señal es floja, el marcador te avisa.'],
     ['El circuito, repasado antes de salir', 'La primera carga recorre la pista entera con todas las cámaras: puede tardar hasta 30 segundos. Si tienes prisa, pulsa Empezar ya.'],
     ['Menos tirones en carrera', 'La resolución se decide antes de salir y la carrera se guarda poco a poco, sin que se note. En Ajustes puedes elegir cuánto se prepara y copiar un informe de fluidez.'],
+    ['El tiempo, siempre a la vista', 'Debajo del mapa ves la previsión de lo que queda de carrera, por vueltas. Lo cercano es seguro; lo lejano puede cambiar. En el móvil se puede mover u ocultar.'],
     ['Carrera guardada, arreglada', 'Al seguir una carrera a medias, los rivales podían fallar y pararla. Ya no pasa.'],
     ['Para jugar juntos', 'Todas las personas de la sala tienen que tener esta versión: basta con recargar la página.'],
   ] },

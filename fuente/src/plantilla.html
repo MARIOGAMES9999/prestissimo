@@ -202,7 +202,7 @@
       <label class="desl">Volumen general<input type="range" id="ajVol" min="0" max="100"></label>
       <label class="desl">Volumen del ingeniero<input type="range" id="ajIng" min="0" max="100"></label>
       <button id="ajVoz" class="sec">Elegir ingeniero o ingeniera</button>
-      <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-flechas"> Flechas de proximidad</label><label><input type="checkbox" id="z2-mapaF"> Zonas de frenada en el mapa</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label><label class="soloRat"><input type="checkbox" id="z2-punt"> Puntero del ratón con el diseño del juego</label></div>
+      <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-flechas"> Flechas de proximidad</label><label><input type="checkbox" id="z2-mapaF"> Zonas de frenada en el mapa</label><label><input type="checkbox" id="z2-met"> Previsión del tiempo debajo del mapa</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label><label class="soloRat"><input type="checkbox" id="z2-punt"> Puntero del ratón con el diseño del juego</label></div>
       <label>Mapa<select id="z2-mapa"><option value="cerca">Ampliado: te sigue y gira contigo</option><option value="todo">Circuito completo</option></select></label>
       <h3>Amigos</h3><div class="fila dos"><button id="ajAmi" class="sec">Tu cuenta y quién te ve</button><button id="ajAvi" class="sec">Avisos fuera del juego</button></div>
       <h3>Tus datos</h3><p class="nota">Las copias de seguridad están en Palmarés.</p><button id="ajPal" class="sec">Ir a Palmarés</button>
@@ -286,7 +286,7 @@
   <div id="hPos"><b id="hP">1</b><span id="hPt"></span><b id="hV"></b><span id="hVt"></span><p id="hAvi" hidden>Límites<i></i><i></i><i></i></p><div id="hOjo" hidden role="img"></div></div>
   <ol id="hTabla"></ol><ol id="qTor" hidden aria-label="Tiempos"></ol>
   <div id="hTiempos"><span>Vuelta</span><b id="hAct">0:00,000</b><span>Última</span><b id="hUlt">–</b><span>Mejor</span><b id="hMej">–</b><em id="hDel"></em><p id="hSec"><i></i><i></i><i></i></p></div>
-  <canvas id="hMapa" width="360" height="424" title="Cambiar de mapa"></canvas>
+  <canvas id="hMapa" width="360" height="424" title="Cambiar de mapa"></canvas><canvas id="hMet" width="360" height="140" role="img" hidden></canvas>
   <canvas id="hCuad" width="560" height="400"></canvas>
   <canvas id="hNeu" width="340" height="190"></canvas>
   <div id="hBarro" hidden aria-hidden="true"></div><canvas id="hRad" width="200" height="200"></canvas><div id="hCoach" hidden aria-live="off"><b></b><i></i></div><div id="hObj" hidden><span id="hObjE" aria-hidden="true"></span><b id="hObjT"></b></div><div id="hCaos" hidden><div id="hCa0"></div><div id="hCa1"></div><b id="hCaT"></b><kbd id="hCaK" hidden></kbd></div><div id="hInc" hidden aria-hidden="true"><svg viewBox="-60 -62 120 74"><path d="M-52 0A52 52 0 0 1 52 0" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="5"/><g id="hIncM"><rect x="-4" y="-34" width="8" height="34" rx="4" fill="#f4f4f1"/><rect x="-11" y="-40" width="22" height="16" rx="7" fill="#d3121b"/><circle cx="0" cy="-47" r="7" fill="#f4f4f1"/></g></svg><b>0°</b></div><div id="hIzq" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div><div id="hDer" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div><div id="hAtr" class="fle"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M40 4 8 32l32 28V44L25 32l15-12z"/></svg></div>
@@ -358,6 +358,7 @@
     <label><input type="checkbox" id="z-radio"> Radio del ingeniero</label>
     <label><input type="checkbox" id="z-flechas"> Flechas de proximidad</label>
     <label><input type="checkbox" id="z-mapaF"> Zonas de frenada en el mapa</label>
+    <label><input type="checkbox" id="z-met"> Previsión del tiempo debajo del mapa</label>
     <label><input type="checkbox" id="z-fps"> Ver fotogramas por segundo</label>
     <label><input type="checkbox" id="z-cuenta"> Cuenta atrás al volver</label>
   </fieldset>
