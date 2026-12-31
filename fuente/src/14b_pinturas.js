@@ -70,14 +70,14 @@ const DIBUCA = (() => {
 })();
 
 // ── Humo de color y estela de luz: solo en tu coche ──
-const rgbL = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; }, humoMio = () => { const c = COSAS[PRM.eq.hu]; if (!c || !tengo(c.id)) return null; const L = c.col.map(rgbL); L.ci = c.ci || 0; return L; };
+const rgbL = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; }, humoMio = () => { const c = COSAS[llevo('hu', cocheMio())]; if (!c) return null; const L = c.col.map(rgbL); L.ci = c.ci || 0; return L; };
 function creaEstela(E, c0) { // dos cintas que salen de los pilotos traseros
   const N = 44, P = new Float32Array(N * 2 * 2 * 3), A = new Float32Array(N * 2 * 2), DI = new Float32Array(N * 2 * 2), AL = new Float32Array(N * 2 * 2), an0 = c0.an || 1, I = [], g = new THREE.BufferGeometry(); for (let r = 0; r < 2; r++) for (let i = 0; i < N - 1; i++) { const a = (r * N + i) * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } const aP = new THREE.BufferAttribute(P, 3), aA = new THREE.BufferAttribute(A, 1); aP.setUsage(THREE.DynamicDrawUsage); aA.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', aP); g.setAttribute('aA', aA); const aD = new THREE.BufferAttribute(DI, 1), aH = new THREE.BufferAttribute(AL, 1); aD.setUsage(THREE.DynamicDrawUsage); g.setAttribute('aD', aD); g.setAttribute('aH', aH); g.setIndex(I);
   const m = new THREE.Mesh(g, matEstela(c0)); m.frustumCulled = false; m.renderOrder = 7; E.add(m); const H = [[], []]; let f = 0, me = 0; 
   return { m, limpia() { H[0].length = H[1].length = 0; f = 0; }, act(c, dt, luz = 1) { const V = Math.hypot(c.u, c.v), q = c.parada || c.fuera ? 0 : smooth(39, 58, V); f += (q - f) * Math.min(1, dt * 4); m.visible = f > .01; const s = Math.sin(c.psi), k = Math.cos(c.psi), mo = c.mod.moto, zt = (visto(c).zt ?? -2.2) + .05, an = mo ? .1 : c.e.ancho * .4, y0 = c.y + (mo ? .72 : c.e.forma === 'f1' ? .42 : .62); m.material.uniforms.uF.value = luz;
     for (let r = 0; r < 2; r++) { const L = H[r], xl = (r ? -1 : 1) * an, x = c.x + s * zt + k * xl, z = c.z + k * zt - s * xl, u = L[0]; if (u && (u[0] - x) ** 2 + (u[2] - z) ** 2 > 900) L.length = 0; const paso = u ? Math.hypot(u[0] - x, u[2] - z) : 0; if (!u || paso > .84) L.unshift([x, y0, z, (u?.[3] || 0) + paso]); if (L.length > N) L.pop(); for (let i = 0; i < N; i++) { const p = i ? L[Math.min(i, L.length - 1)] : [x, y0, z, L[0][3] + Math.hypot(L[0][0] - x, L[0][2] - z)], a = i < L.length ? (1 - i / (N - 1)) * f : 0, o = (r * N + i) * 2, h = an0 > 2 ? .05 * an0 * (.75 + .45 * (1 - a)) : (.04 + .07 * (1 - a)) * an0, su = an0 > 2 ? h * .45 : 0; P[o * 3] = p[0]; P[o * 3 + 1] = p[1] - h + su; P[o * 3 + 2] = p[2]; P[o * 3 + 3] = p[0]; P[o * 3 + 4] = p[1] + h + su; P[o * 3 + 5] = p[2]; A[o] = A[o + 1] = a; DI[o] = DI[o + 1] = p[3] % 4000; AL[o] = AL[o + 1] = h; } } aP.needsUpdate = aA.needsUpdate = aD.needsUpdate = aH.needsUpdate = true; } };
 }
-function vistePista() { const c = J.yo, e = COSAS[PRM.eq.es]; for (const q of J.coches) q.colH = null; J.estela = null; if (!c || J.humanos && !J.red) return; c.colH = humoMio(); if (e && tengo(e.id)) J.estela = creaEstela(J.E, e); }
+function vistePista() { const c = J.yo, e = COSAS[llevo('es', cocheMio())]; for (const q of J.coches) q.colH = null; J.estela = null; if (!c || J.humanos && !J.red) return; c.colH = humoMio(); if (e && tengo(e.id)) J.estela = creaEstela(J.E, e); }
 
 // ── Celebraciones nuevas del podio ──
 Object.assign(CELEB, {
@@ -86,4 +86,12 @@ Object.assign(CELEB, {
   cb_corona: ['Coronación', t => { const f = (t % 4) / 4, a = smooth(.08, .34, f) * (1 - smooth(.86, 1, f)); return { q: [.92, -.04 * a, .22 * (1 - a) - .12 * a, .04, .04, -.04, .04, lerp(.3, 2.5, a), lerp(1.4, 1.5, a), lerp(.3, 2.5, a), lerp(1.4, 1.5, a), .12 + .28 * a], y: 0, ry: Math.sin(t * .7) * .2 }; }],
   cb_flex: ['Flexiones', t => { const s = _abs(t * 3.4); return { q: [.92 - .3 * s, .18 * s, -.1, 1.05 * s, 1.55 * s, 1.05 * s, 1.55 * s, 1.5, .1, 1.5, .1, .1], y: 0 }; }],
 });
+// Humo, estela y celebración van en cada diseño, como la pintura: cambiarlos en uno no toca los demás. '' es sin nada
+const cocheMio = () => { const id = J.yo?.ficha?.id; return COCHES.some(c => c.id === id) ? id : CFG.coche; };
+const llevo = (t, co = CFG.coche) => { const k = CFG.pint[co]?.[t]; return k && (COSAS[k] ? COSAS[k].t === t && tengo(k) : t === 'cb' && Object.hasOwn(CELEB, k)) ? k : t === 'cb' ? 'punos' : ''; };
+const ponPieza = (t, id, co = CFG.coche) => { CFG.pint[co] = { ...(CFG.pint[co] || {}), [t]: id }; guarda(); };
+const sinPiezas = p => { for (const k of ['hu', 'es', 'cb', 'an']) delete p[k]; return p; }; // al compartir un diseño va lo que se ve en la carrocería
+// Hasta la V5.4 valían para todos los coches: lo que hubiera puesto pasa a cada diseño, y desde ahí cada uno va por su lado
+function repartePiezas(v, P, B) { const K = Object.keys(v).filter(k => typeof v[k] === 'string' && v[k] && v[k] !== 'punos'), f = p => { p = { ...(p || {}) }; for (const k of K) p[k] ??= v[k]; return p; }; if (!K.length) return 0; for (const { id } of COCHES) { P[id] = f(P[id]); const D = B[id]; if (Array.isArray(D?.L)) D.L.forEach((q, i) => { if (q && i !== D.a) q.p = f(q.p); }); } return 1; }
+function piezasDeAntes() { if (!repartePiezas({ hu: PRM.eq.hu, es: PRM.eq.es, cb: CFG.celeb }, CFG.pint, DIS)) return; delete PRM.eq.hu; delete PRM.eq.es; CFG.celeb = 'punos'; guarda(); guardaDis(); guardaPrm(); }
 const celebMias = () => Object.keys(CELEB).filter(k => !COSAS[k] || tengo(k));

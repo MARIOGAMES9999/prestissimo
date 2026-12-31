@@ -5,7 +5,8 @@ const DIAS_ESTRENO = 5;
 const NOVEDADES = [
   { v: '5.4', fecha: '2026-12-31', img: 'nov_5_4', titulo: 'Hasta que cruce el último', lema: 'La carrera ya no se corta cuando llegas tú: todos terminan de verdad. Y lo que has ganado se pone donde toca.', puntos: [
     ['Terminando la carrera', 'Si no te quedas a mirar, los demás siguen corriendo a toda velocidad hasta cruzar la meta. El resultado, el podio y la telemetría salen con los tiempos reales. También en el Mánager.'],
-    ['Tu colección, en el garaje', 'Humos, estelas, acabados, diseños, cascos y celebraciones, junto al resto del diseño del coche.'],
+    ['Tu colección, en el garaje', 'Humos, estelas, acabados, diseños, cascos y celebraciones, junto al resto del diseño del coche. Cada uno de tus diseños lleva los suyos.'],
+    ['Diseño aleatorio', 'En el garaje, un botón te propone un diseño con lo que tienes: colores, piezas de tu colección, casco, humo y estela. Si no te convence, pide otro.'],
     ['Marco y título, en tu perfil', 'Los eliges en tu perfil, dentro de Amigos, y ves cómo te verán los demás.'],
     ['Con varios dedos a la vez', 'En pantallas táctiles, el mapa, la clasificación y los demás botones responden aunque estés pisando el gas.'],
     ['Retrovisor y clasificación', 'El retrovisor viene puesto, no se esconde tras los botones y desaparece al terminar; se quita en la pausa. Y la clasificación del móvil se lee siempre, muevas lo que muevas.'],
