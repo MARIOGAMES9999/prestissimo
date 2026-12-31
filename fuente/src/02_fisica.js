@@ -35,9 +35,11 @@ function agarreComp(k, m) { const c = COMP[k] || COMP.M; if (k === 'I') return c
 const factorUso = u => 1 - .13 * u - .26 * smooth(.72, 1, u); // pierde poco a poco y, al final, se desploma
 const usoMedio = c => (c.uso[0] + c.uso[1] + c.uso[2] + c.uso[3]) / 4;
 const DESGASTE = { no: 0, real: 1, x2: 2, x4: 4, x10: 10 }; const AUTON = 130; // km por depósito a ritmo real
+// Deslizar gasta más que rodar, pero con medida: una vuelta forzada de principio a fin gasta como dos limpias. Antes, cada segundo deslizando costaba como dieciocho rodando
+const GDES = .00006;
 function desgasta(c, dt, amb, mult, danosOn) { // se llama a 60 Hz
   const m = amb.mojado || 0, V = Math.hypot(c.u, c.v), km = V * dt / 1000; c.km += km; c.gw = agarreComp(c.comp, m) * (amb.gBase || 1) * factorUso(usoMedio(c)) * (c.e.sus ? 1 - .008 * c.e.sus * m : 1); c.agarreAmb = c.gw; if (!mult) return; const cc = COMP[c.comp], seco = (c.comp === 'I' ? 2.4 : c.comp === 'L' ? 3.4 : 1), f = lerp(seco, 1, smooth(.1, .45, m));
-  for (let q = 0; q < 4; q++) { const s = Math.min(3.5, c.desl[q]); c.uso[q] = Math.min(1, c.uso[q] + (km / cc.vida * mult * f * (.72 + .38 * s) + s * s * dt * .00035 * mult) * (c.fDes || 1) * (c.rDes || 1)); }
+  for (let q = 0; q < 4; q++) { const s = Math.min(3.5, c.desl[q]); c.uso[q] = Math.min(1, c.uso[q] + (km / cc.vida * mult * f * (.72 + .38 * s) + s * s * dt * GDES * mult) * (c.fDes || 1) * (c.rDes || 1)); }
   c.comb = Math.max(0, c.comb - km / AUTON * mult * (.38 + 1.02 * c.gas) * (c.rCom || 1));
 }
 function pasoCoche(c, dt, amb) {
