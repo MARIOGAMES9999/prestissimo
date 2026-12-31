@@ -5,7 +5,8 @@
 const COR = { on: 0, est: 'no', z: new Map(), subs: new Map(), temas: new Map(), env: new Map(), n: 0, dif: 0, db: null, room: null, oy: new Set() };
 const horaC = () => Math.floor((Date.now() + COR.dif) / 1000), urlsC = () => globalThis.CORREO_REPETIDORES || REPEC;
 const hayCorreo = () => !!globalThis.LLAVES && typeof CompressionStream === 'function' && !!globalThis.crypto?.subtle && (ABIERTA || !!globalThis.claude?.use);
-async function hechoC(kind, tags, content, k) { const e = { pubkey: LLAVES.publica(k), created_at: horaC(), kind, tags, content }; e.id = LLAVES.hex(await shaC(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content]))); e.sig = await LLAVES.firma(e.id, k); return e; }
+const _ulF = {}; // dos fichas iguales en el mismo segundo: la segunda se fecha uno después, o los repetidores se quedarían con cualquiera de las dos
+async function hechoC(kind, tags, content, k) { const e = { pubkey: LLAVES.publica(k), created_at: horaC(), kind, tags, content }; if (kind === T_FICHA) { const d = e.pubkey + etiC(e, 'd'); e.created_at = _ulF[d] = Math.max(e.created_at, _ulF[d] > e.created_at + 60 ? 0 : (_ulF[d] || 0) + 1); } e.id = LLAVES.hex(await shaC(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content]))); e.sig = await LLAVES.firma(e.id, k); return e; }
 const buenoC = async e => { try { return typeof e.content === 'string' && e.id === LLAVES.hex(await shaC(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content]))) && await LLAVES.verifica(e.sig, e.id, e.pubkey); } catch { return false; } };
 const etiC = (e, k) => e.tags?.find?.(q => q[0] === k)?.[1] || '';
 function estadoC() { const n = COR.db ? 1 : [...COR.z.values()].filter(z => z.ws?.readyState === 1).length, e = !COR.on ? 'no' : n ? 'si' : 'va'; if (e !== COR.est) { COR.est = e; COR.oy.forEach(f => f(e)); } }

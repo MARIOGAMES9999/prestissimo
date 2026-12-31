@@ -37,6 +37,6 @@ function efectosCoche(F, c, o, dt, amb, cerca) {
     if (asf && !amb.lluvia && d > 3.2 && Math.random() < dt * (18 + d * 7)) { const a = clamp((d - 2.5) * .045, .05, .42); F.humo(x, y + .15, z, vx * .28 + (Math.random() - .5) * 1.5, .5 + Math.random() * .8, vz * .28 + (Math.random() - .5) * 1.5, .5, 2.6 + d * .12, .9 + Math.random() * 1.1, ...(c.colH ? colHumo(c.colH) : azar(HUMO0)), c.colH ? Math.min(.55, a * 1.3) : a); }
     if (_sP[su] && V > 6 && Math.random() < dt * V * (su === SUP.GRAVA ? 1.3 : .5)) { const [r, g, b] = _sP[su]; F.humo(x, y + .12, z, vx * .35 + (Math.random() - .5) * 2, 1 + Math.random() * 1.8, vz * .35 + (Math.random() - .5) * 2, .4, su === SUP.GRAVA ? 3.4 : 2, .8 + Math.random() * .9, r, g, b, su === SUP.GRAVA ? .4 : .24); }
     if (amb.lluvia && V > 12 && Math.random() < dt * V * (q > 1 ? .85 : .4)) F.humo(x, y + .2, z, vx * .42 + (Math.random() - .5) * 2, .8 + V * .035, vz * .42 + (Math.random() - .5) * 2, .5, 2.2 + V * .045, .5 + Math.random() * .6, .8, .84, .9, clamp(V * .0042, .03, .26)); }
-  if (c.golpe > 2.2) { const n = Math.min(40, c.golpe * 5 | 0); F.chispas(c.golpeX, c.y + .45, c.golpeZ, vx, vz, n); }
+  if (!c.yo && c.roza > 0) c.roza -= dt; efectosDano(F, c, dt, V, vx, vz, s, k); if (c.golpe > 2.2) { const n = Math.min(40, c.golpe * 5 | 0); F.chispas(c.golpeX, c.y + .45, c.golpeZ, vx, vz, n); }
   if (e.forma === 'f1' && V > 62 && (c.T.kv[c.idx] > .0022 || c.sup.includes(SUP.PIANO)) && Math.random() < dt * 22) F.chispas(c.x - s * 1.2, c.y + .06, c.z - k * 1.2, vx * .75, vz * .75, 6);
 }

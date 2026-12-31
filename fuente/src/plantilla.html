@@ -135,6 +135,7 @@
         <div id="campTab" class="tcamp"></div>
         <button id="campNuevo" class="sec">Empezar esta copa de cero</button>
       </section>
+      <section class="blq" id="resCaja" data-b="fin" hidden><h3>Resistencia</h3><div class="fila tres"><label>Duración<select id="resM"></select></label><label>Luz y cielo<select id="resA"></select></label><label>Tu compañero<input type="text" id="resC" maxlength="14" autocomplete="off"></label></div><p class="nota" id="resN"></p></section>
       <section class="blq" data-b="carrera"><h3>La carrera</h3>
         <div class="fila tres soloCarrera">
           <label id="lVueltas">Vueltas<input type="number" id="vueltas" min="1" max="60" inputmode="numeric"></label>
@@ -155,7 +156,7 @@
       </section>
       <section class="blq" data-b="est"><h3>Estrategia</h3>
         <div class="fila dos soloCarrera conPit">
-          <label>Neumáticos y combustible<select id="desgaste"><option value="no">Sin desgaste</option><option value="real">Desgaste real</option><option value="x2">Desgaste x2</option><option value="x4">Desgaste x4</option><option value="x10">Desgaste x10</option></select></label>
+          <label class="noResis">Neumáticos y combustible<select id="desgaste"><option value="no">Sin desgaste</option><option value="real">Desgaste real</option><option value="x2">Desgaste x2</option><option value="x4">Desgaste x4</option><option value="x10">Desgaste x10</option></select></label>
           <label>Salgo con<select id="comp"><option value="auto">Lo que diga el equipo</option><option value="B">Blandos</option><option value="M">Medios</option><option value="D">Duros</option><option value="I">Intermedios</option><option value="L">Lluvia</option></select></label>
         </div>
         <p id="planPit" class="nota soloCarrera conPit"></p>
@@ -164,12 +165,13 @@
         <fieldset class="seg" id="limites"><legend>Límites de pista</legend></fieldset>
         <p id="notaLim" class="nota"></p>
         <fieldset class="ayudas soloCarrera conPit">
-          <label><input type="checkbox" id="x-obligatoria"> Parada obligatoria</label>
+          <label class="noResis"><input type="checkbox" id="x-obligatoria"> Parada obligatoria</label>
           <label><input type="checkbox" id="x-dano"> Daños</label>
-          <label><input type="checkbox" id="x-averias"> Averías y coche de seguridad virtual</label>
+          <label class="noResis"><input type="checkbox" id="x-averias"> Averías, accidentes y coche de seguridad</label>
           <label><input type="checkbox" id="x-grave"> Daños graves: suspensión, motor y abandono</label>
           <label id="lRend"><input type="checkbox" id="x-rendReal"> Cada escudería corre con el nivel de su coche real</label>
         </fieldset>
+        <label class="soloCarrera noResis">Vuelta de formación<select id="forma"><option value="auto">En carreras de 8 vueltas o más</option><option value="si">Siempre</option><option value="lan">Salida lanzada, tras el coche de seguridad</option><option value="no">Nunca</option></select></label>
         <label>Rebobinar<select id="rebob"><option value="no">Desactivado</option><option value="3">Tres veces por carrera</option><option value="si">Sin límite</option></select></label>
       </section>
       <section class="blq" data-b="ayu"><h3>Ayudas a la conducción</h3><fieldset class="fisF"><div class="ayudas ayuS"></div></fieldset></section>
@@ -204,7 +206,7 @@
       <label class="desl">Volumen general<input type="range" id="ajVol" min="0" max="100"></label>
       <label class="desl">Volumen del ingeniero<input type="range" id="ajIng" min="0" max="100"></label>
       <button id="ajVoz" class="sec">Elegir ingeniero o ingeniera</button>
-      <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-flechas"> Flechas de proximidad</label><label><input type="checkbox" id="z2-mapaF"> Zonas de frenada en el mapa</label><label><input type="checkbox" id="z2-met"> Previsión del tiempo debajo del mapa</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label><label class="soloRat"><input type="checkbox" id="z2-punt"> Puntero del ratón con el diseño del juego</label></div>
+      <div class="ayudas"><label><input type="checkbox" id="z2-radio"> Radio del ingeniero</label><label><input type="checkbox" id="z2-retro"> Retrovisor</label><label><input type="checkbox" id="z2-blur"> Desenfoque de movimiento</label><label><input type="checkbox" id="z2-flechas"> Flechas de proximidad</label><label><input type="checkbox" id="z2-mapaF"> Zonas de frenada en el mapa</label><label><input type="checkbox" id="z2-met"> Previsión del tiempo debajo del mapa</label><label><input type="checkbox" id="z2-danoV"> Daños a la vista: golpes, arañazos y piezas sueltas</label><label><input type="checkbox" id="z2-fps"> Ver fotogramas por segundo</label><label class="soloRat"><input type="checkbox" id="z2-punt"> Puntero del ratón con el diseño del juego</label></div>
       <label>Mapa<select id="z2-mapa"><option value="cerca">Ampliado: te sigue y gira contigo</option><option value="todo">Circuito completo</option></select></label>
       <h3>Amigos</h3><div class="fila dos"><button id="ajAmi" class="sec">Tu cuenta y quién te ve</button><button id="ajAvi" class="sec">Avisos fuera del juego</button></div>
       <h3>Tus datos</h3><p class="nota">Las copias de seguridad están en Palmarés.</p><button id="ajPal" class="sec">Ir a Palmarés</button>
@@ -347,12 +349,13 @@
   <button id="pSeguir" class="cta">Seguir</button>
   <button id="pInvA" class="sec" hidden></button>
   <button id="pRei" class="sec">Reiniciar</button>
-  <button id="pQ" class="sec" hidden>Volver al garaje</button>
+  <button id="pQ" class="sec" hidden>Volver al garaje</button><button id="pForma" class="sec" hidden>Saltar la vuelta de formación</button>
   <button id="pBox" class="sec" hidden>Entrar en boxes en esta vuelta</button>
   <button id="pIA" class="sec">Que conduzca la IA</button>
   <button id="fRetar" class="sec" hidden>Retar a alguien con mi vuelta</button><textarea id="retoTx" rows="3" readonly hidden aria-label="Enlace del reto"></textarea>
   <div class="fila dos"><button id="pRepl" class="sec">Repetición</button><button id="pFoto" class="sec">Modo foto</button><button id="pTele" class="sec">Telemetría</button><button id="pCtl" class="sec">Controles</button></div>
   <div id="pRed" hidden><h3>Mensaje rápido</h3><div class="chips" id="pRedF"></div><h3>Pilotos en la sala</h3><div id="pRedL"></div><button id="pFinT" class="sec" hidden>Terminar para todos y volver a la sala</button></div>
+  <label>Calidad gráfica<select id="pCal"></select></label><p class="nota" id="pCalN"></p>
   <details class="ayP"><summary>Ayudas a la conducción</summary><div class="ayudas uno ayuS"></div></details>
   <fieldset class="ayudas uno"><legend>Imagen y sonido</legend>
     <label><input type="checkbox" id="z-blur"> Desenfoque de movimiento</label>
@@ -361,6 +364,7 @@
     <label><input type="checkbox" id="z-flechas"> Flechas de proximidad</label>
     <label><input type="checkbox" id="z-mapaF"> Zonas de frenada en el mapa</label>
     <label><input type="checkbox" id="z-met"> Previsión del tiempo debajo del mapa</label>
+    <label><input type="checkbox" id="z-danoV"> Daños a la vista: golpes, arañazos y piezas sueltas</label>
     <label><input type="checkbox" id="z-fps"> Ver fotogramas por segundo</label>
     <label><input type="checkbox" id="z-cuenta"> Cuenta atrás al volver</label>
   </fieldset>

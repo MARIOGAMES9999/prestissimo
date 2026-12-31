@@ -32,6 +32,8 @@ const AMBIENTES = {
   noche: { nombre: 'Noche', cielo: 'noche', esc: .045, sol: [.2, .24, .34], el: 38, exp: 1.25, niebla: .00012, agarre: .98, gBase: .985, temp: 17, colorNiebla: [.012, .016, .026], sat: 1.05, noche: 1 },
   aleatorio: { nombre: 'Aleatorio', cielo: 'dia', esc: 1, sol: [4.6, 4.5, 4.05], el: 44, exp: .82, niebla: .000105, agarre: 1, temp: 24, colorNiebla: [.36, .42, .55], sat: 1.06, cambia: 1, azar: 1 }, // la hora y el cielo se sortean al cargar
 };
+// Lo que se enciende de noche. En las carreras que cambian de hora se construye todo y se sube o se baja con la luz (09zp_hora.js)
+const NOC = [], apagable = o => { const S = new Set(); o.traverse(q => { for (const m of [q.material].flat()) if (m?.emissive && m.emissive.getHex() && m.emissiveIntensity && !S.has(m)) { S.add(m); const i = m.emissiveIntensity; NOC.push(n => { m.emissiveIntensity = i * n; }); } }); };
 const M3 = {}; // estado global del motor
 const _obj = {}; async function descarga(u) { const r = await fetch(conHuella(u)); if (!r.ok) throw new Error('no se ha podido descargar ' + u); return r; }
 async function imagen(nombre) { const hd = M3.cal?.hd && DATOS.hd?.[nombre]; if (hd) try { const im = new Image(); im.src = _obj['hd' + nombre] ??= URL.createObjectURL(await (await descarga(hd)).blob()); await im.decode(); return im; } catch { delete _obj['hd' + nombre]; } const im = new Image(); let u = DATOS[nombre]; if (u.startsWith('img/')) u = _obj[nombre] ??= URL.createObjectURL(await (await descarga(u)).blob()); im.src = u; await im.decode(); return im; }

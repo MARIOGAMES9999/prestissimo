@@ -3,6 +3,16 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '6', fecha: '2026-12-31', img: 'nov_6', titulo: 'De sol a sol', lema: 'Sales de día y llegas con los faros encendidos. Y ahora, además, corres contra todo el mundo y en liga con los tuyos.', puntos: [
+    ['Resistencia, a relevos', 'De diez minutos a dos horas con dos pilotos. En cada parada decides quién se sube y, mientras conduce tu compañero, miras o aceleras el tiempo.'],
+    ['Del día a la noche', 'Sales por la tarde, se pone el sol y acabas con los faros. También al revés, o un día entero en una sola carrera.'],
+    ['Los golpes se ven', 'La chapa se marca donde te han dado, saltan piezas que se quedan en la pista y en boxes lo arreglan.'],
+    ['Coche de seguridad y vuelta de formación', 'Si el accidente es grave, sale a pista, agrupa a todos y se relanza. Para lo leve sigue el virtual.'],
+    ['Tabla mundial', 'Un tiempo por circuito y vehículo. Cada vuelta se comprueba volviéndola a correr, y puedes perseguir al fantasma del mejor.'],
+    ['Clubes', 'Nombre, colores y una liga con tus amigos: un reto distinto cada semana y puntos durante ocho.'],
+    ['Deshacer y rehacer en el garaje', 'Con dos botones o con Ctrl+Z y Ctrl+Y. Vale para todo lo que cambias en el vehículo, hasta para un diseño borrado.'],
+    ['La calidad, desde la pausa', 'Cámbiala en plena carrera: el circuito se vuelve a montar y sigues justo donde estabas.'],
+  ] },
   { v: '5.5', fecha: '2026-12-31', img: 'nov_5_5', titulo: 'Cada diseño, a su aire', lema: 'Lo que cambias en un diseño se queda en ese diseño. Y si no sabes por dónde empezar, el juego te propone uno.', puntos: [
     ['Cada diseño lleva lo suyo', 'Humo, estela, acabado, dibujo, casco y celebración se guardan solo en el diseño que llevas puesto. Los demás no cambian.'],
     ['Diseño aleatorio', 'En el garaje, un botón te propone un diseño con lo que tienes. Lo ves en 3D y, si no te convence, pides otro.'],

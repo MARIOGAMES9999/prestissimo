@@ -14,7 +14,7 @@ function cieloEntre(L, a, b, t0, d) {
 }
 // Cuánto queda y a qué ritmo se va: por vueltas en carrera y por minutos en lo demás
 function datosMeteo(cols) {
-  const a = J.amb, L = J.cl, V = J.vTot, H = nJug() > 1 ? J.jug.map(j => j.c).reduce((p, q) => progDe(q) > progDe(p) ? q : p) : J.foco || J.yo; if (!L) { const w = a.lluvia || (a.r || 0) > .05; return { fijo: w ? a.r && esFloja(a.r) ? 'floja' : 'fuerte' : a.noche ? 'noche' : 'dia', tx: w ? V ? 'Lluvia hasta el final' : 'Va a seguir lloviendo' : V ? 'Sin lluvia hasta el final' : 'No va a llover', co: w ? 'Con lluvia' : 'Sin lluvia' }; }
+  const a = J.amb, L = J.cl, V = J.vTot, H = nJug() > 1 ? J.jug.map(j => j.c).reduce((p, q) => progDe(q) > progDe(p) ? q : p) : J.foco || J.yo; if (J.hora) { const h = textoHora(); return { fijo: h.k === 'noche' ? 'noche' : 'dia', tx: h.tx, co: h.tx }; } if (!L) { const w = a.lluvia || (a.r || 0) > .05; return { fijo: w ? a.r && esFloja(a.r) ? 'floja' : 'fuerte' : a.noche ? 'noche' : 'dia', tx: w ? V ? 'Lluvia hasta el final' : 'Va a seguir lloviendo' : V ? 'Sin lluvia hasta el final' : 'No va a llover', co: w ? 'Con lluvia' : 'Sin lluvia' }; }
   const d = duraClima(), t0 = J.red?.gT ? L.tc || 0 : J.tCar || 0, C = [], cl = claseCielo(L, t0 + 1), llueve = cl > 0; let donde, fin;
   if (V) {
     const n = clamp(progDe(H) / J.T.L, 0, V), t1 = d / 1.1 / V, tv = n > .5 ? lerp(t1, (J.tCar || 0) / n, clamp((n - .5) * 1.5, 0, 1)) : t1, cur = clamp(Math.floor(n) + 1, 1, V), R = V - cur + 1, k = Math.min(cols, R), en = v => t0 + (v - n) * tv; fin = en(V); let v = cur;

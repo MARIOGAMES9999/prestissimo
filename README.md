@@ -47,6 +47,24 @@ Conviene saber:
 - El nombre de usuario es del primero que lo reserva, y todos los navegadores lo comprueban con su firma. Al no haber una autoridad central, alguien que modificara el juego podría intentar saltárselo, pero no hacerse pasar por un amigo que ya tengas: se reconocen por su clave.
 - En el navegador, los avisos llegan con el juego abierto, aunque sea en otra pestaña. Con el juego cerrado, hace falta tenerlo instalado (siguiente apartado).
 
+## Tabla mundial y clubes
+
+En «Tabla mundial» hay un tiempo por persona para cada circuito y vehículo, por separado en Estándar y Simulación, en seco y con lluvia. Se consigue en contrarreloj, con el coche de serie. Desde ahí se puede correr contra el fantasma de cualquiera.
+
+Los clubes son para tus amigos: quien lo funda pone nombre y colores e invita, hasta 20 personas. Cada semana hay un reto igual para todos (un circuito, un vehículo y un cielo) y la mejor vuelta reparte puntos: 25, 18, 15, 12, 10, 8, 6, 4, 2 y 1. La temporada dura ocho semanas.
+
+No hay servidor que vigile, así que la comprobación la hace cada navegador:
+
+- En contrarreloj se graba lo que hacen las manos (volante, pedales y marchas, sesenta veces por segundo), no solo el tiempo. Ocupa entre 10 y 35 KB por vuelta.
+- Quien abre la tabla vuelve a correr cada vuelta con la física del juego y solo ve las que dan el mismo tiempo. Un tiempo inventado, un coche retocado, un atajo o una vuelta copiada de otra persona no cuadran.
+- Lo que no se puede detectar: que conduzca un programa o que alguien juegue a cámara lenta.
+- El nombre de usuario y la grabación de las vueltas que subes los puede ver cualquiera. No se sube nada sin que lo pidas, y se puede quitar. Lo del club (nombre, colores y miembros) va cifrado, y solo lo leen sus miembros.
+- Las vueltas se guardan en los mismos repetidores públicos que los mensajes de Amigos, que pueden borrarlas pasado un tiempo. Si una versión nueva cambia la física, la tabla empieza de cero.
+
+## Resistencia
+
+Carreras de 10, 20, 40, 60 o 120 minutos con dos pilotos por coche. El depósito y los neumáticos se ajustan para que haya que parar varias veces, y en cada parada se elige quién sale. Mientras conduce el compañero se puede mirar, acelerar el tiempo o pedir que pare. Cada piloto tiene que conducir al menos el 20 % de la carrera. El cielo puede pasar del día a la noche, de la noche al día o recorrer un día entero; eso también se elige en las demás carreras.
+
 ## Recompensas
 
 En «Recompensas», en la portada:
@@ -79,6 +97,7 @@ Funciona con mandos de PlayStation (DualSense y DualShock 4) y de Nintendo Switc
 ## Calidad y fluidez
 
 - Automática, la de serie, busca la mejor calidad que cada equipo mueve con fluidez. Antes de salir recorre el circuito dibujándolo de verdad, para que lo que cuesta más la primera vez no caiga en carrera, y mide a qué ritmo va la gráfica en los tramos más pesados. Con eso ajusta lo que haga falta, y tras cada carrera sube o baja un peldaño si conviene. Si un equipo no aguanta 60 imágenes por segundo, se queda en 30 regulares.
+- La calidad se puede cambiar en plena carrera, desde la pausa. Corriendo en solitario, el circuito se vuelve a montar y se sigue en el mismo punto; en línea, a pantalla partida o en la clasificación cambia la nitidez y el resto espera a la próxima carga.
 - Cualquier otra calidad se respeta tal cual, aunque vaya más lenta. En Ajustes se puede activar «Bajar la calidad si hace falta» para que también se recorte; viene desactivado.
 - En todas las calidades se evita el trabajo que no se ve: los coches lejanos llevan menos detalle, el modelo completo de los rivales solo se usa de cerca, hasta Media tu coche se dibuja por fuera con el modelo de los rivales, las sombras lejanas y el retrovisor se rehacen con menos frecuencia, y no se mandan imágenes nuevas a la gráfica mientras tenga dos pendientes. En las pruebas, un tercio menos de triángulos por imagen que la V5.2 y menos de un 0,3 % de píxeles distintos.
 
@@ -86,6 +105,7 @@ La preparación tarda hasta unos 30 segundos (menos en línea), se puede cortar 
 
 ## Versiones
 
+- V6 (31/12/2026): modo Resistencia, de 10 a 120 minutos y con cambio de piloto; el cielo pasa del día a la noche (o al revés) durante la carrera; la chapa se marca donde ha recibido el golpe, se sueltan piezas que quedan en la pista y en boxes se repara; coche de seguridad en pista para los accidentes graves (para lo leve sigue el virtual) y vuelta de formación; tabla mundial de contrarreloj con cada vuelta comprobada y fantasmas; clubes con liga semanal; deshacer y rehacer en el garaje; y la calidad se cambia desde la pausa.
 - V5.5 (31/12/2026): el humo, la estela, el acabado, el dibujo, el casco y la celebración se guardan en cada diseño, y cambiarlos en uno no toca los demás; «Diseño aleatorio» propone en 3D una combinación con las piezas que se tienen, que se guarda en un hueco libre o en lugar del que se lleva; los cascos de la colección también se ponen en la MotoGP.
 - V5.4 (31/12/2026): al acabar, si no se sigue mirando, el resto de la carrera se corre de verdad a toda velocidad hasta que todos cruzan la meta, y solo entonces salen el resultado, el podio y la telemetría (también en el Mánager); humos, estelas, acabados, diseños, cascos y celebraciones de la colección se ponen en el garaje, y el marco y el título, en el perfil; el mapa, la clasificación y los demás botones responden con otro dedo en el gas; el retrovisor viene puesto, se quita en la pausa y desaparece al terminar; y la clasificación del móvil mantiene un tamaño legible aunque se muevan los controles.
 - V5.3 (31/12/2026): un tercio menos de trabajo para la gráfica con la misma imagen; Automática mide cada equipo, ajusta y aprende de una carrera a otra; las demás calidades se respetan tal cual, con una opción para recortarlas si hace falta (desactivada de serie); resolución variable sin parones en Automática; informe de fluidez con el tiempo de la gráfica, el reparto y el detalle por tramos.
