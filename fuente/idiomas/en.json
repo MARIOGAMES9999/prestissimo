@@ -5029,5 +5029,10 @@
 ": ninguno": ": none",
 "Si tu equipo no llega a la calidad elegida, antes de salir se quita lo justo: primero el desenfoque y el suavizado, y al final la resolución. En carrera se retoca sola, sin tirones.": "If your device can't manage the chosen quality, just enough is removed before the start: first motion blur and anti-aliasing, and resolution last. It adapts by itself while racing, without stutters.",
 "Los peores tirones:": "The worst stutters:",
-"Sin tirones.": "No stutters."
+"Sin tirones.": "No stutters.",
+"Reparto en lo más cargado: {0} ms por imagen ({1} de la gráfica) · con un tercio de los píxeles, {2} · sin sombras, {3} · sin decorado, {4} · {5} mil triángulos": "Breakdown in the busiest parts: {0} ms per frame ({1} from the graphics card) · with a third of the pixels, {2} · without shadows, {3} · without scenery, {4} · {5} thousand triangles",
+" llamadas y ": " calls and ",
+"página": "page",
+"página libre, {0} ms": "page idle, {0} ms",
+"  a los {0} s, en el metro {1}: {2} ms ({3} del juego) · {4}{5}": "  at {0} s, metre {1}: {2} ms ({3} from the game) · {4}{5}"
 }
