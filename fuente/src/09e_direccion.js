@@ -94,7 +94,7 @@ function pasoAveria(ia, dt) {
 }
 const humoAveria = dt => { for (const c of J.coches) if (c.averia && !c.fuera && Math.random() < dt * 26) { const s = Math.sin(c.psi), k = Math.cos(c.psi), z = c.e.forma === 'f1' ? -1.4 : 1.2; J.F.humo(c.x + s * z, c.y + .7, c.z + k * z, s * c.u * .3, 1.2 + Math.random(), k * c.u * .3, .7, 3.4, 1.8 + Math.random(), .42, .43, .45, .34); } };
 // ── Tarjeta de dirección de carrera ──
-function dirCarrera(t, sub, tipo, seg = 4) { if (!J.colaDir) return; if (nJug() > 1 && J.colaDir.length > 2) J.colaDir.shift(); J.colaDir.push({ t, sub, tipo, seg }); if (J.colaDir.length > 5) J.colaDir.splice(1, 1); }
+function dirCarrera(t, sub, tipo, seg = 4) { if (!J.colaDir || REM.on || J.fase === 'meta' && !ESP.on && !J.humanos && !J.red) return; if (nJug() > 1 && J.colaDir.length > 2) J.colaDir.shift(); J.colaDir.push({ t, sub, tipo, seg }); if (J.colaDir.length > 5) J.colaDir.splice(1, 1); }
 function pintaDir(dt) { const el = $('hDir'); J.tDir -= dt; if (J.tDir > 0) return; const q = J.colaDir.shift(); if (!q) { if (el.classList.contains('ver')) el.classList.remove('ver'); return; } el.children[0].className = 'b-' + q.tipo; el.children[1].textContent = q.t; el.children[2].textContent = q.sub || ''; el.classList.add('ver'); J.tDir = J.colaDir.length ? Math.min(q.seg, 2.6) : q.seg; }
 // ── Tiempos por sector ──
 function sector(c) {

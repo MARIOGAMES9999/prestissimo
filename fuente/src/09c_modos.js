@@ -12,7 +12,7 @@ function modos(dt, corre) {
 }
 // ── Radio del ingeniero: texto y voz del navegador ──
 const _dicho = {}; let colaR = 0; function radio(t) {
-  if (t && (ESP.on || J.yo?.fuera && J.fase !== 'meta')) return; /* a quien mira no le habla su ingeniero */ if (t) { const k = J.jk + '|' + t, a = _dicho[k]; if (J.t - a < 60 && J.t >= a) return; _dicho[k] = J.t; } /* nada se repite palabra por palabra en menos de un minuto */
+  if (t && (REM.on || ESP.on || J.yo?.fuera && J.fase !== 'meta')) return; /* a quien mira no le habla su ingeniero */ if (t) { const k = J.jk + '|' + t, a = _dicho[k]; if (J.t - a < 60 && J.t >= a) return; _dicho[k] = J.t; } /* nada se repite palabra por palabra en menos de un minuto */
   if (nJug() > 1) { J.radV = t && CFG.radio ? { t, h: J.t + 2.6 + t.length * .045 } : null; return; } const b = $('hRadio'); if (!t) { b.classList.remove('ver'); return; } if (!CFG.radio) return; b.lastElementChild.textContent = t; b.classList.add('ver'); clearTimeout(colaR); colaR = setTimeout(() => b.classList.remove('ver'), 2600 + t.length * 45); diceIng(t); }
 const ORD = ['', 'Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto', 'Sexto', 'Séptimo', 'Octavo', 'Noveno', 'Décimo']; function frasePos() { const c = J.yo, L = J.pos, i = L.indexOf(c), g = k => Math.abs(difSeg(L[k], c)); const p = ORD[i + 1] || `Posición ${i + 1}`; return i === 0 ? (L[1] ? `Primero, con ${g(1).toFixed(1).replace('.', COMA)} segundos de ventaja.` : 'Primero.') : `${p}. El de delante, a ${g(i - 1).toFixed(1).replace('.', COMA)} segundos.`; }
 // ── Medallas del contrarreloj y logros ──

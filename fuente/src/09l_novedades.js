@@ -3,6 +3,13 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '5.4', fecha: '2026-12-31', img: 'nov_5_4', titulo: 'Hasta que cruce el último', lema: 'La carrera ya no se corta cuando llegas tú: todos terminan de verdad. Y lo que has ganado se pone donde toca.', puntos: [
+    ['Terminando la carrera', 'Si no te quedas a mirar, los demás siguen corriendo a toda velocidad hasta cruzar la meta. El resultado, el podio y la telemetría salen con los tiempos reales. También en el Mánager.'],
+    ['Tu colección, en el garaje', 'Humos, estelas, acabados, diseños, cascos y celebraciones, junto al resto del diseño del coche.'],
+    ['Marco y título, en tu perfil', 'Los eliges en tu perfil, dentro de Amigos, y ves cómo te verán los demás.'],
+    ['Con varios dedos a la vez', 'En pantallas táctiles, el mapa, la clasificación y los demás botones responden aunque estés pisando el gas.'],
+    ['Retrovisor y clasificación', 'El retrovisor viene puesto, no se esconde tras los botones y desaparece al terminar; se quita en la pausa. Y la clasificación del móvil se lee siempre, muevas lo que muevas.'],
+  ] },
   { v: '5.3', fecha: '2026-12-31', img: 'nov_5_3', titulo: 'Se ve igual, pesa menos', lema: 'El juego dibuja lo mismo con un tercio menos de trabajo. Y Automática busca la mejor calidad que tu equipo mueve con fluidez.', puntos: [
     ['Optimizado por dentro', 'La imagen es la misma, pero la gráfica trabaja mucho menos: los coches lejanos, las sombras, los reflejos y el retrovisor ya no gastan en detalles que no se aprecian.'],
     ['Automática aprende de tu equipo', 'Mide tu gráfica antes de salir y en cada carrera, y sube o baja hasta dar con la mejor calidad que va fluida.'],

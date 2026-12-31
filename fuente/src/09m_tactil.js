@@ -65,7 +65,12 @@ function colocaTactil() {
   for (const k in MANDOS) { if (!P[k].vis || !ofrecido(k)) continue; if (k === 'drs' && J.yo && (!J.yo.e.drs || J.caos) || k === 'ers' && J.yo && !J.yo.e.ersKw && !J.caos || (k === 'box' || k === 'lim') && J.T && (!J.T.pit || J.caos)) continue; const e = hazMando(k, P[k]); TACE.e[k] = e; el.append(e); if (k === 'ers' && J.caos && J.yo) { e.lastElementChild.textContent = 'Usar'; e.setAttribute('aria-label', 'Usar el poder'); } }
   colocaTabla(P.tab); for (const k in INDIC) { if (k === 'tab') continue; const p = P[k], e = $(INDIC[k][1]); e.style.cssText = `left:${(p.x - p.w / 2).toFixed(1)}px;top:${(p.y - p.h / 2).toFixed(1)}px;right:auto;bottom:auto;margin:0;transform:none;width:${p.w.toFixed(1)}px;height:${(p.w / INDIC[k][2]).toFixed(1)}px${p.vis ? '' : ';display:none'}`; }
   TACE.giI = null; if (dirTac() === 'giro' && CFG.tac.cal.com.ver) { const g = nodo('div', 'giI'), i = nodo('i'); g.append(i); el.append(g); TACE.giI = i; }
-  TACE.k = ''; pintaTactil();
+  TACE.k = ''; pintaTactil(); sitioRetro();
+}
+// El retrovisor, arriba y centrado, pero por debajo de los botones y los tiempos que lo taparían
+function sitioRetro() {
+  const W = innerWidth, H = innerHeight, w = Math.min(W * .34, H * .72), x0 = (W - w) / 2, x1 = (W + w) / 2, y0 = H * .018; let y = y0; if (J.tactil) for (const e of [...Object.values(TACE.e), $('hPos'), $('hTiempos')]) { const r = e.getBoundingClientRect(); if (r.width && r.left < x1 - 3 && r.right > x0 + 3 && r.top < H * .16) y = Math.max(y, r.bottom + 6); }
+  J.retY = y > H * .3 ? y0 : y; document.documentElement.style.setProperty('--retB', (J.retY + w / 4.2 + 6).toFixed(0) + 'px');
 }
 const TACE = { e: {}, k: '', p: new Map() }; // botones en pantalla y dedos apoyados
 // Estado de DRS y ERS, batería y ocultación con mando conectado
@@ -92,6 +97,11 @@ function enlazaTactil() {
   for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(n, e => sueltaTac(e.pointerId)); el.addEventListener('contextmenu', e => e.preventDefault());
   let tm = 0; const recoloca = () => { clearTimeout(tm); tm = setTimeout(() => { GIRO.cero = null; if (EDT.on) abreEdTac(); else if (J.T && !J.humanos) colocaTactil(); }, 120); }; addEventListener('resize', recoloca); addEventListener('orientationchange', recoloca); addEventListener('blur', sueltaTodoTac);
 }
+// Con un dedo en un pedal, el navegador no convierte en pulsación el toque del segundo: mapa, clasificación, boxes y demás botones no respondían. Aquí se hace a mano
+const DOS = new Map(); let _dosT = 0, _dosE = null; const pulsable = t => t?.closest?.('#hMapa,#hTabla,button,a[href],summary,label,[role=button]');
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' || e.isPrimary || e.target.closest?.('.tc,#edTac')) return; const q = pulsable(e.target); if (q) DOS.set(e.pointerId, { q, t: e.target, x: e.clientX, y: e.clientY, h: performance.now() }); }, true);
+for (const n of ['pointerup', 'pointercancel']) document.addEventListener(n, e => { const d = DOS.get(e.pointerId); if (!d) return; DOS.delete(e.pointerId); if (n !== 'pointerup' || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 18 || performance.now() - d.h > 900 || !d.q.isConnected || d.q.disabled) return; _dosT = 0; d.t.isConnected && d.q.contains(d.t) ? d.t.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY })) : d.q.click(); _dosT = performance.now(); _dosE = d.q; }, true);
+document.addEventListener('click', e => { if (e.isTrusted && _dosE && performance.now() - _dosT < 400 && _dosE.contains(e.target)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); // algún navegador sí lo hace por su cuenta: que no cuente dos veces
 // ── De los dedos a la entrada común de dirección y pedales ──
 function entradaTactil(en) {
   const T = CFG.tac, d = dirTac(); if (d === 'barra' || CTL.on && TAC.v) { if (TAC.v) { en.v = curvaCtl(TAC.v, 0, CFG.ctl.tac.curva); en.anal = en.tac = true; } } else if (d === 'giro' && !mandaMando()) { usaFuente('tac'); pasoGiro(); const g = giroAhora(); if (g) { en.v = curvaCtl(g, 0, CFG.ctl.tac.curva); en.anal = en.tac = true; } }

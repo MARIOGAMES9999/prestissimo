@@ -30,7 +30,8 @@ function pasoMuro(dt0) { // dt0: tiempo real; la carrera puede ir hasta ocho vec
   }
   if ((MURO.tT -= dt0) < 0) { MURO.tT = .4; refrescaMuro(); }
 }
-function acabaMuro() { if (MURO.hecho === J.ev) return; MURO.hecho = J.ev; const L = J.pos; if (!L[0].fin) { while (!J.pos[0].fin && J.tCar < 1e5) { for (let k = 0; k < 120; k++) simula(1 / 60); if (J.pos.every(c => c.fuera || c.averia)) break; } } cierraMuro(); J.estado = 'carrera'; resultados(); const P = MURO.mios.map(c => [c, ordenFinal().indexOf(c) + 1]); $('fTit').textContent = P.map(([c, p]) => `${c.nombre}, ${c.fuera || c.averia && !c.fin ? 'abandono§' : ordinal(p)}`).join(' · '); $('hud').hidden = true; }
+function acabaMuro() { if (MURO.hecho === J.ev) return; MURO.hecho = J.ev; const L = J.pos; if (!L[0].fin) { while (!J.pos[0].fin && J.tCar < 1e5) { for (let k = 0; k < 120; k++) simula(1 / 60); if (J.pos.every(c => c.fuera || c.averia)) break; } } cierraMuro(); J.estado = 'carrera'; conRemate(acabaMuro2); }
+function acabaMuro2() { resultados(); const P = MURO.mios.map(c => [c, ordenFinal().indexOf(c) + 1]); $('fTit').textContent = P.map(([c, p]) => `${c.nombre}, ${c.fuera || c.averia && !c.fin ? 'abandono§' : ordinal(p)}`).join(' · '); $('hud').hidden = true; }
 // Situaciones que piden una orden: cada una sale como mucho una vez por carrera, salvo los ataques
 function sucesoMuro() {
   const L = MURO.mios.filter(c => !c.fuera && !c.fin && !c.enPit && !c.averia && !c.mPit), V = J.vTot, [a, b] = MURO.mios; if (!L.length) return; const c = azar(L), n = c.nombre, res = V - c.vuelta - c.idx / J.T.N, i = J.pos.indexOf(c), dl = J.pos[i - 1], gap = dl ? Math.abs(difSeg(dl, c)) : 99, S = [], usa = (k, peso, f) => { if (!MURO.av[k]) S.push([k, peso, f]); };

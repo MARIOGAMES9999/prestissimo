@@ -78,7 +78,7 @@ function pintaTienda(g) {
 }
 function pintaCole(g) {
   const T = Object.values(COSAS), n = T.filter(c => tengo(c.id)).length, t = PRE.f; mete(g, UI('section.coH', UI('div', UI('p.inK', 'Lo que has reunido'), UI('h1', `${n} de ${T.length}`), UI('div.barraN', UI('i', { style: { width: n / T.length * 100 + '%' } }))), UI('dl', Object.entries(TIPOSP).map(([k, [, no]]) => { const L = T.filter(c => c.t === k); return UI('div', UI('dt', no), UI('dd', `${L.filter(c => tengo(c.id)).length} de ${L.length}`)); }))));
-  const L = T.filter(c => c.t === t && (!PRE.r || c.r === PRE.r)).sort((a, b) => tengo(b.id) - tengo(a.id) || 'lerc'.indexOf(a.r) - 'lerc'.indexOf(b.r)); mete(g, UI('section.tiC', UI('div.filP', { role: 'group', 'aria-label': 'Clase' }, Object.entries(TIPOSP).map(([k, [, no]]) => UI('button', { type: 'button', 'aria-pressed': String(k === t), onclick: () => { PRE.f = k; pintaPremios(); } }, no))), filtraR(), UI('p.nota', DICHOP[t] + '.'), UI('div.fiG.coG', L.map(c => fichaP(c.id)))));
+  const L = T.filter(c => c.t === t && (!PRE.r || c.r === PRE.r)).sort((a, b) => tengo(b.id) - tengo(a.id) || 'lerc'.indexOf(a.r) - 'lerc'.indexOf(b.r)); mete(g, UI('section.tiC', UI('div.filP', { role: 'group', 'aria-label': 'Clase' }, Object.entries(TIPOSP).map(([k, [, no]]) => UI('button', { type: 'button', 'aria-pressed': String(k === t), onclick: () => { PRE.f = k; pintaPremios(); } }, no))), filtraR(), UI('p.nota', DICHOP[t] + '.'), UI('p.nota', t === 'ma' || t === 'ti' ? 'Se pone aquí o en tu perfil, dentro de Amigos.' : 'Se pone aquí o en el garaje, donde diseñas el coche.'), UI('div.fiG.coG', L.map(c => fichaP(c.id)))));
 }
 
 // ── Al entrar cada día ──
