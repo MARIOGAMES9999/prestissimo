@@ -31,7 +31,7 @@ function seRompe(c) {
   c.averia = { t: 0, q: 0, ok: 0, l: 0, gol: 2 }; c.ia.pit = 0; dirCarrera(`${c.nombre}, con problemas`, 'Se para en plena pista', 'amarilla', 5);
 }
 // Con la pista llena de trozos, el virtual basta mientras los recogen
-function vigilaTrozos(dt) { if ((J.tVt = (J.tVt ?? 40) - dt) > 0 || !CFG.averias || !conSC() || J.sc || J.vsc || J.fase !== 'carrera' || !J.tro) return; J.tVt = 4; const T = J.T, n = J.tro.L.filter(p => p.q && p.t < 40 && p.a > .1 && Math.abs(p.o.d ?? 99) < T.hw).length; if (n < 7 || J.vTot - J.pos[0].vuelta < 2) return; J.tVt = 90; const p = J.tro.L.find(p => p.q && Math.abs(p.o.d ?? 99) < T.hw); J.amarilla = { i: p.i, t: 16 }; iniciaVSC(null, 'Restos en la pista'); }
+function vigilaTrozos(dt) { if ((J.tVt = (J.tVt ?? 40) - dt) > 0 || !CFG.averias || !conSC() || J.sc || J.vsc || J.fase !== 'carrera' || !J.tro) return; J.tVt = 4; const T = J.T, n = J.tro.L.filter(p => p.q && J.tCar >= p.n && J.tCar - p.n < 40 && p.a > .1 && Math.abs(p.o.d ?? 99) < T.hw).length; if (n < 7 || J.vTot - J.pos[0].vuelta < 2) return; J.tVt = 90; const p = J.tro.L.find(p => p.q && Math.abs(p.o.d ?? 99) < T.hw); J.amarilla = { i: p.i, t: 16 }; iniciaVSC(null, 'Restos en la pista'); }
 function pasoSC(dt) {
   const V = J.sc, T = J.T, N = T.N, P = T.pit, ds = T.ds, yo = J.yo; V.t += dt; V.tf += dt; const l = lidSC(), u0 = V.u; V.freno = 0;
   if (V.f === 'sale') { // espera a que llegue quien lidera, en la salida de boxes; si tarda mucho, entra desde una vía de servicio

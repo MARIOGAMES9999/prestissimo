@@ -5,7 +5,7 @@ const puedeGuardar = () => J.carr && J.fase === 'carrera' && !J.red && !J.humano
 const aTexto = (k, v) => v === Infinity ? '∞' : v === -Infinity ? '-∞' : typeof v === 'function' || ArrayBuffer.isView(v) ? undefined : v && typeof v === 'object' && v.mod && v.ficha ? { $c: v.rid } : typeof v === 'number' && !Number.isInteger(v) ? +v.toPrecision(9) : v;
 function fotoCarrera() {
   {
-    const F = instante(), g = { ...F.g, iaYo: null, iaPit: null, guia: null }; const C = F.C.map(({ c, s, i }) => { const q = { ...s }; for (const k of ['ref', 'real', 'telB', 'sk', 'net']) delete q[k]; if (i) delete i.inst; /* la trazada variable se rehace al volver: sus tablas no caben en el guardado y, a medias, la IA fallaba */ return [c.rid, q, i]; });
+    const F = instante(), g = { ...F.g, tro: null, iaYo: null, iaPit: null, guia: null }; const C = F.C.map(({ c, s, i }) => { const q = { ...s }; for (const k of ['ref', 'real', 'telB', 'sk', 'net']) delete q[k]; if (i) delete i.inst; /* la trazada variable se rehace al volver: sus tablas no caben en el guardado y, a medias, la IA fallaba */ return [c.rid, q, i]; });
     return { C, G: { f: FORMATO, d: Date.now(), sem: J.semilla, cfg: Object.fromEntries(CFGC.map(k => [k, CFG[k]])), camp: CFG.modo === 'campeonato' ? CFG.camp?.r : undefined, ev: J.ev ? { te: HUB.W.temp, r: HUB.W.r[J.ev.cat], cat: J.ev.cat, or: J.ev.orden, st: { pole: J.ev.pole, sale: J.ev.sale, ade: J.ev.ade } } : undefined, reto: J.reto?.k, sema: J.semana?.k, orden: J.coches.map(c => c.rid), reb: J.reb?.quedan ?? 0, pit: { ...J.orden }, regl: J.regl || undefined, plan: J.planYo || undefined, res: { c: J.T.c.name, p: J.pos.indexOf(J.yo) + 1, n: J.total, v: Math.max(1, J.yo.vuelta + 1), vt: J.vTot, co: J.yo.ficha.nombre }, g } };
   }
 }
