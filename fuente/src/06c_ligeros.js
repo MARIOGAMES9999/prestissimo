@@ -31,19 +31,28 @@ const matLejos = (tex, W, filas) => mat({ color: 0xffffff, roughness: .4, metaln
 });
 // Se llama antes de agrupar las piezas de los coches
 function creaLigeros(E, L) {
-  const G = new Map(); for (const c of L) { const k = c.ficha.id; if (!G.has(k)) G.set(k, []); G.get(k).push(c); } J.lig = []; J.dLejos = (DLEJOS[M3.calidad] || clamp(M3.cal.lod * .8, 26, 120)) ** 2;
+  const G = new Map(); for (const c of L) { const k = c.ficha.id; if (!G.has(k)) G.set(k, []); G.get(k).push(c); } J.lig = []; J.dLejos = (DLEJOS[M3.cal.lig ? 'baja' : M3.calidad] || clamp(M3.cal.lod * .8, 26, 120)) ** 2;
   for (const [, C] of G) {
-    const B = M3['lig' + C[0].ficha.id + (C[0].mod.bl || '')] ??= (() => { const m = C.find(c => !c.yo)?.mod || C[0].mod, V = vuelcaModelo(m.raiz, opaca), so = c => geoDe(simplifica(V.P, V.I, c)); const larg = C[0].e.largo || 4.6; let cel = larg * .021, S; for (let k = 0; k < 5; k++) { S = simplifica(V.P, V.I, cel, V.N, v => V.C[v]); if (S.i.length / 3 < 3400) break; cel *= 1.28; } return { S, geo: geoDe(S, true), som: so(larg * .019), n: V.mats.length }; })();
+    const B = M3['lig' + C[0].ficha.id + (C[0].mod.bl || '') + (M3.cal.lig ? 'L' : '')] ??= (() => {
+      const m = C.find(c => !c.yo)?.mod || C[0].mod, V = vuelcaModelo(m.raiz, opaca), larg = C[0].e.largo || 4.6, L1 = M3.cal.lig; const hace = (c0, tope) => { let cel = larg * c0, S; for (let k = 0; k < 5; k++) { S = simplifica(V.P, V.I, cel, V.N, v => V.C[v]); if (S.i.length / 3 < tope) break; cel *= 1.28; } return { S, geo: geoDe(S, true) }; };
+      return { niv: [hace(L1 ? .04 : .021, L1 ? 2400 : 3400), hace(L1 ? .07 : .055, 1300)], som: geoDe(simplifica(V.P, V.I, larg * (L1 ? .038 : .028))), n: V.mats.length }; // de lejos, menos detalle: a más de cien metros un coche ocupa unas decenas de píxeles
+    })();
     // sombra de todos los coches de este modelo
     const som = soloSombra(B.som, C.length); E.add(som); const O = { C, som, lej: null }; J.lig.push(O);
-    const R = C.filter(c => !c.yo); if (!R.length) continue; const W = 512, filas = Math.ceil(B.S.c.length / W), D = new Uint8Array(W * filas * R.length * 4); R.forEach((c, k) => { c.kLej = k; const V = []; c.mod.raiz.updateMatrixWorld(true); c.mod.raiz.traverse(o => { if (o.isMesh && !o.isInstancedMesh && opaca(o) && o.geometry.attributes.position) V.push(o); }); D.set(tinteLejos(c.mod, B.S, V.length === B.n ? V : V.length ? V : []), k * W * filas * 4); });
-    const t = new THREE.DataTexture(D, W, filas * R.length); t.needsUpdate = true; const g = B.geo.clone(), co = new THREE.InstancedBufferAttribute(new Float32Array(R.length), 1), lu = new THREE.InstancedBufferAttribute(new Float32Array(R.length * 3), 3); co.setUsage(THREE.DynamicDrawUsage); lu.setUsage(THREE.DynamicDrawUsage); g.setAttribute('iCo', co); g.setAttribute('iLu', lu); const n = new THREE.InstancedMesh(g, matLejos(t, W, filas), R.length); n.instanceMatrix.setUsage(THREE.DynamicDrawUsage); n.frustumCulled = false; n.receiveShadow = true; n.renderOrder = -2; n.count = 0; E.add(n); Object.assign(O, { lej: n, co, lu, tex: t, R });
+    const R = C.filter(c => !c.yo); if (!R.length) continue; const W = 512, P = R.map((c, k) => { c.kLej = k; const V = []; c.mod.raiz.updateMatrixWorld(true); c.mod.raiz.traverse(o => { if (o.isMesh && !o.isInstancedMesh && opaca(o) && o.geometry.attributes.position) V.push(o); }); return V; }); O.R = R;
+    O.lej = B.niv.map(({ S, geo }) => {
+      const filas = Math.ceil(S.c.length / W), D = new Uint8Array(W * filas * R.length * 4); R.forEach((c, k) => D.set(tinteLejos(c.mod, S, P[k]), k * W * filas * 4)); const t = new THREE.DataTexture(D, W, filas * R.length); t.needsUpdate = true; const g = geo.clone(), co = new THREE.InstancedBufferAttribute(new Float32Array(R.length), 1), lu = new THREE.InstancedBufferAttribute(new Float32Array(R.length * 3), 3); co.setUsage(THREE.DynamicDrawUsage); lu.setUsage(THREE.DynamicDrawUsage); g.setAttribute('iCo', co); g.setAttribute('iLu', lu);
+      const n = new THREE.InstancedMesh(g, matLejos(t, W, filas), R.length); n.instanceMatrix.setUsage(THREE.DynamicDrawUsage); n.frustumCulled = false; n.receiveShadow = true; n.renderOrder = -2; n.count = 0; E.add(n); return { m: n, co, lu, n: 0 };
+    });
   }
   for (const c of L) for (const o of [c.mod, c.mod.hi]) o?.raiz.traverse(m => { if (m.isMesh) m.castShadow = false; }); // de la sombra ya se encarga la malla sencilla
 }
 function actLigeros(cam) { // en cada vista, justo antes de dibujar
   const M = _lt.m2 ??= new THREE.Matrix4(), far = farSom() + 25; for (const O of J.lig || []) { let k = 0; for (const c of O.C) { const r = c.mod.raiz; if (c.fuera || c.oculto) continue; const dx = c.x - cam.position.x, dz = c.z - cam.position.z; if (dx * dx + dz * dz > far * far) continue; if (!r.visible && !c.mod.hi?.raiz.visible && !c.lejos && !c.yo) continue; r.updateMatrixWorld(true); r.matrixWorld.toArray(O.som.instanceMatrix.array, k++ * 16); } O.som.hay = k; if (k) O.som.instanceMatrix.needsUpdate = true;
-    if (!O.lej) continue; let n = 0; for (const c of O.R) { if (!c.lejos || c.fuera) continue; const r = c.mod.raiz; r.updateMatrixWorld(true); r.matrixWorld.toArray(O.lej.instanceMatrix.array, n * 16); O.co.array[n] = c.kLej; const l = c.mod.luz?.value; if (l) { O.lu.array[n * 3] = l.x; O.lu.array[n * 3 + 1] = l.y; O.lu.array[n * 3 + 2] = l.z; } n++; } O.lej.count = n; O.lej.visible = n > 0; if (n) { O.lej.instanceMatrix.needsUpdate = O.co.needsUpdate = O.lu.needsUpdate = true; } }
+    if (!O.lej) continue; for (const l of O.lej) l.n = 0; const F = cam.getWorldDirection(_lt.dc ??= new THREE.Vector3());
+    for (const c of O.R) { if (!c.lejos || c.fuera) continue; const dx = c.x - cam.position.x, dz = c.z - cam.position.z; if (dx * F.x + dz * F.z < -15) continue; /* detrás de la cámara no se ve */ const l = O.lej[dx * dx + dz * dz > 12100 ? 1 : 0], n = l.n++, r = c.mod.raiz; r.updateMatrixWorld(true); r.matrixWorld.toArray(l.m.instanceMatrix.array, n * 16); l.co.array[n] = c.kLej; const u = c.mod.luz?.value; if (u) { l.lu.array[n * 3] = u.x; l.lu.array[n * 3 + 1] = u.y; l.lu.array[n * 3 + 2] = u.z; } }
+    for (const l of O.lej) { l.m.count = l.n; l.m.visible = l.n > 0; if (l.n) l.m.instanceMatrix.needsUpdate = l.co.needsUpdate = l.lu.needsUpdate = true; }
+  }
   for (const q of J.gente || []) q(cam);
 }
 // ── Gente quieta (comisarios, fotógrafos, mecánicos): detallada de cerca, sencilla de lejos y nada cuando ya no se distingue ──
