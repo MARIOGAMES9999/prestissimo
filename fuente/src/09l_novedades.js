@@ -3,10 +3,15 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '5.5', fecha: '2026-12-31', img: 'nov_5_5', titulo: 'Cada diseño, a su aire', lema: 'Lo que cambias en un diseño se queda en ese diseño. Y si no sabes por dónde empezar, el juego te propone uno.', puntos: [
+    ['Cada diseño lleva lo suyo', 'Humo, estela, acabado, dibujo, casco y celebración se guardan solo en el diseño que llevas puesto. Los demás no cambian.'],
+    ['Diseño aleatorio', 'En el garaje, un botón te propone un diseño con lo que tienes. Lo ves en 3D y, si no te convence, pides otro.'],
+    ['Tú decides dónde va', 'Nada cambia hasta que te lo quedas: va a un hueco libre o en lugar del que llevas, y se puede deshacer.'],
+    ['El casco, también en la moto', 'Los cascos de tu colección se ponen ahora en la MotoGP, además de en los Fórmula 1 y 2.'],
+  ] },
   { v: '5.4', fecha: '2026-12-31', img: 'nov_5_4', titulo: 'Hasta que cruce el último', lema: 'La carrera ya no se corta cuando llegas tú: todos terminan de verdad. Y lo que has ganado se pone donde toca.', puntos: [
     ['Terminando la carrera', 'Si no te quedas a mirar, los demás siguen corriendo a toda velocidad hasta cruzar la meta. El resultado, el podio y la telemetría salen con los tiempos reales. También en el Mánager.'],
-    ['Tu colección, en el garaje', 'Humos, estelas, acabados, diseños, cascos y celebraciones, junto al resto del diseño del coche. Cada uno de tus diseños lleva los suyos.'],
-    ['Diseño aleatorio', 'En el garaje, un botón te propone un diseño con lo que tienes: colores, piezas de tu colección, casco, humo y estela. Si no te convence, pide otro.'],
+    ['Tu colección, en el garaje', 'Humos, estelas, acabados, diseños, cascos y celebraciones, junto al resto del diseño del coche.'],
     ['Marco y título, en tu perfil', 'Los eliges en tu perfil, dentro de Amigos, y ves cómo te verán los demás.'],
     ['Con varios dedos a la vez', 'En pantallas táctiles, el mapa, la clasificación y los demás botones responden aunque estés pisando el gas.'],
     ['Retrovisor y clasificación', 'El retrovisor viene puesto, no se esconde tras los botones y desaparece al terminar; se quita en la pausa. Y la clasificación del móvil se lee siempre, muevas lo que muevas.'],
