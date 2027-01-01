@@ -28,7 +28,7 @@ function iniciaClima() {
   const r0 = a.plan?.r0 || 0; J.cl = { r: r0, m: a.mojado, k: r0 ? 1 : 0, kE: -1, tE: 0, ob: r0, ev, aviso: 0, base: { ...(a.base || AMBIENTES.cambiante) }, lluvia: AMBIENTES.lluvia }; a.r = r0; aplicaClima(J.cl, 0);
 }
 function clima(dt, corre) {
-  const L = J.cl; if (!L || !corre || J.q?.tipo === 1) return; if (J.red?.gT) { /* en línea, a pasos iguales y con la hora de la salida: todos tienen la misma agua aunque un equipo vaya a tirones */ const t = (ahora() - J.red.gT) / 1000; let n = 0; L.tc ??= 0; while (L.tc + .1 <= t && n++ < 900) { L.tc += .1; pasoCielo(L, .1, L.tc); } } else pasoCielo(L, dt, J.tCar);
+  const L = J.cl; if (!L || !corre || J.fase === 'forma' || J.q?.tipo === 1) return; if (J.red?.gT) { /* en línea, a pasos iguales y con la hora de la salida: todos tienen la misma agua aunque un equipo vaya a tirones */ const t = (ahora() - J.red.gT) / 1000; let n = 0; L.tc ??= 0; while (L.tc + .1 <= t && n++ < 900) { L.tc += .1; pasoCielo(L, .1, L.tc); } } else pasoCielo(L, dt, J.tCar);
   if (L.m > .3) logroPend.lluvia = 1; aplicaClima(L, dt); if ((L.tG = (L.tG || 0) - dt) < 0) { L.tG = 1; cadaJ(avisaGoma); }
 }
 function pasoCielo(L, dt, t) {

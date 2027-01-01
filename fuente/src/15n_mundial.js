@@ -9,7 +9,7 @@ const misCintas = () => LS.lee('cin', {}), guardaMisC = L => { const K = Object.
 // Al cruzar la meta: si es tu mejor vuelta grabada aquí, se queda con ella (y la manda si así lo has elegido)
 async function vueltaCinta(R) { if (!R || J.prueba) return; const L = J.liga; if (L) await guardaVuelta(R, 'lig' + L + '|'); return guardaVuelta(R, '', L); }
 async function guardaVuelta(R, lig, calla) {
-  const k = lig + claveMun(R.ci, R.co, R.sim, lluMun(R.am)), I = misCintas(); if (I[k]?.t <= R.t && I[k].v === FISV) return; const z = await empacaCinta(R).catch(() => null); if (!z || z.length > 9e4) return; await guardaZ(k, z); const L = misCintas(); L[k] = { t: R.t, d: Date.now(), v: FISV }; guardaMisC(L);
+  const k = lig + claveMun(R.ci, R.co, R.sim, lluMun(R.am)), I = misCintas(); if (I[k]?.t <= R.t && I[k].v === FISV) { if (lig && AMI.yo && !I[k].pub) subeCinta(k).catch(() => { }); return; } const z = await empacaCinta(R).catch(() => null); if (!z || z.length > 9e4) return; await guardaZ(k, z); const L = misCintas(); L[k] = { t: R.t, d: Date.now(), v: FISV }; guardaMisC(L);
   if (!AMI.yo) return; if (lig || CFG.mun) { await espera(1500); const e = await subeCinta(k).catch(() => 'x'); if (!e && !calla && J.estado === 'carrera') mensaje('', lig ? 'Tu vuelta ya cuenta para la liga del club' : 'Tu vuelta ya está en la tabla mundial', 2.4); }
 }
 async function pistaMun(ci) { if (J.T?.c.id === ci && J.estado !== 'menu') return J.T; if (MUN.T?.c.id !== ci) { MUN.T = null; const c = DATOS.circuitos.find(c => c.id === ci); if (!c) return null; MUN.T = construirPista(await decodificarCircuito(c, true)); } return MUN.T; }
@@ -25,7 +25,7 @@ async function quitaCinta(k, t) { await abreCorreo(); const n = await publicaC(a
 async function marcasMun(t, q, autores, desde = 0, hasta = 9e12) {
   await abreCorreo(); const E = await buscaC([{ kinds: [T_FICHA], '#t': [t], ...(autores ? { authors: autores } : null), limit: 500 }], 5000); if (!E) return null; const V = new Map(); for (const e of E.sort((a, b) => b.created_at - a.created_at)) { if (V.has(e.pubkey) || etiC(e, 'd') !== 'pts-vm-' + t) continue; let m = null; try { const c = JSON.parse(e.content), u = limpiaU(c.u).slice(0, 15); if (u.length > 2 && Number.isInteger(c.t) && c.t > 2400 && c.t < 216000 && /^[0-9a-f]{32}$/.test(c.h) && !AMI.bl.some(b => b.p === e.pubkey) && e.created_at >= desde && e.created_at <= hasta) m = { ...q, p: e.pubkey, u, em: c.em, t: c.t, h: c.h, f: e.created_at * 1000, tema: t }; } catch { } V.set(e.pubkey, m); } return [...V.values()].filter(Boolean).sort((a, b) => a.t - b.t || a.f - b.f);
 }
-const vistoMun = m => LS.lee('mver', {})[m.h.slice(0, 16) + m.t], apuntaMun = (m, v) => { const L = Object.entries(LS.lee('mver', {})); L.push([m.h.slice(0, 16) + m.t, v]); LS.pon('mver', Object.fromEntries(L.slice(-500))); };
+const claveVis = m => m.h.slice(0, 16) + m.t + String(m.p || '').slice(0, 12), vistoMun = m => LS.lee('mver', {})[claveVis(m)], apuntaMun = (m, v) => { const L = Object.entries(LS.lee('mver', {})); L.push([claveVis(m), v]); LS.pon('mver', Object.fromEntries(L.slice(-500))); };
 // Vuelve a correr las cintas de esas marcas. m.ok: 1 cuadra, 0 no, -1 no se ha podido mirar todavía
 async function compruebaMun(L, fin = () => { }) {
   const F = L.filter(m => m.ok === undefined || m.ok < 0); for (const m of F) { const v = m.p === AMI.yo?.p ? undefined : vistoMun(m); if (v !== undefined) m.ok = v; } const P = F.filter(m => m.ok === undefined || m.ok < 0); fin(); if (!P.length) return; const Z = await cintasDe(P); const T = await pistaMun(P[0].ci);

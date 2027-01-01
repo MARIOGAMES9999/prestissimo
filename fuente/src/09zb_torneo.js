@@ -35,7 +35,7 @@ function tiemposTorneo() { const id = claveDia(domingoU()), c = ajustesT(id); J.
 function ensayaTorneo() { const id = claveDia(domingoU()); corre1({ ...ajustesT(id), modo: 'carrera', salida: 'medio', obligatoria: 1 }, { torneo: { id, e: 1 }, justo: 1 }); J.origen = 'torneo'; }
 async function entraTorneo() {
   const M = mangaT(); if (!M || RED.entrando) return; TOR.va = 1; TOR.av = ''; pintaTorneo(); try { if (RED.est !== 'si') await conectaRed(); if (RED.est !== 'si') { TOR.av = ERRED[RED.err] || 'No hay conexión con el servicio de salas. Prueba otra vez en un momento.'; return; } if (RED.sala) saleSala(); const id = claveDia(M.u);
-    for (let g = 0; g < 8; g++) { await entraSala(codTorneo(id, M.k, g), null, { id, k: M.k, g, T: M.T, m: M.m }); if (RED.sala) break; if (!/completa/.test(RED.aviso)) { TOR.av = RED.aviso; break; } } } finally { TOR.va = 0; RED.aviso = ''; pintaTorneo(); }
+    for (let g = 0; g < 8; g++) { await entraSala(codTorneo(id, M.k, g), null, { id, k: M.k, g, T: M.T, m: M.m }); if (RED.sala) break; if (RED.cod !== 'llena') { TOR.av = RED.aviso; break; } } } finally { TOR.va = 0; RED.aviso = ''; pintaTorneo(); }
 }
 // Lo gobierna quien lleve la sala: a la hora en punto sale quien esté
 function gobiernaTorneo(S, t) {

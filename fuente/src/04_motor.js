@@ -56,8 +56,10 @@ function texRuido() { // ruido periódico en 4 canales
 const UNI = { uT: { value: 0 }, uMojado: { value: 0 }, uNoche: { value: 0 }, uRuido: { value: null }, uSolDir: { value: new THREE.Vector3(0, 1, 0) }, uSolCol: { value: new THREE.Color() }, uAmbCol: { value: new THREE.Color() }, uViento: { value: 1 } };
 let idMat = 0;
 // Material PBR con sombras en cascada y modificaciones propias del sombreador
+// Las sombras en cascada apuntan cada material en una lista suya: si no se borra al soltarlo, el material y sus lienzos se quedan en memoria para siempre
+function sueltaMat(e) { M3.csm?.shaders?.delete(e.target); M3.mats.delete(e.target); }
 function mat(p, gancho, clase = 'Standard') {
-  const m = new THREE[`Mesh${clase}Material`](p); m.userData.gancho = gancho; prepararMat(m); M3.mats.add(m); return m;
+  const m = new THREE[`Mesh${clase}Material`](p); m.userData.gancho = gancho; prepararMat(m); M3.mats.add(m); m.addEventListener('dispose', sueltaMat); return m;
 }
 // Dos materiales con el mismo sombreador comparten programa: menos cambios por fotograma y mucho menos que compilar
 const claves = new Map();

@@ -30,6 +30,7 @@ function crearEfectos(esc, amb) {
 // Emisión de partículas de cada coche según lo que hacen sus ruedas
 const _sP = { [SUP.HIERBA]: [.42, .4, .24], [SUP.GRAVA]: [.72, .62, .46] };
 const HUMO0 = [[.86, .87, .9]];
+const puntoX = (c, zf) => c.x + Math.sin(c.psi) * zf, puntoZ = (c, zf) => c.z + Math.cos(c.psi) * zf;
 function efectosCoche(F, c, o, dt, amb, cerca) {
   const s = Math.sin(c.psi), k = Math.cos(c.psi), e = c.e, V = Math.hypot(c.u, c.v); c.sk ??= [{}, {}, {}, {}]; const vx = s * c.u + k * c.v, vz = k * c.u - s * c.v;
   for (let q = 0; q < 4; q++) { const zf = q < 2 ? e.a : -e.b, xl = (q & 1 ? -1 : 1) * e.via / 2, x = c.x + s * zf + k * xl, z = c.z + k * zf - s * xl, y = c.y, su = c.sup[q], d = c.desl[q]; const asf = su === SUP.ASF || su === SUP.PIANO || su === SUP.ESCAPE;
@@ -37,6 +38,7 @@ function efectosCoche(F, c, o, dt, amb, cerca) {
     if (asf && !amb.lluvia && d > 3.2 && Math.random() < dt * (18 + d * 7)) { const a = clamp((d - 2.5) * .045, .05, .42); F.humo(x, y + .15, z, vx * .28 + (Math.random() - .5) * 1.5, .5 + Math.random() * .8, vz * .28 + (Math.random() - .5) * 1.5, .5, 2.6 + d * .12, .9 + Math.random() * 1.1, ...(c.colH ? colHumo(c.colH) : azar(HUMO0)), c.colH ? Math.min(.55, a * 1.3) : a); }
     if (_sP[su] && V > 6 && Math.random() < dt * V * (su === SUP.GRAVA ? 1.3 : .5)) { const [r, g, b] = _sP[su]; F.humo(x, y + .12, z, vx * .35 + (Math.random() - .5) * 2, 1 + Math.random() * 1.8, vz * .35 + (Math.random() - .5) * 2, .4, su === SUP.GRAVA ? 3.4 : 2, .8 + Math.random() * .9, r, g, b, su === SUP.GRAVA ? .4 : .24); }
     if (amb.lluvia && V > 12 && Math.random() < dt * V * (q > 1 ? .85 : .4)) F.humo(x, y + .2, z, vx * .42 + (Math.random() - .5) * 2, .8 + V * .035, vz * .42 + (Math.random() - .5) * 2, .5, 2.2 + V * .045, .5 + Math.random() * .6, .8, .84, .9, clamp(V * .0042, .03, .26)); }
+  if (c.caida && V > 4) { const tierra = c.sup[0] === SUP.GRAVA || c.sup[0] === SUP.HIERBA, q = c.caida; if (!tierra && !amb.lluvia && V > 7 && Math.random() < dt * 34) F.chispas(puntoX(c, -.3), c.y + .1, puntoZ(c, -.3), vx * .8, vz * .8, 4); if (q.x !== undefined && q.t > .3 && Math.random() < dt * (tierra ? 40 : 12)) { const [r, g, b] = tierra ? _sP[c.sup[0]] || [.5, .45, .38] : [.72, .72, .72]; F.humo(q.x, c.y + .12, q.z, vx * .3 + (Math.random() - .5) * 1.5, .6 + Math.random(), vz * .3 + (Math.random() - .5) * 1.5, .4, tierra ? 2.6 : 1.5, .6 + Math.random() * .7, r, g, b, tierra ? .34 : .1); } }
   if (!c.yo && c.roza > 0) c.roza -= dt; efectosDano(F, c, dt, V, vx, vz, s, k); if (c.golpe > 2.2) { const n = Math.min(40, c.golpe * 5 | 0); F.chispas(c.golpeX, c.y + .45, c.golpeZ, vx, vz, n); }
   if (e.forma === 'f1' && V > 62 && (c.T.kv[c.idx] > .0022 || c.sup.includes(SUP.PIANO)) && Math.random() < dt * 22) F.chispas(c.x - s * 1.2, c.y + .06, c.z - k * 1.2, vx * .75, vz * .75, 6);
 }

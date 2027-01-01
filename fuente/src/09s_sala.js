@@ -19,19 +19,19 @@ function admite(S, I) { const k = I.peer + ':' + I.p.j; if (bloqueado(I)) { echa
 const MOTIVO = ['Quien lleva la sala te ha expulsado.', 'No puedes entrar en esta sala: quien la lleva te ha bloqueado.', 'Esa sala está cerrada: quien la lleva no deja entrar a nadie más.'];
 function meEchan(cod) { const S = RED.sala; RED.veto = { cod: S.cod, t: performance.now() + (cod ? 5000 : 30000), m: MOTIVO[cod] }; saleSala(); RED.aviso = MOTIVO[cod]; if (J.red) mensaje('Fuera de la sala', 'Sigues en pista sin los demás', 4); pintaRed(); }
 function cede(I) { const S = RED.sala; if (!S?.h || J.red || !apto(I)) return; S.da = [I.peer, S.h.e + 1]; S.tDa = performance.now(); S.abre = ''; enviaRed(); }
-function tomaSala(S, e) { S.h = { e }; S.cfg = S.cfgR || cfgSala(); S.nom = S.nomR; S.pub = S.pubR; S.exp = S.expR.slice(); S.da = null; }
+function tomaSala(S, e) { S.h = { e }; S.cfg = S.cfgR || cfgSala(); S.nom = S.nomR; S.pub = S.pubR; S.exp = S.expR.slice(); S.da = null; if (S.cpR && !S.cp) { S.cp = { ...S.cpR, cal: S.cpR.cal?.slice() }; /* el campeonato sigue con sus puntos */ const i = S.iniR, q = i && saneaIni(i, { p: {} }); S.cpIni = q?.cp && q.cp === S.cp.id && S.cfg.circuito === S.cp.cal?.[S.cp.r] && S.hizo !== i.id ? i.id : null; } }
 // ── Mensajes ──
 const sistema = t => { const S = RED.sala; if (S) apuntaMsg(S, { s: 1, t, h: ahora() }); };
 function apuntaMsg(S, e, avisa) { S.chat.push(e); S.chat.sort((a, b) => a.h - b.h); if (S.chat.length > 90) S.chat = S.chat.slice(-90); S.nCh = (S.nCh || 0) + 1; if (avisa && !e.yo) { pitido(880, .05, .05); if (!salaVisible()) { S.sinLeer = (S.sinLeer || 0) + 1; if (!(J.red && J.estado === 'carrera')) avisaMensaje(e); } if (J.red && J.colaDir && J.fase !== 'intro') dirCarrera(e.q, e.t, 'azul', 3.5); } pintaRed(); pintaChatParrilla(); insignia(); }
 function dice(q, t) { sistema(q === 'Sala' ? t : `${q}: ${t}`); if (J.red && J.colaDir) dirCarrera(q, t, 'azul', 3); pitido(880, .05, .05); }
-const libre = S => (S.h ? S.cfg : S.cfgR)?.chat !== 'frases', permitido = (S, t) => libre(S) || FRASES.includes(t) || REAC.includes(t);
+const libre = S => (S.h ? S.cfg : S.cfgR)?.chat !== 'frases', permitido = (S, t) => libre(S) || FRASES.includes(t) || REAC.includes(t), cifraF = t => { const i = FRASES.indexOf(t); return i < 0 ? t : '§f' + i; }, leeF = t => { const m = /^§f(\d)$/.exec(t); return m && FRASES[+m[1]] || t; }; // las frases hechas viajan por número: cada cual las lee en su idioma
 function enviaChat(t) {
-  const S = RED.sala; t = limpiaT(t, MAXTX); if (!S || !t || !permitido(S, t) || S.tx && performance.now() - S.tx < 600) return false; S.tx = performance.now(); S.wT = 0; const h = Math.round(ahora()); S.mios.push([++S.nm, t, h]); S.mios = S.mios.slice(-5);
+  const S = RED.sala; t = limpiaT(t, MAXTX); if (!S || !t || !permitido(S, t) || S.tx && performance.now() - S.tx < 600) return false; S.tx = performance.now(); S.wT = 0; const h = Math.round(ahora()); S.mios.push([++S.nm, cifraF(t), h]); S.mios = S.mios.slice(-5);
   while (S.mios.length > 1 && new TextEncoder().encode(JSON.stringify(S.mios)).length > 1500) S.mios.shift(); apuntaMsg(S, { q: nomRed(), k: colOk(CFG.red.k || pintDe(coRed()).color), t, h, yo: 1 }); enviaRed(); return true;
 }
 function leeChat(S, I) {
   const M = I.p.m; if (!Array.isArray(M)) return; const t = ahora(), alLlegar = I.mi === undefined, v = I.mi || 0; I.mi = v; if (!M.length) return; const of = offDe(I), mudo = S.mudos.has(claveI(I)); for (const m of M.slice(-5)) {
-    if (!Array.isArray(m) || typeof m[0] !== 'number' || m[0] <= v) continue; I.mi = Math.max(I.mi, m[0]); const x = limpiaT(m[1], MAXTX); if (!x || mudo || !permitido(S, x)) continue; I.fl = (I.fl || []).filter(q => t - q < 10000); if (I.fl.length > 9) continue; I.fl.push(t); const h = clamp(numF(m[2], 0, 1e15, t) - of, t - 36e5, t);
+    if (!Array.isArray(m) || typeof m[0] !== 'number' || m[0] <= v) continue; I.mi = Math.max(I.mi, m[0]); const x = leeF(limpiaT(m[1], MAXTX)); if (!x || mudo || !permitido(S, x)) continue; I.fl = (I.fl || []).filter(q => t - q < 10000); if (I.fl.length > 9) continue; I.fl.push(t); const h = clamp(numF(m[2], 0, 1e15, t) - of, t - 36e5, t);
     apuntaMsg(S, { q: nomI(I), k: colOk(I.p.k), t: x, h, p: I.peer }, !(alLlegar && t - h > 5000));
   }
 }

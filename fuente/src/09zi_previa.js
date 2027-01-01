@@ -83,6 +83,6 @@ function pasoPrevia(dt) {
 // ── En carrera: el plan que elegiste, recordado a tiempo ──
 function pasoEquipo(dt) { if ((J.tEq = (J.tEq || 0) - dt) > 0) return; J.tEq = 1; cadaJ(avisaPlan); }
 function avisaPlan(c) {
-  const Q = J.planYo; if (!Q || !Q.par.length || J.fase !== 'carrera' || !c || c.fin) return; if (c.paradas > (Q.n || 0)) { Q.n = c.paradas; Q.par.shift(); Q.k.shift(); Q.av = 0; return; } if (Q.av || J.pidePit || J.iaPit || c.parada || c.enPit || J.iaYo || c.vuelta + 1 < Q.par[0] || (c.vuelta + 1 === Q.par[0] && c.idx < J.T.N * .3)) return;
+  const Q = J.planYo; if (!Q || !Q.par.length || J.fase !== 'carrera' || !c || c.fin) return; if (c.paradas > (Q.n || 0)) { Q.n = c.paradas; Q.par.shift(); Q.k.shift(); Q.av = 0; J.orden.comp = 'auto'; actPitUI(); return; } if (Q.av || J.pidePit || J.iaPit || c.parada || c.enPit || J.iaYo || c.vuelta + 1 < Q.par[0] || (c.vuelta + 1 === Q.par[0] && c.idx < J.T.N * .3)) return;
   Q.av = 1; if (Q.mia) return avisaMia(Q); const seco = gomaAgua(aguaEn(45)) === 'S'; if (seco && J.orden.comp === 'auto') { J.orden.comp = Q.k[0]; actPitUI(); } radio(seco ? `Según el plan, paramos en esta vuelta para poner ${GOMP[Q.k[0]]}. Pide boxes.` : 'Según el plan tocaba parar en esta vuelta, pero mira cómo está la pista antes de decidir.');
 }

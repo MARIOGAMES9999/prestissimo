@@ -1,7 +1,7 @@
 // ───────────────────────── Dirección girando el mando ─────────────────────────
 // Los navegadores no incluyen el sensor de movimiento en su lectura normal de mandos, así que se lee directamente del aparato (WebHID).
 // Lo llevan los mandos de PlayStation 4 y 5 y los de Nintendo Switch. Ningún mando de Xbox lo tiene.
-{ const M = CFG.ctl.man; M.dir ??= 'palanca'; M.cal = { ...CALO, izq: 35, der: 35, ...(M.cal || {}) }; M.com = { ...CALC, suav: 25, ...(M.com || {}) }; }
+const mandoDeSerie = () => { const M = CFG.ctl.man; M.dir ??= 'palanca'; M.cal = { ...CALO, izq: 35, der: 35, ...(M.cal || {}) }; M.com = { ...CALC, suav: 25, ...(M.com || {}) }; }; mandoDeSerie();
 const APARATOS = {
   '054c:0ce6': ['DualSense', 'ds5'], '054c:0df2': ['DualSense Edge', 'ds5'], '054c:05c4': ['DualShock 4', 'ds4'], '054c:09cc': ['DualShock 4', 'ds4'], '054c:0ba0': ['DualShock 4', 'ds4'],
   '057e:2009': ['mando Pro de Nintendo Switch', 'nsw'], '057e:2006': ['Joy-Con izquierdo', 'nsw'], '057e:2007': ['Joy-Con derecho', 'nsw'], '057e:200e': ['Joy-Con', 'nsw'],

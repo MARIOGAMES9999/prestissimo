@@ -3,6 +3,12 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '6.3', fecha: '2027-01-01', img: 'nov_6_3', titulo: 'Puesta a punto', lema: 'Repaso a fondo de todo el juego: más de sesenta errores menos, empezando por las caídas de la moto.', puntos: [
+    ['Caídas de verdad', 'El piloto se suelta, rueda y resbala hasta quedarse en el suelo, con su propia sombra. La moto echa chispas a su lado.'],
+    ['Boxes sin atascos', 'Con el box de al lado ocupado, los coches ya no se quedan esperando ni pasan por dentro del vecino.'],
+    ['Partidas más seguras', 'Calendarios, dorsales, récords, campeonatos en línea y resultados se guardan bien también en los casos raros.'],
+    ['Mandos y sonido', 'Si se apaga el mando, la carrera se pausa. Y en pausa ya no se oye el motor.'],
+  ] },
   { v: '6.2', fecha: '2027-01-01', img: 'nov_6_2', titulo: 'El menú, en movimiento', lema: 'Fuera los vídeos antiguos. Los de ahora están grabados con los circuitos, los coches y la luz de esta versión.', puntos: [
     ['Veintidós vídeos nuevos', 'Mónaco, Spa, Monza, Singapur, La Sarthe y muchos más, tal como se ven hoy en la pista.'],
     ['Cada modo enseña lo suyo', 'MotoGP, Caos, Resistencia, el podio, las cajas o la pantalla partida: lo señalas y ves de qué va.'],

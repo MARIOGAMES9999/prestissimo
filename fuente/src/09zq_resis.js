@@ -9,7 +9,7 @@ const vueltasResis = t => clamp(Math.round(CFG.resM * 60 / (t * 1.04)), 4, 240);
 // Un depósito y un juego de gomas duran lo justo para las paradas que toca hacer
 const multResis = km => AUTON / 1.16 / Math.max(.5, km * J.vTot / ((RESM[CFG.resM] || 2) + .62));
 function iniciaResis() {
-  J.res = null; $('resP').hidden = true; if (!resis() || !J.carr) return; const L = J.coches, yo = J.yo; J.res = { q: 0, t: [0, 0], d0: 0, vel: 1, n: 0, av: 0, sube: 0, com: nomComp(), sig: null }; const N = RELEVOS.filter(n => n !== J.res.com && !L.some(c => c.nombre === n)); let k = 0; for (const c of L) { c.pil = 0; c.par = null; if (c === yo || c.g || c.hum) continue; c.par = [c.nombre, N[k++ % N.length]]; }
+  J.res = null; $('resP').hidden = $('hRes').hidden = true; document.documentElement.classList.remove('relevo'); if (!resis() || !J.carr) return; const L = J.coches, yo = J.yo; J.res = { q: 0, t: [0, 0], d0: 0, vel: 1, n: 0, av: 0, sube: 0, com: nomComp(), sig: null }; const N = RELEVOS.filter(n => n !== J.res.com && !L.some(c => c.nombre === n)); let k = 0; for (const c of L) { c.pil = 0; c.par = null; if (c === yo || c.g || c.hum) continue; c.par = [c.nombre, N[k++ % N.length]]; }
   const M = L.filter(c => !c.yo && c.mg).map(c => c.mg); J.pIA = J.hacePerfil(M.length ? M.reduce((a, b) => a + b, 0) / M.length : .94, 0);
 }
 const minuT = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, totRes = () => J.res.t[0] + J.res.t[1], quedaRes = () => Math.max(0, J.vTot * J.T.L - J.yo.prog) / J.T.L * (J.yo.mejor < 1e4 ? J.yo.mejor * 1.03 : J.perfilYo.tiempo * 1.06);

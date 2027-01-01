@@ -13,7 +13,7 @@ Object.assign(AMBIENTES, { // van al final de la lista de ambientes
 async function creaHora(a, az) { // carga los cielos que harán falta y devuelve el primero, listo para mezclarse con el siguiente
   const K = HORAS[a.hora], S = {}; for (const [, k] of K) if (!S[k]) { const m = momentoH(k), met = DATOS.sky[m.cielo]; S[k] = { t: await cargarCielo(m), M: met.M, S: met.S, E: m.esc, G: met.az / 360 - az / TAU, amb: met.amb.map(v => v * m.esc / Math.PI), m }; } const c = await crearCielo(a, az, momentoH(K.find(q => q[1] !== K[0][1])[1])); J.hora = { K, S, az, k: '', kE: -1, tE: 0, n: a.noche ? 1 : 0, p: 0, el: a.el }; return c;
 }
-const parteHora = () => J.rp && J.hora.rp !== undefined ? J.hora.rp : J.q ? 0 : clamp((J.red?.gT ? (ahora() - J.red.gT) / 1000 : J.tCar || 0) / duraClima(), 0, 1);
+const parteHora = () => J.rp && J.hora.rp !== undefined ? J.hora.rp : J.q || J.fase === 'forma' ? 0 : clamp((J.red?.gT ? (ahora() - J.red.gT) / 1000 : J.tCar || 0) / duraClima(), 0, 1);
 // De noche a día (o al revés) hay mucha diferencia de luz: se reparte para que el ojo la vea pareja
 function pasoHora(dt) {
   const H = J.hora, a = J.amb; if (!H || (H.t = (H.t || 0) - dt) > 0) return; H.t = .1; const p = H.p = parteHora(), K = H.K; let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++; const A = H.S[K[i][1]], B = H.S[K[i + 1][1]], f = smooth(0, 1, clamp((p - K[i][0]) / (K[i + 1][0] - K[i][0]), 0, 1)), na = A.m.noche ? 1 : 0, nb = B.m.noche ? 1 : 0, k = A === B ? 0 : nb > na ? 1 - (1 - f) ** 2.6 : na > nb ? f ** 2.6 : f, u = J.cielo.uni, L = (x, y) => lerp(x, y, k);

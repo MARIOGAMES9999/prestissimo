@@ -28,7 +28,7 @@ function empiezaLeccion(l) {
 }
 function saleLeccion() { J.leccion = J.lec = null; $('hCoach').hidden = $('lecFin').hidden = true; }
 function colocaLeccion() {
-  const T = J.T, c = J.yo, L = J.lec, V = J.perfilYo.V, i = L.a, v = V[i] * .92; c.caida = null; coloca(c, i, T.linea[i]); c.u = v; c.w = c.w.map(() => v / c.e.R); const m = c.e.marchas; let g = 1; while (g < m.length && v / c.e.R * m[g - 1] * 60 / TAU > c.e.rpm * .9) g++; c.marcha = g; c.idxP = c.idx; c.vuelta = 0; c.tV = 0; c.lean = c.lv = c.dirM = c.dir = 0; c.temp = [85, 85, 85, 85]; Object.assign(L, { t: 0, G: [], fin: 0, fu: 0, dicho: '' }); J.corte = true; J.volante = J.pg = J.pf = 0; J.sMan = null; J.fund = .6;
+  const T = J.T, c = J.yo, L = J.lec, V = J.perfilYo.V, i = L.a, v = V[i] * .92; if (J.reb) { J.reb.q.length = 0; J.reb.np = 0; } c.caida = null; coloca(c, i, T.linea[i]); c.u = v; c.w = c.w.map(() => v / c.e.R); const m = c.e.marchas; let g = 1; while (g < m.length && v / c.e.R * m[g - 1] * 60 / TAU > c.e.rpm * .9) g++; c.marcha = g; c.idxP = c.idx; c.vuelta = 0; c.tV = 0; c.lean = c.lv = c.dirM = c.dir = 0; c.temp = [85, 85, 85, 85]; Object.assign(L, { t: 0, G: [], fin: 0, fu: 0, dicho: '' }); J.corte = true; J.volante = J.pg = J.pf = 0; J.sMan = null; J.fund = .6;
 }
 // Dónde frena, por dónde pasa más despacio y dónde vuelve al gas quien conduce de referencia
 function puntosRef(T, V, a, b) { const F = []; let i = a; while (i < b) { if (V[i] - V[Math.min(b, i + 3)] > .35) { let j = i; while (j < b && V[j + 1] <= V[j] + .01) j++; if (V[i] - V[j] > 4) F.push({ f: i, m: j, v0: V[i], v: V[j] }); i = j + 1; } else i++; } return F; }
