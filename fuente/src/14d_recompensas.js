@@ -1,6 +1,6 @@
 // ───────────────────────── Recompensas: racha, cajas, desafíos, pase del mes, tienda y colección ─────────────────────────
 ICO.premios = '<path d="M5 4h14a3 3 0 0 1 3 3v4h-7.500V9.500h-5V11H2V7a3 3 0 0 1 3-3zM2 13h7.500v1.500h5V13H22v7H2z"/>'; ACENTO.premios = '#ffb21f'; PAGINAS.add('premios'); TABS.push('premios');
-MODOS2.premios = ['Recompensas', 'Hoy hay caja', 'Tu racha, los desafíos del día, el pase del mes y la tienda. Todo se gana corriendo: aquí no se paga con dinero.', 'Ver recompensas', ['estudio1', 'meta', 'vegas']];
+MODOS2.premios = ['Recompensas', 'Hoy hay caja', 'Tu racha, los desafíos del día, el pase del mes y la tienda. Todo se gana corriendo: aquí no se paga con dinero.', 'Ver recompensas', ['cofre', 'garaje', 'podio']];
 const PRE = { v: 'hoy', f: 'ac', r: '', dia: null }, MESES = Array.from({ length: 12 }, (_, i) => new Date(2027, i, 15).toLocaleDateString(LOC, { month: 'long' })), monI = () => { const s = svgI(PREMIOI.mo); s.setAttribute('class', 'mon'); return s; }, saldoE = () => UI('span.saldo', { 'aria-label': 'Tus monedas' }, monI(), UI('b', DEV.on ? '∞' : nfm(PRM.m)));
 const globoP = () => DEV.on ? 0 : PRM.caj.length + listoPase() + (PRM.rg || []).length; function pintaGloboP() { const b = document.querySelector('.inB[data-m=premios]'); if (!b) return; const n = globoP(); let i = b.querySelector('i'); if (!n) return i?.remove(); if (!i) b.append(i = UI('i.n')); i.className = 'n'; i.textContent = n; }
 

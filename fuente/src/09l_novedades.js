@@ -3,6 +3,11 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '6.2', fecha: '2027-01-01', img: 'nov_6_2', titulo: 'El menú, en movimiento', lema: 'Fuera los vídeos antiguos. Los de ahora están grabados con los circuitos, los coches y la luz de esta versión.', puntos: [
+    ['Veintidós vídeos nuevos', 'Mónaco, Spa, Monza, Singapur, La Sarthe y muchos más, tal como se ven hoy en la pista.'],
+    ['Cada modo enseña lo suyo', 'MotoGP, Caos, Resistencia, el podio, las cajas o la pantalla partida: lo señalas y ves de qué va.'],
+    ['Más cámaras y más nitidez', 'Van en 1080p y cada uno corta entre varios planos: a ras de piano, a bordo, desde el aire o persiguiendo.'],
+  ] },
   { v: '6.1', fecha: '2027-01-01', img: 'nov_6_1', titulo: 'Más mando en el muro', lema: 'En el Mánager decides la batería, la gasolina y si se repara. Y tus pilotos ya no se quedan como estaban.', puntos: [
     ['El ERS, en tu mano', 'Lo enciendes y lo apagas cuando quieras para cada piloto. Gasta batería y, si se queda a cero, se apaga solo. El DRS se abre automáticamente en todos los coches.'],
     ['Los daños se ven y pesan', 'Salen en la tarjeta y en la clasificación. Un roce apenas se nota; un golpe fuerte cuesta segundos por vuelta, también a los rivales.'],
