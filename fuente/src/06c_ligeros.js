@@ -53,11 +53,16 @@ const PIEZS = [['tor', 0, .27, -.02, .2, .34, .13], ['cab', 0, .02, 0, .14, .15,
 function sombraPiloto(p, A, k) { const M = _lt.m3 ??= new THREE.Matrix4(), L = _lt.m4 ??= new THREE.Matrix4(); for (const [q, x, y, z, a, b, c] of PIEZS) for (const g of Array.isArray(p[q]) ? p[q] : [p[q]]) { if (!g) continue; L.makeScale(a, b, c).setPosition(x, y, z); M.multiplyMatrices(g.matrixWorld, L).toArray(A, k++ * 16); } return k; }
 function actLigeros(cam) { // en cada vista, justo antes de dibujar
   const M = _lt.m2 ??= new THREE.Matrix4(), far = farSom() + 25; for (const O of J.lig || []) { let k = 0, kb = 0, kp = 0; for (const c of O.C) { const r = c.mod.raiz; if (c.fuera || c.oculto) continue; const dx = c.x - cam.position.x, dz = c.z - cam.position.z; if (dx * dx + dz * dz > far * far) continue; if (!r.visible && !c.mod.hi?.raiz.visible && !c.lejos && !c.yo) continue; r.updateMatrixWorld(true); if (c.caida && O.bici && c.mod.jinete) { r.matrixWorld.toArray(O.bici.instanceMatrix.array, kb++ * 16); kp = sombraPiloto(c.mod.jinete, O.pil.instanceMatrix.array, kp); continue; } r.matrixWorld.toArray(O.som.instanceMatrix.array, k++ * 16); } O.som.hay = k; if (k) O.som.instanceMatrix.needsUpdate = true; if (O.bici) { O.bici.hay = kb; O.pil.hay = kp; if (kb) O.bici.instanceMatrix.needsUpdate = O.pil.instanceMatrix.needsUpdate = true; }
+  }
+  lejosEn(cam); for (const q of J.gente || []) q(cam);
+}
+// Los coches lejanos que caen delante de esa cámara. El retrovisor mira hacia atrás y necesita los suyos: con la lista de la cámara principal, el de detrás desaparecía a pocos metros
+function lejosEn(cam) {
+  for (const O of J.lig || []) {
     if (!O.lej) continue; for (const l of O.lej) l.n = 0; const F = cam.getWorldDirection(_lt.dc ??= new THREE.Vector3());
     for (const c of O.R) { if (!c.lejos || c.fuera) continue; const dx = c.x - cam.position.x, dz = c.z - cam.position.z; if (dx * F.x + dz * F.z < -15) continue; /* detrás de la cámara no se ve */ const l = O.lej[dx * dx + dz * dz > 12100 ? 1 : 0], n = l.n++, r = c.mod.raiz; r.updateMatrixWorld(true); r.matrixWorld.toArray(l.m.instanceMatrix.array, n * 16); l.co.array[n] = c.kLej; const u = c.mod.luz?.value; if (u) { l.lu.array[n * 3] = u.x; l.lu.array[n * 3 + 1] = u.y; l.lu.array[n * 3 + 2] = u.z; } }
     for (const l of O.lej) { l.m.count = l.n; l.m.visible = l.n > 0; if (l.n) l.m.instanceMatrix.needsUpdate = l.co.needsUpdate = l.lu.needsUpdate = true; }
   }
-  for (const q of J.gente || []) q(cam);
 }
 // ── Gente quieta (comisarios, fotógrafos, mecánicos): detallada de cerca, sencilla de lejos y nada cuando ya no se distingue ──
 const matGente = () => M3.mGente ??= mat({ color: 0xffffff, roughness: .78 }, s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aPar; attribute vec3 iT,iC; varying vec3 vC;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvC=aPar<.5?iT:aPar<1.5?iC:vec3(.004,.0045,.006);'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vC;').replace('#include <map_fragment>', 'diffuseColor.rgb*=vC;'); SIN_BLUR(s); });

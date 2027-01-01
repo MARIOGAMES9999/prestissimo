@@ -5470,6 +5470,6 @@
 "Con el box de al lado ocupado, los coches ya no se quedan esperando ni pasan por dentro del vecino.": "With the next pit box occupied, cars no longer get stuck waiting or drive through their neighbour.",
 "Partidas más seguras": "Safer saves",
 "Calendarios, dorsales, récords, campeonatos en línea y resultados se guardan bien también en los casos raros.": "Calendars, race numbers, records, online championships and results are now saved properly even in unusual cases.",
-"Mandos y sonido": "Controllers and sound",
-"Si se apaga el mando, la carrera se pausa. Y en pausa ya no se oye el motor.": "If your controller switches off, the race pauses. And you no longer hear the engine while paused."
+"Retrovisor, mandos y sonido": "Mirror, controllers and sound",
+"El retrovisor ya no pierde de vista al de detrás. Si se apaga el mando, la carrera se pausa, y en pausa no suena el motor.": "The mirror no longer loses sight of the car behind. If your controller switches off, the race pauses, and the engine stays quiet while paused."
 }

@@ -1,5 +1,5 @@
 // Prestissimo sin conexión. La página tiene una caja por versión; los demás archivos van en un paquete aparte y se piden con su huella (?h=)
-const CAJA = 'prestissimo-6.3-b7d03425fd', PAQ = 'paquete-prestissimo', FIJOS = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-aviso.png'];
+const CAJA = 'prestissimo-6.3-7b9b448c88', PAQ = 'paquete-prestissimo', FIJOS = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-aviso.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CAJA).then(c => c.addAll(FIJOS.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => { const V = (await caches.keys()).filter(k => k.startsWith('prestissimo-') && k !== CAJA); await Promise.all(V.map(k => caches.delete(k))); await self.clients.claim(); if (V.length) setTimeout(() => estrenaV(V), 400); /* sin esperarlo: un aviso no sale hasta que termina la activación, y se bloquearían entre sí */ })()));
 self.addEventListener('fetch', e => {

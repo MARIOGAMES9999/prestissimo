@@ -7,7 +7,7 @@ const NOVEDADES = [
     ['Caídas de verdad', 'El piloto se suelta, rueda y resbala hasta quedarse en el suelo, con su propia sombra. La moto echa chispas a su lado.'],
     ['Boxes sin atascos', 'Con el box de al lado ocupado, los coches ya no se quedan esperando ni pasan por dentro del vecino.'],
     ['Partidas más seguras', 'Calendarios, dorsales, récords, campeonatos en línea y resultados se guardan bien también en los casos raros.'],
-    ['Mandos y sonido', 'Si se apaga el mando, la carrera se pausa. Y en pausa ya no se oye el motor.'],
+    ['Retrovisor, mandos y sonido', 'El retrovisor ya no pierde de vista al de detrás. Si se apaga el mando, la carrera se pausa, y en pausa no suena el motor.'],
   ] },
   { v: '6.2', fecha: '2027-01-01', img: 'nov_6_2', titulo: 'El menú, en movimiento', lema: 'Fuera los vídeos antiguos. Los de ahora están grabados con los circuitos, los coches y la luz de esta versión.', puntos: [
     ['Veintidós vídeos nuevos', 'Mónaco, Spa, Monza, Singapur, La Sarthe y muchos más, tal como se ven hoy en la pista.'],
