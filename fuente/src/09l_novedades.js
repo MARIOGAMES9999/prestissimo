@@ -3,6 +3,14 @@
 // y la imagen es un archivo de recursos/ sin la extensión. Durante sus primeros días se anuncia a pantalla completa al entrar.
 const DIAS_ESTRENO = 5;
 const NOVEDADES = [
+  { v: '6.1', fecha: '2027-01-01', img: 'nov_6_1', titulo: 'Más mando en el muro', lema: 'En el Mánager decides la batería, la gasolina y si se repara. Y tus pilotos ya no se quedan como estaban.', puntos: [
+    ['El ERS, en tu mano', 'Lo enciendes y lo apagas cuando quieras para cada piloto. Gasta batería y, si se queda a cero, se apaga solo. El DRS se abre automáticamente en todos los coches.'],
+    ['Los daños se ven y pesan', 'Salen en la tarjeta y en la clasificación. Un roce apenas se nota; un golpe fuerte cuesta segundos por vuelta, también a los rivales.'],
+    ['Reparar o seguir', 'En cada parada eliges si se repara. Cuanto más roto está el coche, más se tarda.'],
+    ['La gasolina, a tu gusto', 'Eliges con cuántas vueltas sales y cuánto echas en la parada. También en las demás carreras, antes de salir.'],
+    ['Pilotos que cambian', 'Su GRL sube o baja carrera a carrera según la edad y los resultados.'],
+    ['Dos arreglos', 'Si anulas una parada antes de la entrada, el coche sigue en pista. Y la sección de Resistencia solo sale en su modo.'],
+  ] },
   { v: '6', fecha: '2026-12-31', img: 'nov_6', titulo: 'De sol a sol', lema: 'Sales de día y llegas con los faros encendidos. Y ahora, además, corres contra todo el mundo y en liga con los tuyos.', puntos: [
     ['Resistencia, a relevos', 'De diez minutos a dos horas con dos pilotos. En cada parada decides quién se sube y, mientras conduce tu compañero, miras o aceleras el tiempo.'],
     ['Del día a la noche', 'Sales por la tarde, se pone el sol y acabas con los faros. También al revés, o un día entero en una sola carrera.'],

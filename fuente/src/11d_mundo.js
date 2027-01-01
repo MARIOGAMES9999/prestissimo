@@ -27,7 +27,19 @@ function climas(W) { const R = Math.random; for (const c of SUBE) W.amb[c] = W.c
 function carreraRapida(W, cat, R = Math.random, extra = {}) {
   const am = W.amb[cat][W.r[cat]] || 'dia', moj = am === 'lluvia' ? 1 : am === 'cambiante' ? .5 : 0, L = parrillaDe(W, cat).map(p => { const e = W.eq[p.eq], x = extra[p.id] || 0; const s = .6 * fuerza(e.st) + .4 * nivelP(p.st) + moj * (p.st.llu - 82) * .16 + x, q = s + gauss(R) * 1.7; return { p, s, q, dnf: R() < (100 - e.st.fia) * .0016 + (100 - p.st.con) * .0009 }; }); const Q = L.slice().sort((a, b) => b.q - a.q); Q.forEach((l, i) => l.r = l.s * .8 + l.q * .2 - i * .09 + gauss(R) * 2.1 * (1 + moj * .5)); const o = L.sort((a, b) => (a.dnf - b.dnf) || b.r - a.r); return { o: o.map(l => [l.p.id, l.dnf ? 1 : 0, l.p.eq]), pole: Q[0].p.id, q: Q.map(l => l.p.id) };
 }
-function apunta(W, cat, res) { const c = W.cal[cat][W.r[cat]]; W.res[cat].push({ c, o: res.o, pole: res.pole, vr: res.vr }); res.o.forEach(([id, dnf], i) => { const h = W.pil[id]?.h; if (!h) return; h.car++; if (!dnf) { if (i === 0) h.vic++; if (i < 3) h.pod++; h.pts += PTS[i] || 0; } if (id === res.pole) h.pol++; }); W.r[cat]++; }
+function apunta(W, cat, res) { const c = W.cal[cat][W.r[cat]]; W.res[cat].push({ c, o: res.o, pole: res.pole, vr: res.vr }); res.o.forEach(([id, dnf], i) => { const h = W.pil[id]?.h; if (!h) return; h.car++; if (!dnf) { if (i === 0) h.vic++; if (i < 3) h.pod++; h.pts += PTS[i] || 0; } if (id === res.pole) h.pol++; }); if (W.tipo === 'man') evolucionaPil(W, cat, res.o); W.r[cat]++; }
+// ── El GRL de los pilotos del Mánager se mueve carrera a carrera, igual para los tuyos y para los rivales ──
+// Edad: quien es joven va hacia su techo y a partir de los 34 se pierde poco a poco. Rendimiento: acabar por delante o por detrás de lo que toca por coche y nivel
+const edadG = (ed, falta) => ed < 27 ? Math.max(0, falta) * .27 * (ed < 21 ? 1.25 : 1) : ed < 34 ? 0 : -(ed - 33) * .14 - .15; // lo que da la edad en un año
+function evolucionaPil(W, cat, o) {
+  const K = Math.max(1, W.cal[cat].length), fz = id => .6 * fuerza(W.eq[W.pil[id].eq].st) + .4 * nivelP(W.pil[id].st), A = o.filter(([id, ab]) => !ab && W.pil[id] && W.eq[W.pil[id].eq]).map(x => x[0]), F = Object.fromEntries(A.map(id => [id, fz(id)])), E = A.slice().sort((a, b) => F[b] - F[a]);
+  for (const [id] of o) {
+    const p = W.pil[id]; if (!p || p.yo) continue; const n = nivelP(p.st), i = A.indexOf(id), r = i < 0 ? 0 : clamp((E.indexOf(id) - i) / 6, -1, 1); if (p.gT !== W.temp) { p.gT = W.temp; p.g0 = +n.toFixed(2); p.fo = 0; }
+    if (i >= 0) p.fo = +lerp(p.fo || 0, r, .35).toFixed(3); const tope = r > 0 ? clamp((98 - n) / 12, .1, 1) * (n > p.pot ? .4 : 1) : clamp((n - 45) / 20, 0, 1), d = (edadG(edadDe(W, p), p.pot - n) * .5 + r * 4 * tope) / K;
+    for (const z of ZPI) p.st[z] = clamp(+(p.st[z] + d * (.6 + Math.random() * .8)).toFixed(3), 38, 99);
+  }
+}
+const cambioG = (W, p) => p.gT === W.temp ? nivelP(p.st) - p.g0 : 0;
 function noticia(W, t, k = '') { W.noti.unshift({ t, k, te: W.temp, r: W.r[W.yo?.cat || 'f1'] }); W.noti.length = Math.min(60, W.noti.length); }
 // Las demás categorías avanzan al ritmo de la tuya
 function avanzaResto(W, cat) { const f = W.r[cat] / W.cal[cat].length; for (const c of SUBE) if (c !== cat) while (W.r[c] < W.cal[c].length && W.r[c] / W.cal[c].length < f - 1e-6) { const r = carreraRapida(W, c); apunta(W, c, r); if (c === 'f1' || Math.random() < .4) noticia(W, `${W.pil[r.o[0][0]].n} gana el ${nomGP(W.cal[c][W.r[c] - 1])} de ${CATS[c].corto}`, 'res'); } }
@@ -40,7 +52,7 @@ function cierraTemporada(W, cat) {
 function dorsales(W) { for (const c of SUBE) { const us = new Set(); for (const p of parrillaDe(W, c).sort((a, b) => (b.yo || 0) - (a.yo || 0) || b.h.car - a.h.car)) { while (us.has(p.num)) p.num = 2 + Math.floor(Math.random() * 97); us.add(p.num); } } }
 function nuevaTemporada(W, inf, fijos = {}) { // fijos: { idPiloto: idEquipo } decididos por la persona
   const R = Math.random, mia = W.yo?.eq; W.temp++;
-  for (const p of Object.values(W.pil)) { if (p.yo) continue; const ed = edadDe(W, p), n = nivelP(p.st); for (const z of ZPI) { const g = ed < 27 ? (p.pot - n) * (.16 + R() * .22) * (ed < 21 ? 1.25 : 1) : ed < 34 ? (R() - .45) * 1.6 : -(ed - 33) * .28 * R() - .15; p.st[z] = clamp(+(p.st[z] + g).toFixed(1), 38, 99); } }
+  for (const p of Object.values(W.pil)) { if (p.yo) continue; const ed = edadDe(W, p), n = nivelP(p.st); for (const z of ZPI) { const g = ed < 27 ? (p.pot - n) * (.16 + R() * .22) * (ed < 21 ? 1.25 : 1) : ed < 34 ? (R() - .45) * 1.6 : -(ed - 33) * .28 * R() - .15; p.st[z] = clamp(+(p.st[z] + g * (W.tipo === 'man' ? .5 : 1)).toFixed(1), 38, 99); } } /* en el Mánager, la otra mitad del año se reparte carrera a carrera */
   const reg = (W.temp - REGL) % 3 === 0; if (reg) noticia(W, 'Cambio de reglamento técnico: las fuerzas se reparten de nuevo', 'tec'); for (const e of Object.values(W.eq)) { if (e.id === mia && W.tipo === 'man') { if (reg) for (const z of ['aer', 'cha', 'vel']) e.st[z] = +(e.st[z] * .93).toFixed(1); continue; } const ob = 58 + e.pres * .36; for (const z of ZST) e.st[z] = clamp(+(lerp(e.st[z], ob + (R() - .5) * (reg ? 22 : 9), reg ? .5 : .2)).toFixed(1), 45, 98); const pu = inf.tabE[e.cat].indexOf(e.id); e.pres = clamp(Math.round(e.pres + (pu < 3 ? 2 : pu > 7 ? -2 : 0) + (R() - .5) * 4), 45, 100); }
   for (const c of SUBE) for (const z of ZST.slice(0, 5)) { const L = equiposDe(W, c), d = Math.max(...L.map(e => e.st[z])) - (c === 'f1' ? 94 : 90); if (d > 0) for (const e of L) e.st[z] = clamp(+(e.st[z] - d).toFixed(1), 40, 99); } // coche nuevo: nadie arranca donde acabó, pero las diferencias se conservan
   // mercado: retiradas, ascensos y fichajes de mejor a peor asiento

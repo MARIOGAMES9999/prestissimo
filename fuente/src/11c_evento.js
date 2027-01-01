@@ -24,4 +24,6 @@ function rivalesReales(id, n, R) { const [EQ, PI, cat] = conEscu(id), mia = usaM
 function cfEscuderia(id) { if (usaMia(id)) return cfMia(); const E = conEscu(id), q = E && E[1].find(p => p[0] === CFG.escu?.[id]); return q ? cfPiloto(E[2], q, E[1].filter(p => p[4] === q[4]).indexOf(q)) : null; }
 // Fichas de tiempos sin entrar en pista: el mismo cálculo que usa la IA
 const _pis = new Map(); async function pistaDe(id) { let T = _pis.get(id); if (!T) { T = construirPista(await decodificarCircuito(circuitoDe(id), true)); if (_pis.size > 3) _pis.delete(_pis.keys().next().value); _pis.set(id, T); } return T; }
-const ordenMuro = c => { const o = c.mPit, V = J.vTot - c.vuelta; c.mPit = null; c.plan = []; const i = ordenIA(c); return { comp: o.comp || i.comp, comb: J.mult ? clamp(V / (AUTON / Math.max(1, J.mult) / 1.16 / (J.T.L / 1000)) * 1.06 + .04, c.comb, 1) : 1, rep: o.rep !== 0 }; };
+const ordenMuro = c => { const o = c.mPit, V = J.vTot - c.vuelta; c.mPit = null; c.plan = []; const i = ordenIA(c); return { comp: o.comp || i.comp, comb: J.mult ? clamp(o.v ? combDeV(o.v) : combEq(V), c.comb, 1) : 1, rep: o.rep !== 0 }; };
+// Lo que echaría el equipo para n vueltas: lo que hacen falta y un poco de margen
+const combEq = n => combDeV(n) * 1.06 + .04;

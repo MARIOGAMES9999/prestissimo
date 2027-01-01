@@ -42,7 +42,7 @@ function zonasDrs(T) {
   Z.sort((p, q) => q.m - p.m); return Z.slice(0, 3).map(z => ({ ...z, d: mod(z.a - Math.round(190 / T.ds), N) }));
 }
 const enZona = (T, z, i) => mod(i - z.a, T.N) < z.n;
-function drsPuede(c) { if (!c.e.drs || c.u < 30 || c.freno > .1) return false; if (!J.sim) return true; const Z = J.zdrs || [], k = Z.findIndex(z => enZona(J.T, z, c.idx)); if (k < 0) return false; if (J.fase !== 'carrera') return true; return c.vuelta >= 1 && c.drsOk === k && (J.amb.mojado || 0) < .3 && !J.vsc && !J.sc && !J.amarilla; }
+function drsPuede(c) { if (!c.e.drs || c.u < 30 || c.freno > .1) return false; if (!J.sim && !J.drsR) return true; const Z = J.zdrs || [], k = Z.findIndex(z => enZona(J.T, z, c.idx)); if (k < 0) return false; if (J.fase !== 'carrera') return true; return c.vuelta >= 1 && c.drsOk === k && (J.amb.mojado || 0) < .3 && !J.vsc && !J.sc && !J.amarilla; }
 // Batería como en los coches de verdad: se reparte sola a la salida de las curvas y tú guardas el botón para atacar
 function pasoDrs() { const T = J.T, Z = J.zdrs; if (!Z?.length) return; for (const c of J.coches) { if (!c.e.drs || c.fuera) continue; const i0 = c.iDrs ?? c.idx; c.iDrs = c.idx; Z.forEach((z, k) => { const r = mod(c.idx - z.d, T.N); if (r > 40 || mod(i0 - z.d, T.N) <= r) return; let m = 9; for (const o of J.coches) { if (o === c || o.fuera || o.enPit) continue; const d = mod((o.idx - c.idx) * T.ds, T.L); if (d < 140) m = Math.min(m, haceDe(o, d) ?? d / Math.max(12, c.u)); } c.drsOk = m < 1 ? k : -1; if (c.yo && c.drsOk === k && J.fase === 'carrera' && c.vuelta >= 1 && !J.iaYo) pitido(1180, .07, .06); }); } }
 // ── Quien conduce, en cada modo; y cuando toma el mando la IA, el coche se vuelve dócil ──
